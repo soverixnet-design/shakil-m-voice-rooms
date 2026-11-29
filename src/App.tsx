@@ -631,7 +631,7 @@ export default function App() {
   };
 
   const inviteLink = () => createInviteLink(window.location.origin+window.location.pathname,String(S.id));
-  const invText = () => `🎙️ EarnBD Voice Rooms-এ আমার সাথে যোগ দিন! সাইন-আপের সময় আমার ইনভাইট কোড দিন: SM${S.id}\n${inviteLink()}`;
+  const invText = () => `🎙️ Fuvy Voice Chat-এ আমার সাথে যোগ দিন! সাইন-আপের সময় আমার ইনভাইট কোড দিন: SM${S.id}\n${inviteLink()}`;
 
   const roomActionBusy=useRef(false);
   async function leaveActiveRoom(){const roomId=activeRoom?.id,uid=fbUser?.uid;if(!roomId||!uid||roomActionBusy.current)return;roomActionBusy.current=true;toast('রুম ছাড়ার অনুরোধ চলছে…');try{await runTransaction(db,async tx=>{const ref=doc(db,'users',uid),snap=await tx.get(ref);if(snap.data()?.currentRoomId===roomId)tx.update(ref,{currentRoomId:null,roomSeat:null,activeRoom:null,lastSeen:serverTimestamp()})});setActiveRoom(null);setIsRoomMinimized(false);toast('রুম ত্যাগ করেছেন')}catch{toast('রুম ছাড়ার তথ্য সেভ হয়নি। আবার চেষ্টা করুন।')}finally{roomActionBusy.current=false}}
@@ -2000,9 +2000,9 @@ export default function App() {
                   <b style={{ fontSize: '16px', color: 'var(--t)', display: 'block', marginBottom: '4px' }}>
                     📜 গোপনীয়তা নীতি (Privacy Policy)
                   </b>
-                  <p className="sm" style={{ color: '#94a3b8' }}>সর্বশেষ সংস্করণ: অক্টোবর ২০২৬ · EarnBD Shakil</p>
+                  <p className="sm" style={{ color: '#94a3b8' }}>সর্বশেষ সংস্করণ: অক্টোবর ২০২৬ · Fuvy Voice Chat</p>
                   <p style={{ marginTop: '8px' }}>
-                    EarnBD Shakil আপনার ব্যক্তিগত তথ্যের সুরক্ষা ও গোপনীয়তা বজায় রাখতে দৃঢ়প্রতিজ্ঞ। আপনি যখন আমাদের সেবা ব্যবহার করেন, তখন আপনার তথ্য কীভাবে সংগ্রহ, প্রক্রিয়া এবং সুরক্ষিত করা হয় তা নিচে বিস্তারিত বর্ণিত হলো।
+                    Fuvy Voice Chat আপনার ব্যক্তিগত তথ্যের সুরক্ষা ও গোপনীয়তা বজায় রাখতে দৃঢ়প্রতিজ্ঞ। আপনি যখন আমাদের সেবা ব্যবহার করেন, তখন আপনার তথ্য কীভাবে সংগ্রহ, প্রক্রিয়া এবং সুরক্ষিত করা হয় তা নিচে বিস্তারিত বর্ণিত হলো।
                   </p>
                 </div>
 
@@ -2046,7 +2046,7 @@ export default function App() {
                   </b>
                   <p className="sm" style={{ color: '#94a3b8' }}>আইনি ব্যবহার নির্দেশিকা ও শর্তাবলী</p>
                   <p style={{ marginTop: '8px' }}>
-                    EarnBD Shakil প্ল্যাটফর্মে অ্যাকাউন্ট খোলার মাধ্যমে বা কোনো রুমে যোগদানের মাধ্যমে আপনি এই শর্তাবলী সম্পূর্ণরূপে মেনে নিতে বাধ্য।
+                    Fuvy Voice Chat প্ল্যাটফর্মে অ্যাকাউন্ট খোলার মাধ্যমে বা কোনো রুমে যোগদানের মাধ্যমে আপনি এই শর্তাবলী সম্পূর্ণরূপে মেনে নিতে বাধ্য।
                   </p>
                 </div>
 

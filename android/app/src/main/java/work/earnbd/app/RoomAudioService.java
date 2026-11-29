@@ -21,7 +21,7 @@ public class RoomAudioService extends Service {
   PendingIntent pending=PendingIntent.getActivity(this,0,open,PendingIntent.FLAG_UPDATE_CURRENT|PendingIntent.FLAG_IMMUTABLE);
   Notification.Builder builder=Build.VERSION.SDK_INT>=26?new Notification.Builder(this,"room_audio"):new Notification.Builder(this);
   boolean microphone=intent!=null&&intent.getBooleanExtra("microphone",false)&&checkSelfPermission(Manifest.permission.RECORD_AUDIO)==PackageManager.PERMISSION_GRANTED;
-  Notification notification=builder.setSmallIcon(android.R.drawable.ic_lock_silent_mode_off).setContentTitle(microphone?"EarnBD · রুমের মাইক ও অডিও চালু":"EarnBD · রুমের অডিও চলছে").setContentText("রুমে ফিরতে চাপুন। অডিও বন্ধ করতে রুম ছেড়ে দিন।").setContentIntent(pending).setOngoing(true).setCategory(Notification.CATEGORY_SERVICE).build();
+  Notification notification=builder.setSmallIcon(android.R.drawable.ic_lock_silent_mode_off).setContentTitle(microphone?"Fuvy Voice Chat · রুমের মাইক ও অডিও চালু":"Fuvy Voice Chat · রুমের অডিও চলছে").setContentText("রুমে ফিরতে চাপুন। অডিও বন্ধ করতে রুম ছেড়ে দিন।").setContentIntent(pending).setOngoing(true).setCategory(Notification.CATEGORY_SERVICE).build();
   int types=ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK;
   if(Build.VERSION.SDK_INT>=30&&microphone)types|=ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE;
   if(types!=startedTypes){
