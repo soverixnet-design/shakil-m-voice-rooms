@@ -32,16 +32,16 @@ jobs:
       - run: gradle -p android assembleDebug lintDebug
       - name: Report Google login fingerprint
         run: gradle -p android signingReport > Android-Signing-Fingerprints.txt
-      - run: cp android/app/build/outputs/apk/debug/app-debug.apk EarnBD-Shakil-preview.apk
+      - run: cp android/app/build/outputs/apk/debug/app-debug.apk Fuvy-Voice-Chat.apk
       - uses: actions/upload-artifact@v4
         with:
-          name: EarnBD-Shakil-preview
+          name: Fuvy-Voice-Chat
           path: |
-            EarnBD-Shakil-preview.apk
+            Fuvy-Voice-Chat.apk
             Android-Signing-Fingerprints.txt
       - name: Publish preview APK
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release view android-1.10.1-preview || gh release create android-1.10.1-preview --target "$GITHUB_SHA" --title 'EarnBD Android 1.10.1 startup fix' --notes 'Android 1.10.1 fixes notification bridge startup failures and adds private message notifications via Firebase Cloud Messaging and opens the sender chat when tapped. Enable notifications from the Messages page. Includes the existing Google account picker, Email login, microphone and gallery support. Google login requires the Firebase Android package/SHA registration. Room audio uses media playback and microphone foreground services. Debug-signed test build; not a Play Store release. See ANDROID_SETUP_BN.md.' --prerelease
-          gh release upload android-1.10.1-preview EarnBD-Shakil-preview.apk Android-Signing-Fingerprints.txt --clobber
+          gh release view fuvy-2.0.0-preview || gh release create fuvy-2.0.0-preview --target "$GITHUB_SHA" --title 'Fuvy Voice Chat 2.0.0 for Android' --notes 'Android preview using the existing EarnBD package and sign-in. This is a debug-signed APK.' --prerelease
+          gh release upload fuvy-2.0.0-preview Fuvy-Voice-Chat.apk Android-Signing-Fingerprints.txt --clobber
