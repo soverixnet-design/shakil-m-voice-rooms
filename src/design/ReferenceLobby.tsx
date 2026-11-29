@@ -36,7 +36,7 @@ export function ReferenceLobby({state:s,screen,onScreen,onAction,admin,staff=fal
   function roomList(followed:boolean){return roomLibrary.filter(x=>followed?x.followed:x.visitedAt).map(x=>s.rooms.find((r:any)=>String(r.id)===x.id)).filter(Boolean)}
   const roomRow=(r:any)=><button className="ref-card ref-room-row" key={r.id} onClick={()=>onAction('room',String(r.id))}><span className="ref-avatar"><MediaAvatar avatar={r.photoURL||r.cv} size={50}/></span><span><b data-no-translate="true">{r.name}</b><small>{r.sc||8} মাইক · {r.host||'ভয়েস রুম'}</small></span><strong>ঢুকুন ›</strong></button>;
   const actions=[['🛍️','মল','store'],['🏅','ব্যাজ','items'],['🖼️','ফ্রেম','frames'],['🎯','টাস্ক','tasks']];
-  return <section className={'reference-lobby screen-'+screen} aria-label="EarnBD অ্যাপ">
+  return <section className={'reference-lobby screen-'+screen} aria-label="Fuvy Voice Chat অ্যাপ">
     <div className="ref-scroll" key={screen}><div className="ref-language-bar"><LanguagePicker/></div>
       {['rooms','mine','games'].includes(screen)&&<><header className="ref-top-tabs"><button className={screen==='mine'?'selected':''} onClick={()=>onScreen('mine')}>আমি</button><button className={screen==='rooms'?'selected':''} onClick={()=>onScreen('rooms')}>হট</button><button className={screen==='games'?'selected':''} onClick={()=>onScreen('games')}>গেম</button><button className="ref-orb" aria-label="ইউজার খুঁজুন" onClick={()=>onAction('users')}>⌕</button></header><ServerStatus/></>}
       {screen==='rooms'&&<>

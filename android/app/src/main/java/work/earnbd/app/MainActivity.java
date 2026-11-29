@@ -98,15 +98,15 @@ public class MainActivity extends Activity {
   FrameLayout content=new FrameLayout(this); root.addView(content,new LinearLayout.LayoutParams(-1,0,1));
   web=new WebView(this); web.setBackgroundColor(Color.rgb(5,12,40)); content.addView(web,new FrameLayout.LayoutParams(-1,-1));
   error=new LinearLayout(this); error.setOrientation(LinearLayout.VERTICAL); error.setGravity(Gravity.CENTER); error.setPadding(40,40,40,40); error.setBackgroundColor(Color.rgb(5,12,40));
-  TextView message=new TextView(this); message.setText("সংযোগ পাওয়া যাচ্ছে না। ইন্টারনেট চালু করে আবার চেষ্টা করুন।"); message.setTextColor(Color.WHITE); message.setGravity(Gravity.CENTER); error.addView(message);
-  Button retry=new Button(this); retry.setText("আবার চেষ্টা করুন"); retry.setOnClickListener(v->{error.setVisibility(View.GONE);web.loadUrl(APP_URL);}); error.addView(retry); content.addView(error,new FrameLayout.LayoutParams(-1,-1)); error.setVisibility(View.GONE);
+  TextView message=new TextView(this); message.setText("Fuvy Voice Chat লোড হয়নি। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।"); message.setTextColor(Color.WHITE); message.setGravity(Gravity.CENTER); error.addView(message);
+  Button retry=new Button(this); retry.setText("আবার চেষ্টা করুন"); retry.setOnClickListener(v->{error.setVisibility(View.GONE);web.loadUrl(APP_URL);}); error.addView(retry); Button browser=new Button(this); browser.setText("ব্রাউজারে খোলো"); browser.setOnClickListener(v->{try{startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse(APP_URL)));}catch(android.content.ActivityNotFoundException ex){Toast.makeText(this,"ব্রাউজার পাওয়া যায়নি",Toast.LENGTH_SHORT).show();}}); error.addView(browser); content.addView(error,new FrameLayout.LayoutParams(-1,-1)); error.setVisibility(View.GONE);
   root.setOnApplyWindowInsetsListener((view,insets)->{view.setPadding(insets.getSystemWindowInsetLeft(),insets.getSystemWindowInsetTop(),insets.getSystemWindowInsetRight(),insets.getSystemWindowInsetBottom());return insets;});
   setContentView(root);
   web.addJavascriptInterface(new RoomAudioBridge(),"EarnBDRoomAudio");
   web.addJavascriptInterface(new GoogleAuthBridge(),"EarnBDGoogleAuth");
   WebSettings settings=web.getSettings(); settings.setJavaScriptEnabled(true); settings.setDomStorageEnabled(true); settings.setUseWideViewPort(true); settings.setLoadWithOverviewMode(true); settings.setMediaPlaybackRequiresUserGesture(false);
   settings.setAllowFileAccess(false); settings.setAllowContentAccess(true); settings.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
-  settings.setUserAgentString(settings.getUserAgentString()+" EarnBDAndroid/1.9");
+  settings.setUserAgentString(settings.getUserAgentString()+" EarnBDAndroid/2.0");
   CookieManager.getInstance().setAcceptCookie(true);
   web.setWebViewClient(new WebViewClient(){
    @Override public boolean shouldOverrideUrlLoading(WebView view,WebResourceRequest request){
@@ -118,7 +118,13 @@ public class MainActivity extends Activity {
     return true;
    }
    @Override public void onPageStarted(WebView view,String url,android.graphics.Bitmap icon){progress.setVisibility(View.VISIBLE);}
-   @Override public void onPageFinished(WebView view,String url){progress.setVisibility(View.GONE);CookieManager.getInstance().flush();}
+   @Override public void onPageFinished(WebView view,String url){progress.setVisibility(View.GONE);CookieManager.getInstance().flush();
+    if(APP_URL.equals(url))view.postDelayed(()->{
+     if(view!=web||!url.equals(view.getUrl())||isFinishing()||isDestroyed())return;
+     view.evaluateJavascript("!!(document.getElementById('root') && document.getElementById('root').childElementCount)",ready->{
+      if("false".equals(ready)&&url.equals(view.getUrl()))error.setVisibility(View.VISIBLE);
+     });
+    },15000);}
    @Override public void onReceivedError(WebView view,WebResourceRequest request,WebResourceError failure){if(request.isForMainFrame())error.setVisibility(View.VISIBLE);}
    @Override public void onReceivedHttpError(WebView view,WebResourceRequest request,WebResourceResponse response){if(request.isForMainFrame()&&response.getStatusCode()>=400)error.setVisibility(View.VISIBLE);}
   });
