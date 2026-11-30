@@ -3,6 +3,7 @@ import {createSellerDirectoryService} from './seller-directory.js';
 import {createStaffService} from './staff-service.js';
 import {createEventService} from './event-service.js';
 import {createReferralService} from './referral-service.js';
+import {withStagingVoice} from './livekit-staging.js';
 import {createRoutedVoiceConfig,voiceProviders} from './voice-routing.js';
 import {createSupabaseDatabase} from './supabase-database.js';
 import {migrateSocialData,migrateGameData} from './social-migration.js';
@@ -24,6 +25,7 @@ try{
  if(account.project_id!==PROJECT||!account.private_key||!account.client_email)throw Error('invalid-credentials');
  const app=initializeApp({credential:cert(account),projectId:PROJECT});serverApp=app;
  const db=getFirestore(app,DATABASE);database=db;service={...createGameService(db),...createWalletService(db),...createAccountService(db)};verifyToken=token=>getAuth(app).verifyIdToken(token);ready=true;if(voiceProviders().length){service.voiceConfig=createRoutedVoiceConfig(db);service.voiceProvider=voiceProviders().length===1?voiceProviders()[0].name:'managed';service.voiceProviders=voiceProviders().map(p=>p.name);}
+ service.voiceConfig=withStagingVoice(service.voiceConfig,db);
 }catch{console.error('Firebase server credentials missing or invalid. Add the secret file for the configured Firebase project in Render Environment.');}
 const origins=(process.env.ALLOWED_ORIGINS||'https://earnbd.work,https://www.earnbd.work,https://soverixnet-design.github.io').split(',').map(v=>v.trim()).filter(Boolean);
 let lastWriteCheck=0,writeError;
@@ -49,6 +51,7 @@ if(process.env.SUPABASE_DATABASE_URL){
   Object.assign(service,createGameService(store),{gamesDatabase:'supabase'});
   if(voiceProviders().length){service.voiceConfig=createRoutedVoiceConfig(store);service.voiceProvider=voiceProviders().length===1?voiceProviders()[0].name:'managed';service.voiceProviders=voiceProviders().map(p=>p.name);console.log('Authenticated voice routing configured.');}
   console.log('Supabase game migration:',JSON.stringify(games));
+  service.voiceConfig=withStagingVoice(service.voiceConfig,store);
   console.log('Supabase social migration:',JSON.stringify(migration));}
   console.log('Supabase connection verified; profiles and voice rooms use Supabase when migration is complete.');}
  catch(error){const reasons={'28P01':'authentication-failed','3D000':'database-not-found','ENOTFOUND':'host-not-found','ETIMEDOUT':'connection-timeout','supabase-schema-incomplete':'schema-incomplete','wrong-supabase-project':'wrong-project','invalid-supabase-connection':'invalid-connection'};console.error('Supabase startup check failed:',reasons[error.code]||reasons[error.message]||(/^[A-Z0-9_]{2,64}$/.test(String(error.code))?error.code:'connection-failed'));}

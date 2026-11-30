@@ -1,0 +1,22 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createHmac} from 'node:crypto';
+import {withStagingVoice} from '../functions/livekit-staging.js';
+test('only the selected staging room and accounts get Fuvy-scoped audio grants',async()=>{
+ const data={'rooms/test':{sc:8},'users/u':{currentRoomId:'test',roomSeat:0},'rooms/test/controls/u':{}};
+ const store={doc:key=>({get:async()=>({data:()=>data[key]})})};
+ const env={FUVY_VPS_TEST_ROOM:'test',FUVY_VPS_TEST_USERS:'u',FUVY_LIVEKIT_URL:'wss://vps.example',FUVY_LIVEKIT_KEY:'test',FUVY_LIVEKIT_SECRET:'s'.repeat(48)};
+ const voice=withStagingVoice(async()=>({provider:'original'}),store,env,()=>100000);
+ assert.equal((await voice({roomId:'other'},'u')).provider,'original');
+ await assert.rejects(voice({roomId:'test'},'unlisted'),/permission-denied/);
+ const {token}=await voice({roomId:'test'},'u');
+ const [h,p,sig]=token.split('.');
+ assert.equal(sig,createHmac('sha256',env.FUVY_LIVEKIT_SECRET).update(h+'.'+p).digest('base64url'));
+ const grant=JSON.parse(Buffer.from(p,'base64url'));
+ assert.equal(grant.video.room,'fuvy:test');assert.equal(grant.video.canPublish,true);
+ assert.deepEqual(grant.video.canPublishSources,['microphone']);assert.equal(grant.exp,190);
+ data['rooms/test/controls/u'].muted=true;
+ assert.equal((await voice({roomId:'test'},'u')).canPublish,false);
+ data['rooms/test/controls/u'].blocked=true;
+ await assert.rejects(voice({roomId:'test'},'u'),/permission-denied/);
+});
