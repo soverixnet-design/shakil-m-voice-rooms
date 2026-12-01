@@ -1,0 +1,7 @@
+*
+!package.json
+!package-lock.json
+!*.js
+!supabase-schema.sql
+!certs/
+!certs/supabase-root-2021.crt
