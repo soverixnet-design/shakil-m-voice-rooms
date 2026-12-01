@@ -12,6 +12,18 @@ export function voiceProviders(env=process.env){
  }
  return providers.some(p=>p.name==='tencent')?providers.filter(p=>p.cap!==null):providers;
 }
+export function authorizeVoiceRoom(roomId, user, room, control = {}) {
+ if (!user || !room || user.currentRoomId !== roomId ||
+     ['banned', 'archived'].includes(user.status) || control.blocked) {
+  throw fail('permission-denied', 'permission-denied');
+ }
+
+ const seatCount = room.sc || (room.d ? 12 : 8);
+ return {
+  canPublish: Number.isInteger(user.roomSeat) && user.roomSeat >= 0 &&
+    user.roomSeat < seatCount && !control.muted,
+ };
+}
 export function createRoutedVoiceConfig(store,{env=process.env,clock=Date.now}={}){
  const providers=voiceProviders(env);
  return async(data,uid)=>{
@@ -23,8 +35,7 @@ export function createRoutedVoiceConfig(store,{env=process.env,clock=Date.now}={
   const route=await store.runTransaction(async tx=>{
    const docs=await Promise.all([tx.get(store.doc(`users/${uid}`)),tx.get(store.doc(`rooms/${data.roomId}`)),tx.get(store.doc(`rooms/${data.roomId}/controls/${uid}`)),tx.get(routeRef),tx.get(leaseRef),tx.get(budgetRef)]);
    const [user,room,control={},previous={},lease={},budget={}]=docs.map(d=>d.data());
-   if(!user||!room||user.currentRoomId!==data.roomId||['banned','archived'].includes(user.status)||control.blocked)throw fail('permission-denied','permission-denied');
-   const canPublish=Number.isInteger(user.roomSeat)&&user.roomSeat>=0&&user.roomSeat<(room.sc||(room.d?12:8))&&!control.muted;
+   const {canPublish}=authorizeVoiceRoom(data.roomId,user,room,control);
    const used={...(budget.reservedMinutes||{})};
    let index=previous.cycle===cycle?providers.findIndex(p=>p.name===previous.provider):0;if(index<0)index=0;
    let provider=providers[index],same=lease.cycle===cycle&&lease.provider===provider.name&&lease.until>now+30000;
