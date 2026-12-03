@@ -1,1 +1,32 @@
-.coin-sellers{position:fixed;inset:0;z-index:100;background:linear-gradient(150deg,#e2f9f5 0,#fff8dd 24%,#f5f6fa 60%);color:#242633;overflow:auto;padding:24px 16px max(32px,env(safe-area-inset-bottom));font-family:inherit}.coin-sellers-inner{max-width:650px;margin:auto}.coin-sellers header{display:flex;gap:18px;align-items:center;margin-bottom:24px}.coin-sellers header button{font-size:36px;padding:0 12px;background:transparent;color:#242633}.coin-sellers h1{font-size:24px;font-weight:850}.coin-sellers header p{font-size:13px;color:#68717c}.seller-card{border:1px solid #e6e3d7;border-radius:22px;background:white;padding:24px;margin:18px 0;box-shadow:0 4px 14px #60470a12}.seller-identity{display:flex;align-items:center;gap:16px}.seller-identity>div{min-width:0}.seller-identity h2{font-size:21px;font-weight:800;overflow-wrap:anywhere}.seller-identity p{font-size:14px;color:#717585}.seller-verified{margin-left:auto;background:#ffbd19;color:white;border-radius:50%;padding:3px 8px;font-weight:900}.seller-balance{margin:20px 0 15px;font-size:15px}.seller-balance strong{font-size:28px;color:#df9500;display:block;font-weight:850}.seller-stats{display:flex;flex-wrap:wrap;gap:12px;padding:14px 0;border-top:1px solid #eee}.seller-stats span{font-size:13px}.seller-stats b{display:block;font-size:19px;margin-top:4px}.seller-bio{white-space:pre-wrap;overflow-wrap:anywhere;color:#72767f;font-size:14px;line-height:1.65;margin:8px 0 18px}.seller-message,.seller-own{width:100%;border:0;border-radius:14px;background:linear-gradient(110deg,#cf8800,#ad7100);color:white;padding:14px;font-weight:750}.seller-message:disabled{background:#f2ead6;color:#8a702e}.seller-own{background:#fff0c5;color:#855600;text-align:left}.seller-empty{padding:40px 20px;text-align:center;border-radius:18px;background:white;color:#68717c}.seller-footnote{display:block;color:#7a7d87;text-align:center;padding:10px}.seller-list-entry{margin:18px 0!important;background:linear-gradient(110deg,#ff651a,#ff4616)!important;color:white!important;border-radius:22px!important;min-height:56px;font-weight:800!important}.admin-seller-manager input,.admin-seller-manager textarea{margin-top:6px}
+/* Coin seller list — Royal Gold restyle (matches wallet / profile screens).
+   Dark plum-black surfaces, gold gradient buttons + gold text, lucide icons. */
+.coin-sellers{position:fixed;inset:0;z-index:100;background:radial-gradient(circle at 85% 0,rgba(212,160,23,.28),transparent 55%),linear-gradient(160deg,var(--rg-bg-3),var(--rg-bg-2) 55%,var(--rg-bg));color:var(--rg-text);overflow:auto;padding:24px 16px max(32px,env(safe-area-inset-bottom));font-family:inherit}
+.coin-sellers-inner{max-width:650px;margin:auto}
+.coin-sellers header{display:flex;gap:18px;align-items:center;margin-bottom:24px}
+.coin-sellers header button{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;flex-shrink:0;padding:0;border-radius:50%;border:1px solid var(--rg-line);background:linear-gradient(135deg,var(--rg-surface-2),var(--rg-bg-3));color:var(--rg-gold-1);box-shadow:0 3px 10px #0004;cursor:pointer}
+.coin-sellers h1{font-size:24px;font-weight:850;color:var(--rg-text)}
+.coin-sellers header p{font-size:13px;color:var(--rg-muted)}
+.coin-sellers [role=status]{color:var(--rg-muted)}
+.seller-card{border:1px solid var(--rg-line);border-radius:22px;background:linear-gradient(180deg,var(--rg-surface-2),var(--rg-surface));padding:24px;margin:18px 0;color:var(--rg-text);box-shadow:0 8px 0 #0d0216,0 16px 24px #0006,inset 0 1px 0 rgba(255,233,168,.28),inset 0 -2px 0 #0006}
+.seller-identity{display:flex;align-items:center;gap:16px}
+.seller-identity>div{min-width:0}
+.seller-identity h2{font-size:21px;font-weight:800;overflow-wrap:anywhere;color:var(--rg-text)}
+.seller-identity p{font-size:14px;color:var(--rg-muted)}
+.seller-verified{margin-left:auto;display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;flex-shrink:0;border-radius:50%;background:var(--rg-gold-grad);color:#2a1500;box-shadow:0 3px 0 var(--rg-gold-3),0 0 14px rgba(212,160,23,.55)}
+.seller-balance{margin:20px 0 15px;font-size:15px;color:var(--rg-muted)}
+.seller-balance strong{font-size:28px;display:block;font-weight:850;background:var(--rg-gold-grad);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.seller-stats{display:flex;flex-wrap:wrap;gap:12px;padding:14px 0;border-top:1px solid var(--rg-line)}
+.seller-stats span{font-size:13px;color:var(--rg-muted)}
+.seller-stats span svg{color:var(--rg-gold-2);margin-right:4px}
+.seller-stats b{display:block;font-size:19px;margin-top:4px;color:var(--rg-text)}
+.seller-bio{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--rg-muted);font-size:14px;line-height:1.65;margin:8px 0 18px}
+.seller-message,.seller-own{width:100%;border:0;border-radius:99px;background:var(--rg-gold-grad);color:#2a1500;padding:14px;font-weight:800;font-size:14px;display:inline-flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 5px 0 var(--rg-gold-3),0 12px 18px #0006,inset 0 1px 0 #ffffff99;cursor:pointer;transition:transform .12s,box-shadow .12s,filter .12s}
+.seller-message:hover,.seller-own:hover{filter:brightness(1.06)}
+.seller-message:active,.seller-own:active{transform:translateY(4px);box-shadow:0 1px 0 var(--rg-gold-3),0 4px 8px #0006}
+.seller-message:disabled{background:rgba(212,160,23,.14);color:var(--rg-muted);box-shadow:none;cursor:default}
+.seller-own{justify-content:space-between}
+.seller-own svg{flex-shrink:0}
+.seller-empty{padding:40px 20px;text-align:center;border-radius:22px;background:linear-gradient(180deg,var(--rg-surface-2),var(--rg-surface));border:1px solid var(--rg-line);color:var(--rg-muted)}
+.seller-footnote{display:block;color:var(--rg-muted);text-align:center;padding:10px}
+.seller-list-entry{margin:18px 0!important;background:var(--rg-gold-grad)!important;color:#2a1500!important;border:0!important;border-radius:22px!important;min-height:56px;font-weight:800!important;box-shadow:0 5px 0 var(--rg-gold-3),0 12px 18px #0006!important}
+.admin-seller-manager input,.admin-seller-manager textarea{margin-top:6px}

@@ -28,7 +28,28 @@ import {
   Check,
   ChevronDown,
   LogOut,
-  Maximize2
+  Maximize2,
+  Ban,
+  Car,
+  Crown,
+  Diamond,
+  Flower2,
+  Gem,
+  Home,
+  KeyRound,
+  Lock,
+  Mail,
+  Megaphone,
+  MessageCircle,
+  Rocket,
+  Settings,
+  Shield,
+  SlidersHorizontal,
+  Sparkles,
+  Star,
+  Trophy,
+  Unlock,
+  User
 } from 'lucide-react';
 import { auth, db } from '../firebase';
 import { collection, doc, serverTimestamp } from 'firebase/firestore';
@@ -62,7 +83,9 @@ const GIFTS = [
 
 const REACTIONS = ['❤️', '👏', '😂', '🔥', '😍', '🎉'];
 
-const ROOM_GAMES=liveGames.map(g=>({...g,desc:'একই সার্ভার ও ওয়ালেট',bg:'from-purple-800 to-slate-950'}));
+const GIFT_ICONS = [Heart, Flower2, Star, Gem, Diamond, Car, Rocket, Crown];
+
+const ROOM_GAMES=liveGames.map(g=>({...g,desc:'একই সার্ভার ও ওয়ালেট',bg:'from-[#8a5a12] to-[#14041f]'}));
 
 export const VoiceRoomView: React.FC<Props> = ({
   room:roomInput,
@@ -351,15 +374,18 @@ export const VoiceRoomView: React.FC<Props> = ({
   const currentThemeBg = backgroundAsset?`linear-gradient(#0003,#0006),url("${backgroundAsset.image}") center/cover`: roomThemes[Number(roomThemeDraft !== undefined && roomProfileOpen ? roomThemeDraft : (room.th || 0)) % roomThemes.length];
 
   const roomAdvancedTools=<>
-        <label className="room-action-status">🎛️ ভয়েস ইফেক্ট <select aria-label="ভয়েস ইফেক্ট" value={voiceEffect} disabled={voice.effectsAvailable===false} onChange={e=>setVoiceEffect(e.target.value as VoiceEffect)} style={{marginLeft:8,padding:10,borderRadius:10,background:'#201534',color:'#fff'}}><option value="normal">স্বাভাবিক</option><option value="radio">রেডিও</option><option value="warm">নরম / উষ্ণ</option><option value="echo">ইকো</option></select><small style={{display:'block',marginTop:6}}>{voice.effectsAvailable===false?'এই ডিভাইসে ইফেক্ট চালু হয়নি; স্বাভাবিক ভয়েস চলবে।':'মাইক চালু করলে অন্যরা এই ইফেক্টে আপনার কথা শুনবেন।'}</small></label>
-        {voice.audioBlocked&&<button className="b mx-3" onClick={()=>{voice.unlock();setIsRoomSoundOn(true)}}>🔊 কথা শুনতে এখানে চাপুন</button>}
-        <div className="room-utility-row"><LanguagePicker/><details className="room-voice-status" open={Boolean(voice.diagnostic)}><summary>🎙️ ভয়েস সংযোগ ও সহায়তা</summary><p className="text-xs text-cyan-300" role="status">{roomReady?voice.status:'রুমের সংযোগ তৈরি হচ্ছে…'}</p><p className="text-xs" data-no-translate>Mic: {Math.round(voice.micLevel*100)}% · Remote audio: {voice.remoteAudioCount} · {voice.connectionState}{voice.diagnostic?` · Code: ${voice.diagnostic}`:''}</p><button className="b" onClick={()=>{voice.unlock();setIsRoomSoundOn(true)}}>🔊 কথা শুনতে অডিও চালু করুন</button>{voice.diagnostic==='STALE_APP'&&<button className="b" onClick={()=>window.location.reload()}>↻ আপডেট লোড করুন</button>}<button className="b" onClick={()=>void voice.reconnect()}>↻ ভয়েস আবার সংযোগ করুন</button></details><button className="back-card" onClick={()=>void followRoom()}>{isFollowed?"♥ রুম ফলো করা আছে":"♡ রুম ফলো করুন"}</button>{seatedIndex!==null&&<button className="b" disabled={seatBusy} onClick={()=>void handleSeatClick(seatedIndex)}>সিট ছেড়ে উঠুন</button>}</div>
+        <label className="room-action-status"><SlidersHorizontal size={14} style={{display:'inline',verticalAlign:'-2px'}} /> ভয়েস ইফেক্ট <select aria-label="ভয়েস ইফেক্ট" value={voiceEffect} disabled={voice.effectsAvailable===false} onChange={e=>setVoiceEffect(e.target.value as VoiceEffect)} style={{marginLeft:8,padding:10,borderRadius:10,background:'#2e153f',color:'#fff'}}><option value="normal">স্বাভাবিক</option><option value="radio">রেডিও</option><option value="warm">নরম / উষ্ণ</option><option value="echo">ইকো</option></select><small style={{display:'block',marginTop:6}}>{voice.effectsAvailable===false?'এই ডিভাইসে ইফেক্ট চালু হয়নি; স্বাভাবিক ভয়েস চলবে।':'মাইক চালু করলে অন্যরা এই ইফেক্টে আপনার কথা শুনবেন।'}</small></label>
+        {voice.audioBlocked&&<button className="b mx-3" onClick={()=>{voice.unlock();setIsRoomSoundOn(true)}}><Volume2 size={15} style={{display:'inline',verticalAlign:'-2px'}} /> কথা শুনতে এখানে চাপুন</button>}
+        <div className="room-utility-row"><LanguagePicker/><details className="room-voice-status" open={Boolean(voice.diagnostic)}><summary><Mic size={13} style={{display:'inline',verticalAlign:'-2px'}} /> ভয়েস সংযোগ ও সহায়তা</summary><p className="text-xs text-[#ffe9a8]" role="status">{roomReady?voice.status:'রুমের সংযোগ তৈরি হচ্ছে…'}</p><p className="text-xs" data-no-translate>Mic: {Math.round(voice.micLevel*100)}% · Remote audio: {voice.remoteAudioCount} · {voice.connectionState}{voice.diagnostic?` · Code: ${voice.diagnostic}`:''}</p><button className="b" onClick={()=>{voice.unlock();setIsRoomSoundOn(true)}}><Volume2 size={14} style={{display:'inline',verticalAlign:'-2px'}} /> কথা শুনতে অডিও চালু করুন</button>{voice.diagnostic==='STALE_APP'&&<button className="b" onClick={()=>window.location.reload()}>↻ আপডেট লোড করুন</button>}<button className="b" onClick={()=>void voice.reconnect()}>↻ ভয়েস আবার সংযোগ করুন</button></details><button className="back-card" onClick={()=>void followRoom()}>{isFollowed?"♥ রুম ফলো করা আছে":"♡ রুম ফলো করুন"}</button>{seatedIndex!==null&&<button className="b" disabled={seatBusy} onClick={()=>void handleSeatClick(seatedIndex)}>সিট ছেড়ে উঠুন</button>}</div>
   </>;
   return (
     <div className="rv reference-room fixed inset-0 z-40 flex flex-col justify-between overflow-hidden select-none pt-safe pb-safe" style={{background: currentThemeBg}}>
+      <div className="rg-rays" aria-hidden="true" style={{position:'absolute',inset:0,pointerEvents:'none'}} />
+      <div className="rg-sparkle-field" aria-hidden="true" style={{position:'absolute',inset:0,pointerEvents:'none'}} />
+      <div aria-hidden="true" style={{position:'absolute',inset:0,pointerEvents:'none',background:'radial-gradient(ellipse 80% 55% at 50% 0%, rgba(255,215,110,0.30), transparent 65%), linear-gradient(180deg, rgba(20,4,31,0.22), transparent 32%, rgba(20,4,31,0.55))'}} />
       <header className="room-reference-header relative z-10">
-        <div className="room-header-line"><button className="room-title-pill" onClick={()=>setRoomProfileOpen(true)}><MediaAvatar avatar={room.photoURL||room.cv} size={42}/><span><b>{room.name}</b><small>রুমের তথ্য দেখুন ›</small></span></button><div className="room-header-actions"><button title="রুমের সেটিংস" aria-label="রুমের সেটিংস" onClick={()=>setRoomProfileOpen(true)}>⚙️</button><button title="অডিও চালু/বন্ধ" onClick={()=>{voice.unlock();setIsRoomSoundOn(!isRoomSoundOn)}}>{isRoomSoundOn?'🔊':'🔇'}</button><button title="রুম মিনিমাইজ" onClick={onMinimize}>⌄</button><button title="রুম থেকে ফিরুন" onClick={onLeaveRoom}>✕</button></div></div>
-        <div className="room-header-line"><button className="room-value-pill" onClick={()=>setRoomProfileOpen(true)}>🏆 {roomCoinTotal.toLocaleString()} ›</button><div className="room-header-members">{liveMembers.slice(0,2).map(m=><button key={m.uid} onClick={()=>onOpenUsers(m.uid)}><MediaAvatar avatar={m.avatar} size={30}/></button>)}<button onClick={()=>setRoomProfileOpen(true)}>{liveMembers.length} জন</button><button title="রুমের আরও অপশন" onClick={()=>setMoreOpen(true)}>⋯</button></div></div>
+        <div className="room-header-line"><button className="room-title-pill" onClick={()=>setRoomProfileOpen(true)}><MediaAvatar avatar={room.photoURL||room.cv} size={42}/><span><b>{room.name}</b><small>রুমের তথ্য দেখুন ›</small></span></button><div className="room-header-actions"><button title="রুমের সেটিংস" aria-label="রুমের সেটিংস" onClick={()=>setRoomProfileOpen(true)}><Settings size={18} /></button><button title="অডিও চালু/বন্ধ" onClick={()=>{voice.unlock();setIsRoomSoundOn(!isRoomSoundOn)}}>{isRoomSoundOn?<Volume2 size={18} />:<VolumeX size={18} />}</button><button title="রুম মিনিমাইজ" onClick={onMinimize}>⌄</button><button title="রুম থেকে ফিরুন" onClick={onLeaveRoom}>✕</button></div></div>
+        <div className="room-header-line"><button className="room-value-pill rg-gold-text" onClick={()=>setRoomProfileOpen(true)}><Trophy size={15} style={{display:'inline',verticalAlign:'-2px'}} /> {roomCoinTotal.toLocaleString()} ›</button><div className="room-header-members">{liveMembers.slice(0,2).map(m=><button key={m.uid} onClick={()=>onOpenUsers(m.uid)}><MediaAvatar avatar={m.avatar} size={30}/></button>)}<button onClick={()=>setRoomProfileOpen(true)}>{liveMembers.length} জন</button><button title="রুমের আরও অপশন" onClick={()=>setMoreOpen(true)}>⋯</button></div></div>
       </header>
 
       {/* Center Seats Grid (.sg3, .s3w, .s3, .nm3, .sc3) */}
@@ -372,32 +398,39 @@ export const VoiceRoomView: React.FC<Props> = ({
         <div className={`sg3 ${seatCount===5?'seats-5':seatCount===10?'seats-10':seatCount===20?'seats-20':seatCount%4===2?'center-first':''}`} style={{gridTemplateColumns:seatCount===5?'repeat(4,minmax(0,1fr))':seatCount===10||seatCount===15||seatCount===20?'repeat(5,minmax(0,1fr))':'repeat(4,minmax(0,1fr))'}}>
           {liveSeats.map((seat, idx) => {
             const isUserSeatedHere = seatedIndex === idx;
+            const isSpeaking = (isUserSeatedHere && isMicOn) || (voice.speakers.includes(seat?.uid) && !roomControls[seat?.uid]?.muted);
+            const isHostSeat = idx === 0 || seat?.uid === room.hostId;
+            const isVipSeat = Number((seat as any)?.svip || 0) > 0;
+            const cols = seatCount === 5 ? 4 : (seatCount === 10 || seatCount === 15 || seatCount === 20 ? 5 : 4);
+            const col = idx % cols;
+            const centre = (cols - 1) / 2;
+            const depth = 1 - Math.abs(col - centre) / (cols / 2);
             return (
-              <div key={idx} className="s3w" onClick={() => {
+              <div key={idx} className={`s3w${isHostSeat ? ' rg-throne' : ''}`} style={isHostSeat ? {transform:'scale(1.1)',zIndex:2} : {transform:`scale(${0.96 + depth * 0.06}) translateY(${(1 - depth) * 6}px)`}} onClick={() => {
                 if (seat?.uid && seat.uid !== myUid) {
                   setSelectedSeatUser({ ...seat, seatIndex: idx });
                 } else {
                   void handleSeatClick(idx);
                 }
               }}>
-                <button className="sr-only" aria-label={`সিট ${idx+1}`} onClick={e=>{e.stopPropagation();if(seat?.uid&&seat.uid!==myUid)setSelectedSeatUser({...seat,seatIndex:idx});else void handleSeatClick(idx)}}>সিট {idx+1}</button>{canLockSeats&&<button className="seat-edit-trigger" aria-label={`সিট ${idx+1} পরিচালনা`} onClick={e=>{e.stopPropagation();setSeatAction(idx)}}>⚙</button>}<div data-gift-uid={seat?.uid} data-gift-seat={seat?.uid?'true':undefined} className={`s3 ${lockedSeats.includes(idx)?'seat-is-locked':''} ${seat ? 'on' : ''} ${(isUserSeatedHere && isMicOn || voice.speakers.includes(seat?.uid)&&!roomControls[seat?.uid]?.muted) ? 'talk' : ''}`}>
-                  {lockedSeats.includes(idx)&&seat&&<small className="seat-lock-badge">🔒</small>}{seat ? (
-                    <MediaAvatar avatar={seat.avatar} frame={mediaAssets.find(a=>a.id===(activeRankingAward(seat)?.frameId||seat.customFrameId))?.image} size={48}/>
+                <button className="sr-only" aria-label={`সিট ${idx+1}`} onClick={e=>{e.stopPropagation();if(seat?.uid&&seat.uid!==myUid)setSelectedSeatUser({...seat,seatIndex:idx});else void handleSeatClick(idx)}}>সিট {idx+1}</button>{canLockSeats&&<button className="seat-edit-trigger" aria-label={`সিট ${idx+1} পরিচালনা`} onClick={e=>{e.stopPropagation();setSeatAction(idx)}}><Settings size={12} /></button>}{isHostSeat && <span className="rg-crown" aria-hidden="true" title="হোস্ট"><Crown size={20} color="#ffd452" /></span>}<div data-gift-uid={seat?.uid} data-gift-seat={seat?.uid?'true':undefined} className={`s3 rg-seat ${lockedSeats.includes(idx)?'seat-is-locked':''} ${seat ? 'on' : ''} ${isSpeaking ? 'talk speaking' : ''}`}>{isSpeaking && <span className="rg-pulse-ring" aria-hidden="true" />}
+                  {lockedSeats.includes(idx)&&seat&&<small className="seat-lock-badge"><Lock size={11} /></small>}{seat ? (
+                    <span className={isVipSeat ? 'rg-avatar-ring' : undefined} style={{display:'inline-flex',borderRadius:'50%'}}><MediaAvatar avatar={seat.avatar} frame={mediaAssets.find(a=>a.id===(activeRankingAward(seat)?.frameId||seat.customFrameId))?.image} size={isHostSeat ? 64 : 48}/></span>
                   ) : (
-                    <span className="neon-mic-icon">{lockedSeats.includes(idx)?'🔒':'🎙️'}</span>
+                    <span className="neon-mic-icon">{lockedSeats.includes(idx)?<Lock size={20} />:<Mic size={20} />}</span>
                   )}
                 </div>
-                <div className="nm3" style={{ color: isUserSeatedHere ? 'var(--t)' : '#fff' }}>
-                  {seat ? `${seat.name}${seat.uid===room.hostId?' · মালিক':roomRoles[seat.uid]?.role==='admin'?' · অ্যাডমিন':''}` : `${lockedSeats.includes(idx)?'🔒':'মাইক'} ${idx + 1}`} 
+                <div className={`nm3${isHostSeat ? ' rg-gold-text' : ''}`} style={{ color: isUserSeatedHere ? '#ffe9a8' : '#fff' }}>
+                  {seat ? `${seat.name}${seat.uid===room.hostId?' · মালিক':roomRoles[seat.uid]?.role==='admin'?' · অ্যাডমিন':''}` : `${lockedSeats.includes(idx)?'লক':'মাইক'} ${idx + 1}`} 
                 </div>
-                <small hidden={seatPolicyReady&&!lockedSeats.includes(idx)} className={"seat-availability "+(seatPolicyReady?lockedSeats.includes(idx)?'locked':'unlocked':'checking')}>{!seatPolicyReady?'Checking…':lockedSeats.includes(idx)?'🔒 Locked':'🔓 Unlocked'}</small><span className="sc3">🪙 {isUserSeatedHere ? Number((user as any).giftReceivedCoins || 0).toLocaleString() : Number(seat?.giftReceivedCoins||0).toLocaleString()}</span>
+                <small hidden={seatPolicyReady&&!lockedSeats.includes(idx)} className={"seat-availability "+(seatPolicyReady?lockedSeats.includes(idx)?'locked':'unlocked':'checking')}>{!seatPolicyReady?'Checking…':lockedSeats.includes(idx)?<><Lock size={10} style={{display:'inline',verticalAlign:'-1px'}} /> Locked</>:<><Unlock size={10} style={{display:'inline',verticalAlign:'-1px'}} /> Unlocked</>}</small><span className="sc3 rg-gold-text"><Coins size={12} style={{display:'inline',verticalAlign:'-2px'}} /> {isUserSeatedHere ? Number((user as any).giftReceivedCoins || 0).toLocaleString() : Number(seat?.giftReceivedCoins||0).toLocaleString()}</span>
               </div>
             );
           })}
         </div>
 
         {/* Live Chat Container (.ct3, .ctb, #ch3) */}
-        <div className="ct3" style={{ maxHeight: '170px', background: 'rgba(0,0,0,0.5)', borderRadius: '20px', padding: '8px 10px', border: '1px solid rgba(255,255,255,0.1)' }}>
+        <div className="ct3 rg-card" style={{ maxHeight: '215px', background: 'rgba(0,0,0,0.5)', borderRadius: '20px', padding: '8px 10px', border: '1px solid rgba(212,160,23,0.55)' }}>
           {/* Tabs */}
           <div className="ctb">
             {(['All', 'Chat', 'Gift', 'Notice'] as const).map(tab => (
@@ -416,7 +449,7 @@ export const VoiceRoomView: React.FC<Props> = ({
             {chatMessages
               .filter(m => activeChatTab === 'All' || activeChatTab.toLowerCase() === m.type)
               .map(m => (
-                <p key={m.id} className={m.type}>
+                <p key={m.id} className={`${m.type} rg-chat-bubble`}>
                   <span className="lb3">{m.type === 'gift' ? 'GIFT' : m.type === 'notice' ? 'NOTICE' : 'LV.5'}</span>
                   <b style={{ color: 'var(--g)', marginRight: '4px' }}>{m.sender}:</b>
                   <span data-no-translate="true">{m.text}</span>
@@ -427,17 +460,17 @@ export const VoiceRoomView: React.FC<Props> = ({
       </div>
 
       {chatOpen&&<form className="ref-chat-form relative z-20 mx-3" onSubmit={handleSendMessage}><input autoFocus maxLength={1000} placeholder="রুমে কিছু বলুন…" value={inputText} onChange={e=>setInputText(e.target.value)}/><button type="submit" disabled={chatBusy}>{chatBusy?'সেভ হচ্ছে…':'পাঠান'}</button><button type="button" aria-label="চ্যাট বন্ধ" onClick={()=>setChatOpen(false)}>✕</button></form>}
-      <button className="room-event-shortcut" aria-label="ইভেন্ট ও পুরস্কার" onClick={()=>setEventsOpen(true)}>{mediaAssets.find(a=>a.kind==='room_event_banner')?<img src={mediaAssets.find(a=>a.kind==='room_event_banner')!.image} alt="ইভেন্ট"/>:<span>🏆</span>}<small>ইভেন্ট</small></button>
-      {eventsOpen&&<div className="room-sheet-overlay"><section className="room-more-card"><header><h3>🏆 ইভেন্ট ও পুরস্কার</h3><button className="back-card" onClick={()=>setEventsOpen(false)}>✕ বন্ধ</button></header><EventCenter/></section></div>}
+      <button className="room-event-shortcut" aria-label="ইভেন্ট ও পুরস্কার" onClick={()=>setEventsOpen(true)} style={{background:'linear-gradient(135deg,#ffe9a8,#d4a017 55%,#8a5a12)',color:'#14041f'}}>{mediaAssets.find(a=>a.kind==='room_event_banner')?<img src={mediaAssets.find(a=>a.kind==='room_event_banner')!.image} alt="ইভেন্ট"/>:<span><Trophy size={20} /></span>}<small>ইভেন্ট</small></button>
+      {eventsOpen&&<div className="room-sheet-overlay"><section className="room-more-card"><header><h3><Trophy size={16} style={{display:'inline',verticalAlign:'-2px'}} /> ইভেন্ট ও পুরস্কার</h3><button className="back-card" onClick={()=>setEventsOpen(false)}>✕ বন্ধ</button></header><EventCenter/></section></div>}
       {toolsOpen&&<div className="room-sheet-overlay"><section className="room-more-card"><header><h3>ভয়েস ও রুমের টুলস</h3><button className="back-card" onClick={()=>setToolsOpen(false)}>✕ বন্ধ</button></header>{roomAdvancedTools}</section></div>}
-      <button className="room-wallet-orb" aria-label="রুম থেকে ওয়ালেট খুলুন" onClick={onOpenWallet}>🪙<small>ওয়ালেট</small></button>
-      <nav className="room-bottom-controls" aria-label="রুমের অ্যাকশন">
-        <button onClick={()=>setChatOpen(x=>!x)}><span>💬</span><small>চ্যাট</small></button>
-        <button disabled={micBusy} className={voice.speaking?'mic-on':''} onClick={()=>void handleMicToggle()}><span>{voice.speaking?'🎙️':'🔇'}</span><small>{micBusy?'চালু হচ্ছে…':'মাইক'}</small></button>
-        <button onClick={()=>setShowReactionModal(x=>!x)}><span>😊</span><small>ইমো</small></button>
-        <button onClick={()=>onOpenMessages?onOpenMessages():setMoreOpen(true)}><span>✉️</span><small>মেইল</small></button>
-        <button onClick={()=>setShowGameDrawer(true)}><span>🎮</span><small>গেম</small></button>
-        <button className="gift" onClick={()=>{setGiftRecipients([]);setSelectedGiftIndex(0);setGiftQuantity(1);setGiftStatus('');setShowGiftModal(true)}}><span>🎁</span><small>গিফট</small></button>
+      <button className="room-wallet-orb rg-gold-btn" aria-label="রুম থেকে ওয়ালেট খুলুন" onClick={onOpenWallet} style={{background:'linear-gradient(135deg,#ffe9a8,#d4a017 55%,#8a5a12)',color:'#14041f'}}><Coins size={20} /><small>ওয়ালেট</small></button>
+      <nav className="room-bottom-controls rg-glass-pill" aria-label="রুমের অ্যাকশন">
+        <button onClick={()=>setChatOpen(x=>!x)}><span><MessageCircle size={20} /></span><small>চ্যাট</small></button>
+        <button disabled={micBusy} className={voice.speaking?'mic-on rg-mic-orb':'rg-mic-orb'} onClick={()=>void handleMicToggle()}><span>{voice.speaking?<Mic size={22} />:<MicOff size={22} />}</span><small>{micBusy?'চালু হচ্ছে…':'মাইক'}</small></button>
+        <button onClick={()=>setShowReactionModal(x=>!x)}><span><Smile size={20} /></span><small>ইমো</small></button>
+        <button onClick={()=>onOpenMessages?onOpenMessages():setMoreOpen(true)}><span><Mail size={20} /></span><small>মেইল</small></button>
+        <button onClick={()=>setShowGameDrawer(true)}><span><Gamepad2 size={20} /></span><small>গেম</small></button>
+        <button className="gift rg-gift-btn" onClick={()=>{setGiftRecipients([]);setSelectedGiftIndex(0);setGiftQuantity(1);setGiftStatus('');setShowGiftModal(true)}}><span><Gift size={22} /></span><small>গিফট</small></button>
       </nav>
 
       {/* Seat Occupant Action Dialog */}
@@ -454,14 +487,14 @@ export const VoiceRoomView: React.FC<Props> = ({
               setSelectedSeatUser(null);
               setShowGiftModal(true);
             }}>
-              🎁 এই ইউজারকে গিফট পাঠান
+              <Gift size={15} style={{display:'inline',verticalAlign:'-2px'}} /> এই ইউজারকে গিফট পাঠান
             </button>
             <button onClick={() => {
               const uid = selectedSeatUser.uid;
               setSelectedSeatUser(null);
               onOpenUsers(uid);
             }}>
-              👤 প্রোফাইল দেখুন
+              <User size={15} style={{display:'inline',verticalAlign:'-2px'}} /> প্রোফাইল দেখুন
             </button>
             <button className="secondary" onClick={() => setSelectedSeatUser(null)}>
               বাতিল
@@ -485,27 +518,27 @@ export const VoiceRoomView: React.FC<Props> = ({
 
       {/* Large Gift Notification Banner */}
       {giftOverlay && (
-        <div className="fixed top-24 left-1/2 -translate-x-1/2 z-50 bg-gradient-to-r from-purple-900 via-pink-700 to-amber-600 px-6 py-2.5 rounded-full border-2 border-yellow-300 shadow-2xl flex items-center gap-3 animate-bounce">
-          <span className="text-4xl">{giftOverlay.emoji}</span>
-          <span className="font-black text-white text-sm drop-shadow">{giftOverlay.text}</span>
+        <div className="fixed top-24 left-1/2 -translate-x-1/2 z-50 bg-gradient-to-r from-[#ffe9a8] via-[#d4a017] to-[#8a5a12] px-6 py-2.5 rounded-full border-2 border-[#fff6d8] shadow-2xl flex items-center gap-3 animate-bounce">
+          <span className="rg-gift-btn" style={{display:'flex',alignItems:'center',justifyContent:'center',width:48,height:48,borderRadius:'50%',background:'linear-gradient(135deg,#ffe9a8,#d4a017 55%,#8a5a12)',flexShrink:0}}><Gift size={26} color="#14041f" /></span>
+          <span className="font-black text-[#14041f] text-sm drop-shadow">{giftOverlay.text}</span>
         </div>
       )}
 
-      {policyOpen&&<div className="room-sheet-overlay"><section className="seat-policy-sheet"><header className="flex justify-between items-center"><h3>⚙️ রুম পরিচালনা</h3><button className="back-card" onClick={()=>setPolicyOpen(false)}>‹ ফিরে যান</button></header><p className="text-xs text-violet-200 my-3">লক করা খালি সিটে কেউ বসতে পারবেন না। আগে বসে থাকা ইউজার থাকবেন; তাঁকে সরাতে আলাদা কন্ট্রোল ব্যবহার করুন।</p><article className="seat-policy-card"><h3>🎙️ সিট লক / আনলক</h3><div className="seat-lock-grid">{Array.from({length:seatCount},(_,i)=><button key={i} disabled={!canLockSeats||policyBusy} className={lockedSeats.includes(i)?'locked':''} onClick={()=>void toggleSeatLock(i)}><span>{lockedSeats.includes(i)?'🔒':'🎙️'}</span><b>সিট {i+1}</b><small>{lockedSeats.includes(i)?'লক':'খোলা'}</small></button>)}</div>{!canLockSeats&&<p className="text-xs mt-3">সিট লকের অনুমতি কেবল ওনার বা অনুমতিপ্রাপ্ত অ্যাডমিনের।</p>}</article>{isCurrentUserHost&&<article className="seat-policy-card"><h3>👑 ইউজার ID দিয়ে অ্যাডমিন দিন</h3><div className="flex gap-2"><input className="in min-w-0 flex-1" inputMode="numeric" placeholder="ইউজার ID" value={adminId} onChange={e=>setAdminId(e.target.value)}/><button disabled={policyBusy} className="b t" onClick={()=>void findAdmin()}>অ্যাডমিন দিন</button></div><p className="text-xs mt-2">ইউজার রুমের বাইরে থাকলেও নিবন্ধিত ID দিয়ে অ্যাডমিন দিতে পারবেন।</p></article>}{canModerate&&<article className="seat-policy-card"><h3>🛡️ ইউজার ও অ্যাডমিনের অনুমতি</h3><select className="in w-full" value={policyTarget} onChange={e=>setPolicyTarget(e.target.value)}><option value="">ইউজার বেছে নিন</option>{Array.from(new Set([...liveMembers.map(m=>m.uid),...Object.keys(roomRoles),...Object.keys(roomControls)])).filter(uid=>uid!==room.hostId&&(isCurrentUserHost||roomRoles[uid]?.role!=='admin')).map(uid=><option key={uid} value={uid}>{liveMembers.find(m=>m.uid===uid)?.name||policyUsers[uid]?.name||'ইউজার'} · {liveMembers.find(m=>m.uid===uid)?.id||policyUsers[uid]?.id||'আইডি লোড হচ্ছে'}{roomRoles[uid]?.role==='admin'?' · অ্যাডমিন':''}</option>)}</select>{policyTarget&&<div className="policy-action-grid">{isCurrentUserHost&&<><button className="back-card" onClick={()=>void policyAction('admin')}>👑 অ্যাডমিন দিন</button><button className="back-card" onClick={()=>void policyAction('user')}>অ্যাডমিন সরান</button>{roomRoles[policyTarget]?.role==='admin'&&<button className="back-card" onClick={()=>void policyAction(roomRoles[policyTarget]?.canLockSeats?'no-lock-permission':'lock-permission')}>{roomRoles[policyTarget]?.canLockSeats?'সিট লকের অনুমতি বন্ধ':'🔑 সিট লকের অনুমতি দিন'}</button>}</>}<button className="back-card" onClick={()=>void policyAction('mute')}>🔇 মাইক বন্ধ</button><button className="back-card" onClick={()=>void policyAction('block')}>🚫 রুম থেকে সরান</button><button className="back-card" onClick={()=>void policyAction('clear')}>মাইক / প্রবেশ চালু</button></div>}</article>}<p className="text-sm text-cyan-200 mt-3" role="status">{policyStatus}</p></section></div>}
+      {policyOpen&&<div className="room-sheet-overlay"><section className="seat-policy-sheet"><header className="flex justify-between items-center"><h3><Settings size={16} style={{display:'inline',verticalAlign:'-2px'}} /> রুম পরিচালনা</h3><button className="back-card" onClick={()=>setPolicyOpen(false)}>‹ ফিরে যান</button></header><p className="text-xs text-[#cdbfa8] my-3">লক করা খালি সিটে কেউ বসতে পারবেন না। আগে বসে থাকা ইউজার থাকবেন; তাঁকে সরাতে আলাদা কন্ট্রোল ব্যবহার করুন।</p><article className="seat-policy-card"><h3><Mic size={16} style={{display:'inline',verticalAlign:'-2px'}} /> সিট লক / আনলক</h3><div className="seat-lock-grid">{Array.from({length:seatCount},(_,i)=><button key={i} disabled={!canLockSeats||policyBusy} className={lockedSeats.includes(i)?'locked':''} onClick={()=>void toggleSeatLock(i)}><span>{lockedSeats.includes(i)?<Lock size={18} />:<Mic size={18} />}</span><b>সিট {i+1}</b><small>{lockedSeats.includes(i)?'লক':'খোলা'}</small></button>)}</div>{!canLockSeats&&<p className="text-xs mt-3">সিট লকের অনুমতি কেবল ওনার বা অনুমতিপ্রাপ্ত অ্যাডমিনের।</p>}</article>{isCurrentUserHost&&<article className="seat-policy-card"><h3><Crown size={16} style={{display:'inline',verticalAlign:'-2px'}} /> ইউজার ID দিয়ে অ্যাডমিন দিন</h3><div className="flex gap-2"><input className="in min-w-0 flex-1" inputMode="numeric" placeholder="ইউজার ID" value={adminId} onChange={e=>setAdminId(e.target.value)}/><button disabled={policyBusy} className="b g" onClick={()=>void findAdmin()}>অ্যাডমিন দিন</button></div><p className="text-xs mt-2">ইউজার রুমের বাইরে থাকলেও নিবন্ধিত ID দিয়ে অ্যাডমিন দিতে পারবেন।</p></article>}{canModerate&&<article className="seat-policy-card"><h3><Shield size={16} style={{display:'inline',verticalAlign:'-2px'}} /> ইউজার ও অ্যাডমিনের অনুমতি</h3><select className="in w-full" value={policyTarget} onChange={e=>setPolicyTarget(e.target.value)}><option value="">ইউজার বেছে নিন</option>{Array.from(new Set([...liveMembers.map(m=>m.uid),...Object.keys(roomRoles),...Object.keys(roomControls)])).filter(uid=>uid!==room.hostId&&(isCurrentUserHost||roomRoles[uid]?.role!=='admin')).map(uid=><option key={uid} value={uid}>{liveMembers.find(m=>m.uid===uid)?.name||policyUsers[uid]?.name||'ইউজার'} · {liveMembers.find(m=>m.uid===uid)?.id||policyUsers[uid]?.id||'আইডি লোড হচ্ছে'}{roomRoles[uid]?.role==='admin'?' · অ্যাডমিন':''}</option>)}</select>{policyTarget&&<div className="policy-action-grid">{isCurrentUserHost&&<><button className="back-card" onClick={()=>void policyAction('admin')}><Crown size={14} style={{display:'inline',verticalAlign:'-2px'}} /> অ্যাডমিন দিন</button><button className="back-card" onClick={()=>void policyAction('user')}>অ্যাডমিন সরান</button>{roomRoles[policyTarget]?.role==='admin'&&<button className="back-card" onClick={()=>void policyAction(roomRoles[policyTarget]?.canLockSeats?'no-lock-permission':'lock-permission')}>{roomRoles[policyTarget]?.canLockSeats?'সিট লকের অনুমতি বন্ধ':<><KeyRound size={13} style={{display:'inline',verticalAlign:'-2px'}} /> সিট লকের অনুমতি দিন</>}</button>}</>}<button className="back-card" onClick={()=>void policyAction('mute')}><MicOff size={14} style={{display:'inline',verticalAlign:'-2px'}} /> মাইক বন্ধ</button><button className="back-card" onClick={()=>void policyAction('block')}><Ban size={14} style={{display:'inline',verticalAlign:'-2px'}} /> রুম থেকে সরান</button><button className="back-card" onClick={()=>void policyAction('clear')}>মাইক / প্রবেশ চালু</button></div>}</article>}<p className="text-sm text-[#ffe9a8] mt-3" role="status">{policyStatus}</p></section></div>}
 
-      {roomProfileOpen&&<div className="room-sheet-overlay"><section className="room-profile-card"><button className="back-card" onClick={()=>setRoomProfileOpen(false)}>‹ ফিরে যান</button><h2 data-no-translate="true">🏠 {room.name}</h2><button className="back-card" onClick={()=>void followRoom()}>{isFollowed?'♥ Following room':'♡ Follow room'}</button><p>ID: {(room as any).publicId||room.id}</p>{isCurrentUserHost&&<><ProfilePhotoEditor roomId={room.id}/><div className="room-settings-section"><h3>সিট সংখ্যা পরিবর্তন (Seat Count)</h3><div className="flex flex-wrap gap-2 my-2.5">{[5,8,10,12,15,16,20].map(cnt=><button key={cnt} type="button" className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all ${roomSeatCountDraft===cnt?'bg-amber-400 text-slate-950 shadow-md shadow-amber-400/40 scale-105':'bg-white/10 text-white hover:bg-white/20'}`} onClick={()=>setRoomSeatCountDraft(cnt)}>{cnt} সিট ({cnt} Seats)</button>)}</div><p className="text-xs text-violet-200">রুমের সিট সংখ্যা পছন্দ করুন। সেভ করলে রুমে তৎক্ষণাৎ নতুন সিট লেআউট তৈরি হবে।</p></div><div className="room-settings-section"><h3>রুমের থিম (Room Theme)</h3><div className="grid grid-cols-4 gap-2 my-2.5">{roomThemeDetails.map((theme,i)=><button key={theme.id} type="button" className={`h-16 rounded-xl border-2 flex flex-col items-center justify-center p-1 relative transition-all ${roomThemeDraft===i?'border-amber-400 scale-105 shadow-lg shadow-amber-400/30 ring-2 ring-amber-300':'border-white/20 opacity-80 hover:opacity-100'}`} style={{background:theme.bg}} onClick={()=>{setRoomThemeDraft(i);setRoomBackgroundDraft('')}}>{roomThemeDraft===i&&<span className="absolute top-1 right-1 text-xs text-amber-300 font-black">✓</span>}<small className="text-[10px] text-white font-bold drop-shadow leading-tight text-center">{theme.name}</small></button>)}</div><p className="text-xs text-violet-200">থিম ক্লিক করে প্রিভিউ দেখুন এবং প্রোফাইল সেভ করুন।</p></div><div className="room-settings-section"><h3>গ্যালারির রুম ব্যাকগ্রাউন্ড</h3><div className="room-background-options"><button type="button" aria-pressed={!roomBackgroundDraft} onClick={()=>setRoomBackgroundDraft('')}>সাধারণ থিম</button>{mediaAssets.filter(a=>a.kind==='room_background').map(a=><button key={a.id} type="button" aria-pressed={roomBackgroundDraft===a.id} onClick={()=>setRoomBackgroundDraft(a.id)}><img src={a.image} alt={a.name}/><small>{a.name}</small></button>)}</div></div><label className="room-lock-toggle"><input type="checkbox" checked={roomLockedDraft} onChange={e=>setRoomLockedDraft(e.target.checked)}/><span>{roomLockedDraft?'🔒 Room locked':'🔓 Room unlocked'}</span></label><p>Save to apply. Locked rooms allow the owner, room admins and existing members.</p><label className="block text-sm my-3">রুমের নাম<input maxLength={80} className="in w-full" value={roomNameDraft} onChange={e=>setRoomNameDraft(e.target.value)}/></label><label className="block text-sm my-3">পরিচিতি / ঘোষণা<textarea maxLength={500} className="in w-full" value={roomAnnDraft} onChange={e=>setRoomAnnDraft(e.target.value)}/></label><p role="status" className="room-settings-feedback">{seatError}</p><button disabled={roomSaveBusy||!roomNameDraft.trim()} className="back-card" onClick={()=>void saveRoomProfile()}>{roomSaveBusy?'সেভ হচ্ছে…':'প্রোফাইল সেভ করুন'}</button></>}<div className="room-info-grid"><div>Room Value<b>{roomCoinTotal.toLocaleString()}</b></div><div>Members<b>{liveMembers.length}</b></div></div><h3>📢 Announcement</h3><p>{room.ann||'সবাইকে স্বাগতম!'}</p><h3>রুমের সদস্য</h3>{liveMembers.map(m=><button className="back-card" key={m.uid} onClick={()=>{setRoomProfileOpen(false);onOpenUsers(m.uid)}}>{m.name} · ID {m.id}</button>)}</section></div>}
-      {moreOpen&&<div className="room-sheet-overlay"><section className="room-more-card"><header className="flex justify-between"><h3>✨ More</h3><button className="back-card" onClick={()=>setMoreOpen(false)}>‹ ফিরে যান</button></header><div className="room-info-grid">{[['🎛️','ভয়েস ও রুমের টুলস',()=>setToolsOpen(true)],['🎮','Games',()=>setShowGameDrawer(true)],['🏠','Room Profile',()=>setRoomProfileOpen(true)],['🎁','Gift',()=>setShowGiftModal(true)],['🔊','Audio',()=>{voice.unlock();setIsRoomSoundOn(true)}],['🪙','Wallet',onOpenWallet],['⚙️','Settings',()=>setPolicyOpen(true)]].map(([icon,label,action])=><button className="room-tool" key={String(label)} onClick={()=>{setMoreOpen(false);(action as ()=>void)()}}><span>{String(icon)}</span>{String(label)}</button>)}</div></section></div>}
+      {roomProfileOpen&&<div className="room-sheet-overlay"><section className="room-profile-card"><button className="back-card" onClick={()=>setRoomProfileOpen(false)}>‹ ফিরে যান</button><h2 data-no-translate="true"><Home size={18} style={{display:'inline',verticalAlign:'-2px'}} /> {room.name}</h2><button className="back-card" onClick={()=>void followRoom()}>{isFollowed?'♥ Following room':'♡ Follow room'}</button><p>ID: {(room as any).publicId||room.id}</p>{isCurrentUserHost&&<><ProfilePhotoEditor roomId={room.id}/><div className="room-settings-section"><h3>সিট সংখ্যা পরিবর্তন (Seat Count)</h3><div className="flex flex-wrap gap-2 my-2.5">{[5,8,10,12,15,16,20].map(cnt=><button key={cnt} type="button" className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all ${roomSeatCountDraft===cnt?'bg-amber-400 text-slate-950 shadow-md shadow-amber-400/40 scale-105':'bg-white/10 text-white hover:bg-white/20'}`} onClick={()=>setRoomSeatCountDraft(cnt)}>{cnt} সিট ({cnt} Seats)</button>)}</div><p className="text-xs text-[#cdbfa8]">রুমের সিট সংখ্যা পছন্দ করুন। সেভ করলে রুমে তৎক্ষণাৎ নতুন সিট লেআউট তৈরি হবে।</p></div><div className="room-settings-section"><h3>রুমের থিম (Room Theme)</h3><div className="grid grid-cols-4 gap-2 my-2.5">{roomThemeDetails.map((theme,i)=><button key={theme.id} type="button" className={`h-16 rounded-xl border-2 flex flex-col items-center justify-center p-1 relative transition-all ${roomThemeDraft===i?'border-amber-400 scale-105 shadow-lg shadow-amber-400/30 ring-2 ring-amber-300':'border-white/20 opacity-80 hover:opacity-100'}`} style={{background:theme.bg}} onClick={()=>{setRoomThemeDraft(i);setRoomBackgroundDraft('')}}>{roomThemeDraft===i&&<span className="absolute top-1 right-1 text-xs text-amber-300 font-black">✓</span>}<small className="text-[10px] text-white font-bold drop-shadow leading-tight text-center">{theme.name}</small></button>)}</div><p className="text-xs text-[#cdbfa8]">থিম ক্লিক করে প্রিভিউ দেখুন এবং প্রোফাইল সেভ করুন।</p></div><div className="room-settings-section"><h3>গ্যালারির রুম ব্যাকগ্রাউন্ড</h3><div className="room-background-options"><button type="button" aria-pressed={!roomBackgroundDraft} onClick={()=>setRoomBackgroundDraft('')}>সাধারণ থিম</button>{mediaAssets.filter(a=>a.kind==='room_background').map(a=><button key={a.id} type="button" aria-pressed={roomBackgroundDraft===a.id} onClick={()=>setRoomBackgroundDraft(a.id)}><img src={a.image} alt={a.name}/><small>{a.name}</small></button>)}</div></div><label className="room-lock-toggle"><input type="checkbox" checked={roomLockedDraft} onChange={e=>setRoomLockedDraft(e.target.checked)}/><span>{roomLockedDraft?<><Lock size={13} style={{display:'inline',verticalAlign:'-2px'}} /> Room locked</>:<><Unlock size={13} style={{display:'inline',verticalAlign:'-2px'}} /> Room unlocked</>}</span></label><p>Save to apply. Locked rooms allow the owner, room admins and existing members.</p><label className="block text-sm my-3">রুমের নাম<input maxLength={80} className="in w-full" value={roomNameDraft} onChange={e=>setRoomNameDraft(e.target.value)}/></label><label className="block text-sm my-3">পরিচিতি / ঘোষণা<textarea maxLength={500} className="in w-full" value={roomAnnDraft} onChange={e=>setRoomAnnDraft(e.target.value)}/></label><p role="status" className="room-settings-feedback">{seatError}</p><button disabled={roomSaveBusy||!roomNameDraft.trim()} className="back-card" onClick={()=>void saveRoomProfile()}>{roomSaveBusy?'সেভ হচ্ছে…':'প্রোফাইল সেভ করুন'}</button></>}<div className="room-info-grid"><div>Room Value<b>{roomCoinTotal.toLocaleString()}</b></div><div>Members<b>{liveMembers.length}</b></div></div><h3><Megaphone size={15} style={{display:'inline',verticalAlign:'-2px'}} /> Announcement</h3><p>{room.ann||'সবাইকে স্বাগতম!'}</p><h3>রুমের সদস্য</h3>{liveMembers.map(m=><button className="back-card" key={m.uid} onClick={()=>{setRoomProfileOpen(false);onOpenUsers(m.uid)}}>{m.name} · ID {m.id}</button>)}</section></div>}
+      {moreOpen&&<div className="room-sheet-overlay"><section className="room-more-card"><header className="flex justify-between"><h3><Sparkles size={16} style={{display:'inline',verticalAlign:'-2px'}} /> More</h3><button className="back-card" onClick={()=>setMoreOpen(false)}>‹ ফিরে যান</button></header><div className="room-info-grid">{[[<SlidersHorizontal key="t1" size={20} />,'ভয়েস ও রুমের টুলস',()=>setToolsOpen(true)],[<Gamepad2 key="t2" size={20} />,'Games',()=>setShowGameDrawer(true)],[<Home key="t3" size={20} />,'Room Profile',()=>setRoomProfileOpen(true)],[<Gift key="t4" size={20} />,'Gift',()=>setShowGiftModal(true)],[<Volume2 key="t5" size={20} />,'Audio',()=>{voice.unlock();setIsRoomSoundOn(true)}],[<Coins key="t6" size={20} />,'Wallet',onOpenWallet],[<Settings key="t7" size={20} />,'Settings',()=>setPolicyOpen(true)]].map(([icon,label,action])=><button className="room-tool" key={String(label)} onClick={()=>{setMoreOpen(false);(action as ()=>void)()}}><span>{icon as React.ReactNode}</span>{String(label)}</button>)}</div></section></div>}
       {/* In-Room Game Drawer Modal */}
       {showGameDrawer && (
         <div className="fixed inset-0 z-50 bg-black/80 flex items-end justify-center p-0">
-          <div className="w-full max-w-md bg-gradient-to-b from-indigo-950 via-slate-950 to-black border-t-2 border-purple-500/50 rounded-t-3xl p-4 text-white max-h-[80vh] flex flex-col">
+          <div className="w-full max-w-md bg-gradient-to-b from-[#2e153f] via-[#1e0729] to-[#14041f] border-t-2 border-[#d4a017]/60 rounded-t-3xl p-4 text-white max-h-[80vh] flex flex-col">
             <div className="flex justify-between items-center pb-2 border-b border-white/10 mb-3">
               <h3 className="font-black text-base text-amber-300 flex items-center gap-1.5">
                 <Gamepad2 size={18} /> রুমের ভিতর গেম খেলুন (Play in Room)
               </h3>
               <button onClick={() => setShowGameDrawer(false)} className="back-card">‹ ফিরে যান</button>
             </div>
-            <p className="text-xs text-purple-200 mb-3">
+            <p className="text-xs text-[#cdbfa8] mb-3">
               গেম চলাকালীন আপনি রুমের ভেতরেই থাকবেন এবং যেকোনো সময় গেমে বাজি ধরে কয়েন জিততে পারবেন!
             </p>
 
@@ -522,7 +555,7 @@ export const VoiceRoomView: React.FC<Props> = ({
                   <span className="text-4xl drop-shadow mb-1">{g.icon}</span>
                   <div>
                     <h4 className="font-black text-xs text-white">{g.name}</h4>
-                    <p className="text-[10px] text-gray-300 mt-0.5 leading-tight">{g.desc}</p>
+                    <p className="text-[10px] text-[#cdbfa8] mt-0.5 leading-tight">{g.desc}</p>
                   </div>
                   <span className="text-[10px] font-bold text-amber-300 bg-black/40 px-2 py-0.5 rounded-full mt-1">
                     ▶ খেলুন
@@ -537,9 +570,9 @@ export const VoiceRoomView: React.FC<Props> = ({
       {/* Real-time In-Room Gift Modal Drawer */}
       {showGiftModal && (
         <div className="fixed inset-0 z-50 bg-black/80 flex items-end justify-center p-0" data-gift-dialog="true">
-          <div className="w-full max-w-md bg-gradient-to-b from-[#21163e] to-[#0f0920] border-t-2 border-pink-500/50 rounded-t-3xl p-4 text-white max-h-[85vh] flex flex-col">
+          <div className="w-full max-w-md bg-gradient-to-b from-[#2e153f] to-[#14041f] border-t-2 border-[#d4a017]/70 rounded-t-3xl p-4 text-white max-h-[85vh] flex flex-col">
             <div className="flex justify-between items-center pb-2 border-b border-white/10 mb-2">
-              <h3 className="font-black text-base text-pink-300 flex items-center gap-1.5">
+              <h3 className="font-black text-base text-[#ffe9a8] flex items-center gap-1.5">
                 <Gift size={18} /> রিয়েল-টাইম গিফট পাঠান (Live Gift)
               </h3>
               <button onClick={() => setShowGiftModal(false)} className="back-card">‹ ফিরে যান</button>
@@ -548,10 +581,10 @@ export const VoiceRoomView: React.FC<Props> = ({
             {/* Recipient Selection */}
             <div className="mb-2">
               <div className="flex items-center justify-between text-xs mb-1.5">
-                <span className="text-purple-200 font-bold">প্রাপক বেছে নিন:</span>
+                <span className="text-[#ffe9a8] font-bold">প্রাপক বেছে নিন:</span>
                 <button 
                   type="button"
-                  className="text-xs text-cyan-300 font-bold underline"
+                  className="text-xs text-[#ffe9a8] font-bold underline"
                   onClick={() => {
                     const allUids = liveSeats.filter(s => s?.uid && s.uid !== myUid).map(s => s.uid);
                     if (allUids.length === giftRecipients.length) setGiftRecipients([]);
@@ -571,7 +604,7 @@ export const VoiceRoomView: React.FC<Props> = ({
                       type="button"
                       className={`shrink-0 flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs transition-all ${
                         isSelected 
-                          ? 'bg-pink-600 text-white border border-pink-300 shadow-md shadow-pink-600/40' 
+                          ? 'bg-[#d4a017] text-[#2a1500] border border-[#ffe9a8] shadow-md shadow-[#8a5a12]/40' 
                           : 'bg-white/10 text-gray-300 border border-white/10'
                       }`}
                       onClick={() => {
@@ -594,7 +627,7 @@ export const VoiceRoomView: React.FC<Props> = ({
                       type="button"
                       className={`shrink-0 flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs transition-all ${
                         isSelected 
-                          ? 'bg-pink-600 text-white border border-pink-300 shadow-md shadow-pink-600/40' 
+                          ? 'bg-[#d4a017] text-[#2a1500] border border-[#ffe9a8] shadow-md shadow-[#8a5a12]/40' 
                           : 'bg-white/10 text-gray-300 border border-white/10'
                       }`}
                       onClick={() => {
@@ -620,13 +653,13 @@ export const VoiceRoomView: React.FC<Props> = ({
                   onClick={() => setSelectedGiftIndex(i)}
                   className={`border rounded-2xl p-2 flex flex-col items-center justify-center transition-all ${
                     selectedGiftIndex === i
-                      ? 'bg-gradient-to-b from-pink-600 to-purple-700 border-amber-300 shadow-lg shadow-pink-600/30 scale-105'
+                      ? 'bg-gradient-to-b from-[#ffe9a8] to-[#d4a017] text-[#2a1500] border-[#ffe9a8] shadow-lg shadow-[#8a5a12]/40 scale-105'
                       : 'bg-white/5 hover:bg-white/10 border-white/10'
                   }`}
                 >
-                  <span className="text-3xl mb-0.5">{g.emoji}</span>
+                  <span className="mb-0.5 text-amber-300 flex">{React.createElement(GIFT_ICONS[i] ?? Gift, { size: 30 })}</span>
                   <span className="font-bold text-xs truncate max-w-full">{g.name}</span>
-                  <span className="text-[10px] text-amber-300 font-bold mt-0.5">🪙 {g.cost.toLocaleString()}</span>
+                  <span className="text-[10px] text-amber-300 font-bold mt-0.5 flex items-center gap-0.5"><Coins size={11} /> {g.cost.toLocaleString()}</span>
                 </button>
               ))}
             </div>
@@ -634,7 +667,7 @@ export const VoiceRoomView: React.FC<Props> = ({
             {/* Quantity Selector & Cost Summary */}
             <div className="space-y-2 border-t border-white/10 pt-2.5">
               <div className="flex items-center justify-between text-xs">
-                <span className="text-purple-200">সংখ্যা বেছে নিন:</span>
+                <span className="text-[#ffe9a8]">সংখ্যা বেছে নিন:</span>
                 <div className="flex gap-1.5">
                   {[1, 7, 77, 177, 777].map(num => (
                     <button
@@ -652,7 +685,7 @@ export const VoiceRoomView: React.FC<Props> = ({
               </div>
 
               {giftStatus && (
-                <p className="text-xs text-center font-bold text-cyan-300 bg-cyan-950/60 p-1.5 rounded-lg border border-cyan-800">
+                <p className="text-xs text-center font-bold text-[#ffe9a8] bg-[#8a5a12]/30 p-1.5 rounded-lg border border-[#d4a017]/60">
                   {giftStatus}
                 </p>
               )}
@@ -660,23 +693,23 @@ export const VoiceRoomView: React.FC<Props> = ({
               <div className="flex items-center justify-between bg-black/40 p-2.5 rounded-xl border border-white/10">
                 <div>
                   <small className="text-gray-400 block text-[10px]">মোট খরচ:</small>
-                  <b className="text-amber-300 text-sm">
-                    🪙 {((allAvailableGifts[selectedGiftIndex]?.cost || 0) * giftQuantity * Math.max(1, giftRecipients.length)).toLocaleString()} কয়েন
+                  <b className="text-amber-300 text-sm flex items-center gap-1">
+                    <Coins size={14} /> {((allAvailableGifts[selectedGiftIndex]?.cost || 0) * giftQuantity * Math.max(1, giftRecipients.length)).toLocaleString()} কয়েন
                   </b>
                 </div>
                 <button
                   type="button"
                   disabled={giftBusy}
                   onClick={() => void handleRealTimeGift()}
-                  className="px-5 py-2 rounded-xl bg-gradient-to-r from-pink-500 via-rose-500 to-amber-500 text-white font-black text-sm hover:brightness-110 active:scale-95 shadow-lg shadow-pink-500/30 disabled:opacity-50"
+                  className="px-5 py-2 rounded-xl bg-gradient-to-r from-[#ffe9a8] via-[#d4a017] to-[#8a5a12] text-[#2a1500] font-black text-sm hover:brightness-110 active:scale-95 shadow-lg shadow-[#8a5a12]/40 disabled:opacity-50"
                 >
-                  {giftBusy ? 'পাঠাচ্ছে…' : '🚀 Send Gift'}
+                  {giftBusy ? 'পাঠাচ্ছে…' : <><Rocket size={14} style={{display:'inline',verticalAlign:'-2px'}} /> Send Gift</>}
                 </button>
               </div>
 
               <div className="flex items-center justify-between text-[11px] text-gray-400 px-1">
-                <span>ওয়ালেট ব্যালেন্স: <b className="text-amber-400">🪙 {user.coins.toLocaleString()}</b></span>
-                <button type="button" onClick={onOpenWallet} className="text-cyan-300 underline font-bold">রিচার্জ করুন ›</button>
+                <span>ওয়ালেট ব্যালেন্স: <b className="text-amber-400"><Coins size={12} style={{display:'inline',verticalAlign:'-2px'}} /> {user.coins.toLocaleString()}</b></span>
+                <button type="button" onClick={onOpenWallet} className="text-[#ffe9a8] underline font-bold">রিচার্জ করুন ›</button>
               </div>
             </div>
           </div>
@@ -687,7 +720,7 @@ export const VoiceRoomView: React.FC<Props> = ({
 
       {/* Reaction Picker Popup */}
       {showReactionModal && (
-        <div className="absolute right-4 bottom-20 z-50 bg-slate-900 border border-white/20 p-2 rounded-2xl flex gap-2 shadow-xl">
+        <div className="absolute right-4 bottom-20 z-50 bg-[#2e153f] border border-[#d4a017]/50 p-2 rounded-2xl flex gap-2 shadow-xl">
           {REACTIONS.map(emoji => (
             <button
               key={emoji}
