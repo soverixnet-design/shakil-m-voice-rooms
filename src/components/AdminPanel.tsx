@@ -30,7 +30,14 @@ import {
   UserCheck,
   UserX,
   X,
-  DollarSign
+  DollarSign,
+  Ban,
+  Clock,
+  Gem,
+  Image,
+  Inbox,
+  Megaphone,
+  Plus
 } from 'lucide-react';
 
 interface AdminPanelProps {
@@ -199,7 +206,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
         } : r
       )
     }))) return;
-    onToast(`❌ [${req.userName}] এর রিচার্জ অনুরোধ বাতিল করা হয়েছে!`);
+    onToast(`[${req.userName}] এর রিচার্জ অনুরোধ বাতিল করা হয়েছে!`);
   };
 
   const handleDeleteRequest = async (reqId: string) => {
@@ -241,7 +248,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
         return { before: old, after: next, amount: next - old };
       });
       setRechargeResult({ ...balance, id: String(target.id), name: target.name, transactionId: ledger.id, time: new Date().toLocaleString('bn-BD') });
-      onToast(`${target.name}: ${balance.after.toLocaleString()} কয়েন — সেভ হয়েছে ✓`);
+      onToast(`${target.name}: ${balance.after.toLocaleString()} কয়েন — সেভ হয়েছে`);
       return true;
     } catch (error) {
       const message = error instanceof Error ? error.message : '';
@@ -261,7 +268,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
       });
       return { ...prev, userList: list };
     })) return;
-    onToast(`ইউজার [${editingUser.name}] এর তথ্য সংরক্ষিত হয়েছে! ✓`);
+    onToast(`ইউজার [${editingUser.name}] এর তথ্য সংরক্ষিত হয়েছে!`);
     setEditingUser(null);
   };
 
@@ -275,7 +282,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
       });
       return { ...prev, userList: list };
     })) return;
-    onToast(`ইউজার [${target.name}] ${newStatus === 'banned' ? 'সাসপেন্ড / ব্যান করা হয়েছে 🚫' : 'আনব্যান করা হয়েছে 🟢'}`);
+    onToast(`ইউজার [${target.name}] ${newStatus === 'banned' ? 'সাসপেন্ড / ব্যান করা হয়েছে' : 'আনব্যান করা হয়েছে'}`);
   };
 
   // 5. TOGGLE ADMIN ROLE
@@ -291,7 +298,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
       });
       return { ...prev, userList: list };
     })) return;
-    onToast(`ইউজার [${target.name}] এর SVIP লেভেল ${nextSvip} এ সেট করা হয়েছে! 👑`);
+    onToast(`ইউজার [${target.name}] এর SVIP লেভেল ${nextSvip} এ সেট করা হয়েছে!`);
   };
 
   // 7. DELETE USER
@@ -331,7 +338,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
     }))) return;
 
     setNewRoomName('');
-    onToast(`নতুন ভয়েস রুম "${newRoom.name}" সফলভাবে লাইভ করা হয়েছে! 🎉`);
+    onToast(`নতুন ভয়েস রুম "${newRoom.name}" সফলভাবে লাইভ করা হয়েছে!`);
   };
 
   // 9. DELETE ROOM
@@ -351,7 +358,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
       ...prev,
       rooms: (prev.rooms || []).map((r: any) => r.id === editingRoom.id ? editingRoom : r)
     }))) return;
-    onToast(`রুম "${editingRoom.name}" এর তথ্য আপডেট হয়েছে! ✓`);
+    onToast(`রুম "${editingRoom.name}" এর তথ্য আপডেট হয়েছে!`);
     setEditingRoom(null);
   };
 
@@ -382,7 +389,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
 
     setNewGiftName('');
     setShowAddGiftModal(false);
-    onToast(`নতুন গিফট [${giftObj.name} ${giftObj.icon}] (${p.toLocaleString()} 🪙) সফলভাবে যোগ হয়েছে! 🎁`);
+    onToast(`নতুন গিফট [${giftObj.name} ${giftObj.icon}] (${p.toLocaleString()} কয়েন) সফলভাবে যোগ হয়েছে!`);
   };
 
   // 12. DELETE GIFT
@@ -401,7 +408,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
       ...prev,
       customGifts: (prev.customGifts || []).map((g: any) => g.id === giftId ? { ...g, price: newPrice } : g)
     }))) return;
-    onToast('গিফটের মূল্য আপডেট করা হয়েছে ✓');
+    onToast('গিফটের মূল্য আপডেট করা হয়েছে');
   };
 
   // 14. ADD RECHARGE PACKAGE
@@ -418,7 +425,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
     }))) return;
     setNewPkgCoins('');
     setNewPkgBdt('');
-    onToast(`নতুন কয়েন প্যাকেজ (${c.toLocaleString()} 🪙 = ৳${b}) যোগ হয়েছে!`);
+    onToast(`নতুন কয়েন প্যাকেজ (${c.toLocaleString()} কয়েন = ৳${b}) যোগ হয়েছে!`);
   };
 
   // 15. DELETE PACKAGE
@@ -443,7 +450,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
         t: bannerText.trim()
       }
     }))) return;
-    onToast('অ্যানাউন্সমেন্ট ব্যানার সফলভাবে সংরক্ষিত হয়েছে ✓');
+    onToast('অ্যানাউন্সমেন্ট ব্যানার সফলভাবে সংরক্ষিত হয়েছে');
   };
 
   // 17. SAVE BUSINESS SETTINGS
@@ -456,7 +463,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
       welcomeCoins: wel,
       supportPhone: supportPhone.trim()
     }))) return;
-    onToast('ব্যবসা ও সিস্টেম সেটিংস সফলভাবে সংরক্ষিত হয়েছে ✓');
+    onToast('ব্যবসা ও সিস্টেম সেটিংস সফলভাবে সংরক্ষিত হয়েছে');
   };
 
   // Filtered Users List
@@ -484,13 +491,13 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
             <div className="w-11 h-11 rounded-2xl bg-gradient-to-tr from-amber-400 to-amber-600 flex items-center justify-center text-2xl shadow-lg border border-amber-300">
-              👑
+              <Crown size={24} className="text-amber-900" />
             </div>
             <div>
               <div className="flex items-center gap-2 flex-wrap">
                 <h2 className="text-sm font-black text-amber-300">Shakil Admin — সুপার অ্যাডমিন প্যানেল</h2>
                 <span className="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 font-bold text-[10px] border border-amber-500/40">
-                  👑 যাচাইকৃত ওনার
+                  <Crown size={11} className="inline" /> যাচাইকৃত ওনার
                 </span>
                 <span className="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-bold text-[10px] border border-emerald-500/40 animate-pulse">
                   লাইভ ডেটা
@@ -514,7 +521,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
         <div className="grid grid-cols-4 gap-2 pt-2 border-t border-white/10 text-center">
           <div className="bg-white/5 p-2 rounded-xl border border-white/5">
             <span className="text-[10px] text-gray-400 block">মোট ইউজার</span>
-            <b className="text-cyan-300 text-xs">{userList.length} জন</b>
+            <b className="text-amber-300 text-xs">{userList.length} জন</b>
           </div>
           <div className="bg-white/5 p-2 rounded-xl border border-white/5">
             <span className="text-[10px] text-gray-400 block">একটিভ রুম</span>
@@ -522,7 +529,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
           </div>
           <div className="bg-white/5 p-2 rounded-xl border border-white/5">
             <span className="text-[10px] text-gray-400 block">আপনার ব্যালেন্স</span>
-            <b className="text-amber-400 text-xs">🪙 {appState.coins?.toLocaleString()}</b>
+            <b className="text-amber-400 text-xs"><Coins size={11} className="inline" /> {appState.coins?.toLocaleString()}</b>
           </div>
           <div className="bg-white/5 p-2 rounded-xl border border-white/5">
             <span className="text-[10px] text-gray-400 block">গিফট আইটেম</span>
@@ -536,20 +543,20 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
       {/* 2. Navigation Tabs */}
       <div hidden={embedded} className="admin-tabs flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none">
         {[
-          { id: 'users', label: '👥 ইউজার ও কয়েন', icon: Users },
+          { id: 'users', label: 'ইউজার ও কয়েন', icon: Users },
           {
             id: 'requests',
-            label: `📥 রিচার্জ অনুরোধ${pendingRequestsCount > 0 ? ` (${pendingRequestsCount})` : ''}`,
+            label: `রিচার্জ অনুরোধ${pendingRequestsCount > 0 ? ` (${pendingRequestsCount})` : ''}`,
             icon: Coins,
             hasBadge: pendingRequestsCount > 0
           },
-          { id: 'quick_boost', label: '👑 অ্যাডমিন ওয়ালেট বুস্ট', icon: Zap },
-          { id: 'rooms', label: '🎙️ ভয়েস রুম', icon: Radio },
-          { id: 'gifts', label: '🎁 গিফট শপ', icon: Gift },
-          { id: 'packages', label: '🛍️ রিচার্জ প্যাকেজ', icon: ShoppingBag },
-          { id: 'banner', label: '📢 নোটিশ ও ব্যানার', icon: Bell },
-          { id: 'events', label: '🏆 ইভেন্ট ও পুরস্কার', icon: Gift },
-          { id: 'system', label: '⚙️ ব্যবসা ও সেটিংস', icon: Settings }
+          { id: 'quick_boost', label: 'অ্যাডমিন ওয়ালেট বুস্ট', icon: Zap },
+          { id: 'rooms', label: 'ভয়েস রুম', icon: Radio },
+          { id: 'gifts', label: 'গিফট শপ', icon: Gift },
+          { id: 'packages', label: 'রিচার্জ প্যাকেজ', icon: ShoppingBag },
+          { id: 'banner', label: 'নোটিশ ও ব্যানার', icon: Bell },
+          { id: 'events', label: 'ইভেন্ট ও পুরস্কার', icon: Gift },
+          { id: 'system', label: 'ব্যবসা ও সেটিংস', icon: Settings }
         ].map((t) => {
           const Icon = t.icon;
           const isActive = activeTab === t.id;
@@ -591,26 +598,26 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
             const ok = await handleGiveCoinsToUser(matches[0], amount, 'add', 'ID দিয়ে অ্যাডমিন রিচার্জ');
             if (ok) setRechargeAmount('');
           }}>
-            <h3 className="font-bold text-amber-300">⚡ শুধু ID দিয়ে কয়েন রিচার্জ</h3>
+            <h3 className="font-bold text-amber-300"><Zap size={14} className="inline" /> শুধু ID দিয়ে কয়েন রিচার্জ</h3>
             <p className="text-gray-400">ইউজারের প্রোফাইলে দেখানো ID লিখুন। নাম লাগবে না।</p>
             <label className="block">ইউজার ID<input className="in w-full mt-1" inputMode="numeric" value={rechargeId} onChange={e => setRechargeId(e.target.value)} placeholder="ইউজারের ID নম্বর" required /></label>
             <label className="block">কয়েনের পরিমাণ<input className="in w-full mt-1" inputMode="numeric" value={rechargeAmount} onChange={e => setRechargeAmount(e.target.value)} placeholder="যেমন 100000" required /></label>
-            {rechargeUser && <div className="rounded-xl border border-cyan-400/30 bg-cyan-950/30 p-3 space-y-2" aria-live="polite">
+            {rechargeUser && <div className="rounded-xl border border-amber-400/30 bg-amber-950/30 p-3 space-y-2" aria-live="polite">
               <b className="block">{rechargeUser.name} · ID {rechargeUser.id}</b>
-              <div className="flex justify-between"><span>এখন আছে</span><b>🪙 {Number(rechargeUser.coins || 0).toLocaleString()}</b></div>
+              <div className="flex justify-between"><span>এখন আছে</span><b><Coins size={11} className="inline" /> {Number(rechargeUser.coins || 0).toLocaleString()}</b></div>
               <div className="flex justify-between"><span>আপনি দিচ্ছেন</span><b className="text-amber-300">+ {validPreview ? previewAmount.toLocaleString() : '0'}</b></div>
-              <div className="flex justify-between border-t border-white/10 pt-2"><span>রিচার্জের পর হবে</span><b className="text-green-300">🪙 {(Number(rechargeUser.coins || 0) + (validPreview ? previewAmount : 0)).toLocaleString()}</b></div>
+              <div className="flex justify-between border-t border-white/10 pt-2"><span>রিচার্জের পর হবে</span><b className="text-green-300"><Coins size={11} className="inline" /> {(Number(rechargeUser.coins || 0) + (validPreview ? previewAmount : 0)).toLocaleString()}</b></div>
             </div>}
             {rechargeId && !usersLoading && !rechargeUser && <p role="status" className="text-rose-300">{usersError || (rechargeMatches.length > 1 ? 'একই ID একাধিক অ্যাকাউন্টে আছে।' : 'এই ID-তে ইউজার পাওয়া যায়নি।')}</p>}
-            <button type="submit" disabled={savingCoins || usersLoading || Boolean(usersError) || !rechargeUser || !validPreview} className="b g w-full disabled:opacity-50">{savingCoins ? 'সেভ হচ্ছে…' : '🪙 রিচার্জ দিন'}</button>
+            <button type="submit" disabled={savingCoins || usersLoading || Boolean(usersError) || !rechargeUser || !validPreview} className="b g w-full disabled:opacity-50">{savingCoins ? 'সেভ হচ্ছে…' : <><Coins size={13} className="inline" /> রিচার্জ দিন</>}</button>
             {savingCoins && <p role="status" className="text-amber-300">রিচার্জ সেভ হচ্ছে… সফল বার্তা আসা পর্যন্ত অপেক্ষা করুন।</p>}
             {rechargeResult && <div role={rechargeResult.error ? 'alert' : 'status'} className={`rounded-xl border p-3 space-y-2 ${rechargeResult.error ? 'border-rose-400/40 bg-rose-950/40 text-rose-200' : 'border-green-400/40 bg-green-950/40 text-green-100'}`}>
               {rechargeResult.error ? <b>{rechargeResult.error}</b> : <>
-                <b className="block text-green-300 text-sm">✅ সফল — ইউজারের অ্যাকাউন্টে কয়েন সেভ হয়েছে</b>
+                <b className="block text-green-300 text-sm"><CheckCircle size={13} className="inline" /> সফল — ইউজারের অ্যাকাউন্টে কয়েন সেভ হয়েছে</b>
                 <p>{rechargeResult.name} · ID {rechargeResult.id}</p>
-                <p>আগে ছিল: 🪙 {rechargeResult.before.toLocaleString()}</p>
+                <p>আগে ছিল: <Coins size={11} className="inline" /> {rechargeResult.before.toLocaleString()}</p>
                 <p>আপডেট: {rechargeResult.amount >= 0 ? '+' : ''}{rechargeResult.amount.toLocaleString()} কয়েন</p>
-                <p className="font-bold">সেভ হওয়ার পর মোট: 🪙 {rechargeResult.after.toLocaleString()}</p>
+                <p className="font-bold">সেভ হওয়ার পর মোট: <Coins size={11} className="inline" /> {rechargeResult.after.toLocaleString()}</p>
                 <p className="text-[10px] break-all opacity-75">লেনদেন ID: {rechargeResult.transactionId} · {rechargeResult.time}</p>
               </>}
             </div>}
@@ -621,7 +628,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
             <p className="text-xs text-gray-300">বর্তমান ইউজার তথ্য CSV হিসেবে পাবেন। Google Sheets → File → Import দিয়ে খুলুন। এটি ডাউনলোড করার সময়ের তথ্য।</p>
             <div className="flex items-center justify-between">
               <div>
-                <h3 className="font-bold text-sm text-cyan-300 flex items-center gap-1.5">
+                <h3 className="font-bold text-sm text-amber-300 flex items-center gap-1.5">
                   <Users size={16} /> সকল ইউজার ম্যানেজমেন্ট ও কয়েন বিতরণ
                 </h3>
                 <p className="text-[11px] text-gray-300">
@@ -630,7 +637,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
               </div>
               <button
                 onClick={() => setShowAddUserModal(true)}
-                className="px-3 py-1.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 font-bold text-white text-[11px] shadow active:scale-95 flex items-center gap-1"
+                className="px-3 py-1.5 rounded-xl bg-gradient-to-r from-[#ffe9a8] via-[#d4a017] to-[#8a5a12] font-bold text-slate-950 text-[11px] shadow active:scale-95 flex items-center gap-1"
               >
                 <PlusCircle size={14} />
                 <span>নতুন ইউজার</span>
@@ -677,7 +684,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                 <div className="flex items-center gap-1.5">
                   <b className="text-white text-xs">{appState.name} (আপনার নিজস্ব অ্যাকাউন্ট)</b>
                   <span className="px-1.5 py-0.5 rounded bg-amber-500/30 text-amber-300 text-[9px] font-black border border-amber-400/30">
-                    👑 Root Admin
+                    <Crown size={12} className="inline" /> Root Admin
                   </span>
                 </div>
                 <p className="text-[10px] text-gray-400">ID: {appState.id} · দেশ: {appState.country}</p>
@@ -686,12 +693,12 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
 
             <div className="flex items-center gap-2">
               <div className="text-right">
-                <span className="font-black text-amber-300 text-xs block">🪙 {appState.coins?.toLocaleString()}</span>
+                <span className="font-black text-amber-300 text-xs block"><Coins size={11} className="inline" /> {appState.coins?.toLocaleString()}</span>
                 <span className="text-[9px] text-purple-300">SVIP {appState.svip}</span>
               </div>
               <button
                 onClick={() => {
-                  void onUpdateCoins(50000, 'অ্যাডমিন কুইক বুস্ট').then(ok => { if(ok) onToast('আপনার অ্যাকাউন্টে ৫০,০০০ কয়েন সেভ হয়েছে! 🪙'); });
+                  void onUpdateCoins(50000, 'অ্যাডমিন কুইক বুস্ট').then(ok => { if(ok) onToast('আপনার অ্যাকাউন্টে ৫০,০০০ কয়েন সেভ হয়েছে!'); });
                 }}
                 className="px-2.5 py-1.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 text-slate-950 font-black text-[10px] active:scale-95 shadow"
               >
@@ -747,7 +754,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                             )}
                             {isBanned && (
                               <span className="px-1.5 py-0.2 rounded bg-rose-500/20 text-rose-300 text-[9px] font-bold">
-                                🚫 সাসপেন্ডেড
+                                <Ban size={10} className="inline" /> সাসপেন্ডেড
                               </span>
                             )}
                           </div>
@@ -760,10 +767,10 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                       {/* Balances */}
                       <div className="text-right">
                         <span className="font-black text-amber-300 text-xs block">
-                          🪙 {(u.coins || 0).toLocaleString()}
+                          <Coins size={11} className="inline" /> {(u.coins || 0).toLocaleString()}
                         </span>
-                        <span className="text-[10px] text-cyan-300 font-bold">
-                          💎 {(u.diamond || 0).toLocaleString()}
+                        <span className="text-[10px] text-amber-300 font-bold">
+                          <Gem size={11} className="inline" /> {(u.diamond || 0).toLocaleString()}
                         </span>
                       </div>
                     </div>
@@ -807,7 +814,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                           className="p-1 rounded-lg bg-white/5 hover:bg-white/10 text-purple-300 text-[10px] font-bold border border-white/5 active:scale-95"
                           title="SVIP লেভেল পরিবর্তন করুন"
                         >
-                          👑 SVIP {u.svip || 0}
+                          <Crown size={10} className="inline" /> SVIP {u.svip || 0}
                         </button>
 
                         {/* Admin Toggle */}
@@ -820,7 +827,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                           }`}
                           title="অ্যাডমিন ভূমিকা টগল করুন"
                         >
-                          🛡️
+                          <ShieldCheck size={12} />
                         </button>
 
                         {/* Ban / Unban */}
@@ -839,7 +846,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                         {/* Edit details */}
                         <button
                           onClick={() => setEditingUser({ ...u })}
-                          className="p-1 rounded-lg bg-white/5 hover:bg-white/10 text-cyan-300 border border-white/5 active:scale-95"
+                          className="p-1 rounded-lg bg-white/5 hover:bg-white/10 text-amber-300 border border-white/5 active:scale-95"
                           title="তথ্য এডিট করুন"
                         >
                           <Edit3 size={12} />
@@ -873,7 +880,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2.5">
                 <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-amber-400 to-rose-600 flex items-center justify-center text-xl shadow">
-                  📥
+                  <Inbox size={20} />
                 </div>
                 <div>
                   <h3 className="font-bold text-sm text-amber-300">ইউজার রিচার্জ অনুরোধ ও অনুমোদন সেন্টার</h3>
@@ -886,7 +893,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
 
             {/* Security Explanation Card */}
             <div className="p-3 bg-emerald-950/30 border border-emerald-500/30 rounded-xl flex items-center gap-2.5 text-[11px] text-emerald-200">
-              <span className="text-xl">🛡️</span>
+              <span className="text-xl"><ShieldCheck size={20} className="inline" /></span>
               <div className="leading-relaxed">
                 <b>সিকিউরিটি প্রোটেকশন চালু আছে:</b> ওয়ালেটে ব্যবহারকারীরা সরাসরি কোনো কয়েন যোগ করতে পারবে না। তারা প্যাকেজে ক্লিক করে আবেদন করলে এখানে জমা হবে। আপনি [অনুমোদন করুন] চাপলে স্বয়ংক্রিয়ভাবে ব্যবহারকারীর অ্যাকাউন্টে কয়েন পৌঁছে যাবে।
               </div>
@@ -926,7 +933,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
               })
               .length === 0 ? (
               <div className="gl p-8 text-center text-gray-400">
-                <span className="text-3xl block mb-2">✨</span>
+                <span className="text-3xl block mb-2"><Sparkles size={28} className="inline" /></span>
                 <b className="text-xs text-gray-300">কোনো রিচার্জ অনুরোধ পাওয়া যায়নি!</b>
                 <p className="text-[11px] text-gray-400 mt-1">
                   ইউজাররা ওয়ালেটে রিকোয়েস্ট সাবমিট করলে এই তালিকায় প্রদর্শিত হবে।
@@ -974,17 +981,17 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                         <div>
                           {isPending && (
                             <span className="px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-300 font-bold text-[10px] border border-amber-500/40 animate-pulse">
-                              ⏳ পেন্ডিং
+                              <Clock size={11} className="inline" /> পেন্ডিং
                             </span>
                           )}
                           {isApproved && (
                             <span className="px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 font-bold text-[10px] border border-emerald-500/40">
-                              ✓ অনুমোদিত ({req.approvedAt || 'অনুমোদিত'})
+                              <CheckCircle size={11} className="inline" /> অনুমোদিত ({req.approvedAt || 'অনুমোদিত'})
                             </span>
                           )}
                           {isRejected && (
                             <span className="px-2.5 py-1 rounded-full bg-rose-500/20 text-rose-300 font-bold text-[10px] border border-rose-500/40">
-                              ✕ বাতিল
+                              <X size={11} className="inline" /> বাতিল
                             </span>
                           )}
                         </div>
@@ -993,7 +1000,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                       {/* Package Info */}
                       <div className="flex items-center justify-between p-2 rounded-xl bg-black/40 border border-white/5 mb-3">
                         <div className="flex items-center gap-2">
-                          <span className="text-xl">🪙</span>
+                          <span className="text-xl"><Coins size={20} className="inline" /></span>
                           <div>
                             <span className="text-[10px] text-gray-400 block">অনুরোধকৃত কয়েন:</span>
                             <b className="text-sm font-black text-amber-300">
@@ -1016,7 +1023,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                           <>
                             <button
                               onClick={() => handleApproveRequest(req)}
-                              className="flex-1 py-2 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:brightness-110 font-bold text-slate-950 text-xs active:scale-95 shadow-md flex items-center justify-center gap-1.5"
+                              className="flex-1 py-2 rounded-xl bg-gradient-to-r from-[#ffe9a8] via-[#d4a017] to-[#8a5a12] hover:brightness-110 font-bold text-slate-950 text-xs active:scale-95 shadow-md flex items-center justify-center gap-1.5"
                             >
                               <CheckCircle size={14} />
                               <span>অনুমোদন করুন ও কয়েন দিন</span>
@@ -1057,7 +1064,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
         <div className="gl p-4 space-y-4">
           <div className="flex items-center gap-3">
             <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-amber-400 to-amber-600 flex items-center justify-center text-3xl shadow-xl border border-amber-300">
-              ⚡
+              <Zap size={28} />
             </div>
             <div>
               <h3 className="font-bold text-sm text-amber-300">অ্যাডমিন ইনস্ট্যান্ট ওয়ালেট বুস্ট</h3>
@@ -1078,7 +1085,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
             </div>
             <div className="text-right">
               <span className="text-[10px] text-gray-400 block">বর্তমান ব্যালেন্স</span>
-              <b className="text-sm font-black text-amber-400">🪙 {appState.coins?.toLocaleString()}</b>
+              <b className="text-sm font-black text-amber-400"><Coins size={11} className="inline" /> {appState.coins?.toLocaleString()}</b>
             </div>
           </div>
 
@@ -1097,11 +1104,11 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                 <button
                   key={item.amt}
                   onClick={() => {
-                    void onUpdateCoins(item.amt, 'অ্যাডমিন ইনস্ট্যান্ট বুস্ট').then(ok => { if(ok) onToast(`${item.label} কয়েন সেভ হয়েছে! 🪙`); });
+                    void onUpdateCoins(item.amt, 'অ্যাডমিন ইনস্ট্যান্ট বুস্ট').then(ok => { if(ok) onToast(`${item.label} কয়েন সেভ হয়েছে!`); });
                   }}
                   className="p-2.5 bg-gradient-to-r from-amber-500/20 to-orange-500/20 hover:from-amber-500 hover:to-orange-500 hover:text-slate-950 border border-amber-400/40 rounded-xl font-black text-amber-300 text-xs shadow transition-all active:scale-95 text-center"
                 >
-                  🪙 {item.label}
+                  <Coins size={12} className="inline" /> {item.label}
                 </button>
               ))}
             </div>
@@ -1109,11 +1116,11 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
             {/* Unlimited Coins Button */}
             <button
               onClick={() => {
-                void onUpdateCoins(99999999 - appState.coins, 'অ্যাডমিন ব্যালেন্স সেট').then(ok => { if (ok) onToast('ব্যালেন্স সেভ হয়েছে ✓'); });
+                void onUpdateCoins(99999999 - appState.coins, 'অ্যাডমিন ব্যালেন্স সেট').then(ok => { if (ok) onToast('ব্যালেন্স সেভ হয়েছে'); });
               }}
               className="w-full py-2.5 bg-gradient-to-r from-amber-400 via-orange-500 to-pink-600 rounded-xl font-black text-slate-950 text-xs shadow-lg active:scale-95 flex items-center justify-center gap-1.5"
             >
-              <Crown size={15} /> আনলিমিটেড কয়েন মোড সেট করুন (৯৯,৯৯৯,৯৯৯ 🪙)
+              <Crown size={15} /> আনলিমিটেড কয়েন মোড সেট করুন (৯৯,৯৯৯,৯৯৯ কয়েন)
             </button>
           </div>
 
@@ -1135,7 +1142,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                     onToast('সঠিক সংখ্যা লিখুন!');
                     return;
                   }
-                  void onUpdateCoins(val - appState.coins, 'অ্যাডমিন ব্যালেন্স সেট').then(ok => { if (ok) { onToast('ব্যালেন্স সেভ হয়েছে ✓'); setExactAdminCoins(''); } });
+                  void onUpdateCoins(val - appState.coins, 'অ্যাডমিন ব্যালেন্স সেট').then(ok => { if (ok) { onToast('ব্যালেন্স সেভ হয়েছে'); setExactAdminCoins(''); } });
                 }}
                 className="px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-bold text-xs active:scale-95"
               >
@@ -1151,11 +1158,11 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
               <button
                 onClick={() => {
                   onUpdateAppState((prev: any) => ({ ...prev, svip: 5 }));
-                  onToast('সর্বোচ্চ SVIP 5 এক্টিভ করা হয়েছে! 👑');
+                  onToast('সর্বোচ্চ SVIP 5 এক্টিভ করা হয়েছে!');
                 }}
                 className="p-2 rounded-xl bg-purple-500/20 border border-purple-400/40 text-purple-200 font-bold text-[11px] active:scale-95"
               >
-                👑 SVIP 5 সক্রিয় করুন
+                <Crown size={12} className="inline" /> SVIP 5 সক্রিয় করুন
               </button>
               <button
                 onClick={() => {
@@ -1164,11 +1171,11 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                     ownF: Array.from({ length: 18 }, (_, i) => i),
                     ownE: Array.from({ length: 15 }, (_, i) => i),
                   }));
-                  onToast('সমস্ত ১৮টি ফ্রেম এবং ১৫টি এন্ট্রি আনলক হয়েছে! 🚪');
+                  onToast('সমস্ত ১৮টি ফ্রেম এবং ১৫টি এন্ট্রি আনলক হয়েছে!');
                 }}
-                className="p-2 rounded-xl bg-cyan-500/20 border border-cyan-400/40 text-cyan-200 font-bold text-[11px] active:scale-95"
+                className="p-2 rounded-xl bg-amber-500/20 border border-amber-400/40 text-amber-200 font-bold text-[11px] active:scale-95"
               >
-                🖼️ সকল ফ্রেম ও এন্ট্রি আনলক
+                <Image size={12} className="inline" /> সকল ফ্রেম ও এন্ট্রি আনলক
               </button>
             </div>
           </div>
@@ -1286,13 +1293,13 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                       <p className="text-[10px] text-gray-400">
                         হোস্ট: {r.host} · {r.c} · ID: {r.id} · ট্যাগ: {r.tag}
                       </p>
-                      {r.ann && <p className="text-[9px] text-cyan-300 truncate max-w-[200px]">📢 {r.ann}</p>}
+                      {r.ann && <p className="text-[9px] text-amber-300 truncate max-w-[200px]"><Megaphone size={9} className="inline" /> {r.ann}</p>}
                     </div>
                   </div>
                   <div className="flex items-center gap-1.5">
                     <button
                       onClick={() => setEditingRoom({ ...r })}
-                      className="p-1.5 rounded-lg bg-cyan-600/20 hover:bg-cyan-600 text-cyan-300 hover:text-white border border-cyan-500/30 active:scale-95"
+                      className="p-1.5 rounded-lg bg-amber-600/20 hover:bg-amber-600 text-amber-300 hover:text-white border border-amber-500/30 active:scale-95"
                       title="রুম এডিট করুন"
                     >
                       <Edit3 size={14} />
@@ -1342,7 +1349,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                   <span className="text-2xl">{g.icon}</span>
                   <div>
                     <b className="text-white text-xs block">{g.name}</b>
-                    <span className="text-[10px] text-amber-300 font-black">🪙 {g.price?.toLocaleString()}</span>
+                    <span className="text-[10px] text-amber-300 font-black"><Coins size={10} className="inline" /> {g.price?.toLocaleString()}</span>
                   </div>
                 </div>
                 <div className="flex items-center gap-1">
@@ -1351,7 +1358,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                       const p = prompt(`"${g.name}" এর নতুন কয়েন মূল্য দিন:`, String(g.price));
                       if (p) handleUpdateGiftPrice(g.id, parseInt(p, 10));
                     }}
-                    className="p-1 rounded bg-white/10 text-cyan-300 hover:text-white"
+                    className="p-1 rounded bg-white/10 text-amber-300 hover:text-white"
                     title="মূল্য পরিবর্তন"
                   >
                     <Edit3 size={12} />
@@ -1411,7 +1418,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
               onClick={handleAddPackage}
               className="w-full py-2 bg-gradient-to-r from-amber-500 to-orange-500 rounded-xl font-bold text-slate-950 text-xs active:scale-95"
             >
-              ➕ প্যাকেজ যোগ করুন
+              <Plus size={13} className="inline" /> প্যাকেজ যোগ করুন
             </button>
           </div>
 
@@ -1422,7 +1429,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
               {packagesList.map((pkg: any, idx: number) => (
                 <div key={idx} className="p-2.5 bg-black/40 border border-white/10 rounded-xl flex items-center justify-between">
                   <div>
-                    <span className="font-black text-amber-300 text-xs block">🪙 {pkg.c?.toLocaleString()}</span>
+                    <span className="font-black text-amber-300 text-xs block"><Coins size={11} className="inline" /> {pkg.c?.toLocaleString()}</span>
                     <span className="text-[11px] text-emerald-400 font-bold">৳ {pkg.u} BDT</span>
                   </div>
                   <button
@@ -1443,7 +1450,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
       {/* ======================================================== */}
       {activeTab === 'banner' && (
         <div className="gl p-4 space-y-3">
-          <h3 className="font-bold text-sm text-cyan-300 flex items-center gap-1.5">
+          <h3 className="font-bold text-sm text-amber-300 flex items-center gap-1.5">
             <Bell size={16} /> নোটিশ, ব্যানার ও অ্যানাউন্সমেন্ট
           </h3>
           <p className="text-[11px] text-gray-300">
@@ -1460,9 +1467,9 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
 
           <button
             onClick={handleSaveBanner}
-            className="w-full py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-teal-500 font-black text-slate-950 text-xs active:scale-95"
+            className="w-full py-2.5 rounded-xl bg-gradient-to-r from-[#ffe9a8] via-[#d4a017] to-[#8a5a12] font-black text-slate-950 text-xs active:scale-95"
           >
-            ✓ ব্যানার আপডেট করুন
+            <CheckCircle size={13} className="inline" /> ব্যানার আপডেট করুন
           </button>
 
           {/* Quick Announcement Broadcast */}
@@ -1472,12 +1479,12 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
               onClick={() => {
                 const msg = prompt('সকল ইউজারের জন্য ব্রডকাস্ট নোটিশ লিখুন:');
                 if (msg) {
-                  onToast(`📢 ব্রডকাস্ট প্রেরিত: ${msg}`);
+                  onToast(`ব্রডকাস্ট প্রেরিত: ${msg}`);
                 }
               }}
               className="w-full py-2 rounded-xl bg-purple-600/30 border border-purple-400/40 text-purple-200 font-bold text-xs active:scale-95"
             >
-              📣 গ্লোবাল নোটিফিকেশন সেন্ড করুন
+              <Megaphone size={13} className="inline" /> গ্লোবাল নোটিফিকেশন সেন্ড করুন
             </button>
           </div>
         </div>
@@ -1540,7 +1547,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
               onClick={handleSaveBusinessSettings}
               className="w-full py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 font-black text-slate-950 text-xs active:scale-95 shadow"
             >
-              ✓ সেটিংস সংরক্ষণ করুন
+              <CheckCircle size={13} className="inline" /> সেটিংস সংরক্ষণ করুন
             </button>
           </div>
 
@@ -1559,7 +1566,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
               }}
               className="w-full py-2 rounded-xl bg-rose-600/30 hover:bg-rose-600 text-rose-200 hover:text-white border border-rose-500/40 text-xs font-bold active:scale-95"
             >
-              ⚠️ সম্পূর্ণ ডেটা রিসেট করুন
+              <AlertTriangle size={13} className="inline" /> সম্পূর্ণ ডেটা রিসেট করুন
             </button>
           </div>
         </div>
@@ -1570,12 +1577,12 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
       {/* ======================================================== */}
       {showAddUserModal && (
         <div className="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4">
-          <div className="w-full max-w-sm bg-gradient-to-b from-indigo-950 to-slate-950 border-2 border-cyan-400/50 rounded-3xl p-5 text-white shadow-2xl space-y-3">
+          <div className="w-full max-w-sm bg-gradient-to-b from-indigo-950 to-slate-950 border-2 border-amber-400/50 rounded-3xl p-5 text-white shadow-2xl space-y-3">
             <div className="flex justify-between items-center border-b border-white/10 pb-2">
-              <h3 className="font-black text-sm text-cyan-300 flex items-center gap-1.5">
+              <h3 className="font-black text-sm text-amber-300 flex items-center gap-1.5">
                 <PlusCircle size={16} /> নতুন ইউজার প্রোফাইল তৈরি করুন
               </h3>
-              <button onClick={() => setShowAddUserModal(false)} className="text-gray-400 hover:text-white text-base">✕</button>
+              <button onClick={() => setShowAddUserModal(false)} className="text-gray-400 hover:text-white text-base"><X size={16} /></button>
             </div>
 
             <form onSubmit={handleAddUser} className="space-y-2.5">
@@ -1665,9 +1672,9 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
 
               <button
                 type="submit"
-                className="w-full py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 font-bold text-white text-xs shadow active:scale-95"
+                className="w-full py-2.5 rounded-xl bg-gradient-to-r from-[#ffe9a8] via-[#d4a017] to-[#8a5a12] font-bold text-slate-950 text-xs shadow active:scale-95"
               >
-                ✓ ইউজার যুক্ত করুন
+                <CheckCircle size={13} className="inline" /> ইউজার যুক্ত করুন
               </button>
             </form>
           </div>
@@ -1684,12 +1691,12 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
               <h3 className="font-black text-sm text-amber-300 flex items-center gap-1.5">
                 <Coins size={16} /> [{coinModalUser.name}] কে কয়েন প্রদান
               </h3>
-              <button onClick={() => setCoinModalUser(null)} className="text-gray-400 hover:text-white text-base">✕</button>
+              <button onClick={() => setCoinModalUser(null)} className="text-gray-400 hover:text-white text-base"><X size={16} /></button>
             </div>
 
             <div className="p-2.5 bg-black/40 rounded-xl border border-white/10 flex items-center justify-between">
               <span className="text-gray-300">বর্তমান ব্যালেন্স:</span>
-              <b className="text-amber-400 text-xs">🪙 {(coinModalUser.coins || 0).toLocaleString()}</b>
+              <b className="text-amber-400 text-xs"><Coins size={11} className="inline" /> {(coinModalUser.coins || 0).toLocaleString()}</b>
             </div>
 
             <div className="space-y-2">
@@ -1711,9 +1718,9 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                   onChange={(e) => setCustomCoinAction(e.target.value as any)}
                   className="in w-full bg-slate-900 text-xs"
                 >
-                  <option value="add">➕ ব্যালেন্সে যোগ করুন (+)</option>
-                  <option value="deduct">➖ ব্যালেন্স থেকে কর্তন (-)</option>
-                  <option value="set">🎯 সরাসরি ব্যালেন্স সেট করুন (=)</option>
+                  <option value="add">ব্যালেন্সে যোগ করুন (+)</option>
+                  <option value="deduct">ব্যালেন্স থেকে কর্তন (-)</option>
+                  <option value="set">সরাসরি ব্যালেন্স সেট করুন (=)</option>
                 </select>
               </div>
 
@@ -1738,7 +1745,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                 }}
                 className="w-full py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 font-black text-slate-950 text-xs active:scale-95 shadow"
               >
-                {savingCoins ? 'সেভ হচ্ছে…' : '✓ কয়েন রিচার্জ / আপডেট করুন'}
+                {savingCoins ? 'সেভ হচ্ছে…' : <><CheckCircle size={13} className="inline" /> কয়েন রিচার্জ / আপডেট করুন</>}
               </button>
             </div>
           </div>
@@ -1755,7 +1762,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
               <h3 className="font-black text-sm text-pink-300 flex items-center gap-1.5">
                 <Gift size={16} /> নতুন গিফট যুক্ত করুন
               </h3>
-              <button onClick={() => setShowAddGiftModal(false)} className="text-gray-400 hover:text-white text-base">✕</button>
+              <button onClick={() => setShowAddGiftModal(false)} className="text-gray-400 hover:text-white text-base"><X size={16} /></button>
             </div>
 
             <form onSubmit={handleAddGift} className="space-y-2.5">
@@ -1815,7 +1822,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                 type="submit"
                 className="w-full py-2.5 rounded-xl bg-gradient-to-r from-pink-500 to-rose-600 font-bold text-white text-xs shadow active:scale-95"
               >
-                ✓ গিফট যোগ করুন
+                <CheckCircle size={13} className="inline" /> গিফট যোগ করুন
               </button>
             </form>
           </div>
@@ -1827,12 +1834,12 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
       {/* ======================================================== */}
       {editingUser && (
         <div className="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4">
-          <div className="w-full max-w-sm bg-gradient-to-b from-indigo-950 to-slate-950 border-2 border-cyan-400/50 rounded-3xl p-5 text-white shadow-2xl space-y-3">
+          <div className="w-full max-w-sm bg-gradient-to-b from-indigo-950 to-slate-950 border-2 border-amber-400/50 rounded-3xl p-5 text-white shadow-2xl space-y-3">
             <div className="flex justify-between items-center border-b border-white/10 pb-2">
-              <h3 className="font-black text-sm text-cyan-300">
+              <h3 className="font-black text-sm text-amber-300">
                 ইউজার [{editingUser.name}] এর তথ্য সম্পাদনা
               </h3>
-              <button onClick={() => setEditingUser(null)} className="text-gray-400 hover:text-white text-base">✕</button>
+              <button onClick={() => setEditingUser(null)} className="text-gray-400 hover:text-white text-base"><X size={16} /></button>
             </div>
 
             <div className="space-y-2">
@@ -1895,9 +1902,9 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
 
               <button
                 onClick={handleSaveEditUser}
-                className="w-full py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 font-bold text-white text-xs shadow active:scale-95"
+                className="w-full py-2.5 rounded-xl bg-gradient-to-r from-[#ffe9a8] via-[#d4a017] to-[#8a5a12] font-bold text-slate-950 text-xs shadow active:scale-95"
               >
-                ✓ পরিবর্তন সংরক্ষণ করুন
+                <CheckCircle size={13} className="inline" /> পরিবর্তন সংরক্ষণ করুন
               </button>
             </div>
           </div>
@@ -1914,7 +1921,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
               <h3 className="font-black text-sm text-purple-300">
                 ভয়েস রুম [{editingRoom.name}] সম্পাদনা
               </h3>
-              <button onClick={() => setEditingRoom(null)} className="text-gray-400 hover:text-white text-base">✕</button>
+              <button onClick={() => setEditingRoom(null)} className="text-gray-400 hover:text-white text-base"><X size={16} /></button>
             </div>
 
             <div className="space-y-2">
@@ -1962,7 +1969,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                 onClick={handleSaveEditRoom}
                 className="w-full py-2.5 rounded-xl bg-gradient-to-r from-purple-500 to-indigo-600 font-bold text-white text-xs shadow active:scale-95"
               >
-                ✓ রুম সংরক্ষণ করুন
+                <CheckCircle size={13} className="inline" /> রুম সংরক্ষণ করুন
               </button>
             </div>
           </div>
