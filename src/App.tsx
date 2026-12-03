@@ -37,18 +37,76 @@ import {roomThemes} from './design/catalog';
 import { collection, serverTimestamp } from 'firebase/firestore';
 import { VoiceRoomView } from './components/VoiceRoomView';
 import { AdminWorkspace } from './components/AdminWorkspace';
-import { 
-  Maximize2, 
-  ChevronDown, 
-  ShieldCheck, 
-  FileText, 
-  HelpCircle, 
-  PhoneCall, 
-  Info, 
-  Scale, 
-  Lock, 
+import {
+  Maximize2,
+  ChevronDown,
+  ShieldCheck,
+  FileText,
+  HelpCircle,
+  PhoneCall,
+  Info,
+  Scale,
+  Lock,
   Award,
-  Sparkles
+  Sparkles,
+  House,
+  Compass,
+  Wallet,
+  Camera,
+  Mail,
+  User,
+  Pencil,
+  Image,
+  DoorOpen,
+  LogOut,
+  Crown,
+  CircleCheck,
+  Medal,
+  Gift,
+  Store,
+  Shirt,
+  Star,
+  Receipt,
+  Settings,
+  Trophy,
+  ScrollText,
+  ClipboardList,
+  Shield,
+  Handshake,
+  Coins,
+  Mic,
+  Music,
+  Gamepad2,
+  MessageCircle,
+  Moon,
+  Heart,
+  Flame,
+  PartyPopper,
+  Guitar,
+  Coffee,
+  Rocket,
+  Send,
+  Copy,
+  Link2,
+  BookOpen,
+  ChartColumn,
+  UserPlus,
+  CalendarDays,
+  UtensilsCrossed,
+  Cherry,
+  CircleDot,
+  Dices,
+  Headphones,
+  Megaphone,
+  Plus,
+  Gem,
+  Facebook,
+  Globe,
+  Inbox,
+  KeyRound,
+  Share2,
+  Clock,
+  PawPrint
 } from 'lucide-react';
 
 // All 18 Frames from user's file
@@ -583,7 +641,7 @@ export default function App() {
     setActivePage(null);
     setActiveRoom(null);
     setActiveGame(null);
-    toast('🚪 সফলভাবে লগআউট হয়েছে। অ্যাপে প্রবেশের জন্য লগইন আবশ্যক।');
+    toast('সফলভাবে লগআউট হয়েছে। অ্যাপে প্রবেশের জন্য লগইন আবশ্যক।');
   };
 
   const handleCopy = async (text: string) => {
@@ -600,7 +658,7 @@ export default function App() {
       last: today,
       streak: Math.min(7, prev.streak + 1),
     }));
-    toast(`🎉 +${reward} কয়েন পেয়েছেন!`);
+    toast(`+${reward} কয়েন পেয়েছেন!`);
   };
 
   const handleSendCoins = (e: React.FormEvent) => {
@@ -631,7 +689,7 @@ export default function App() {
   };
 
   const inviteLink = () => createInviteLink(window.location.origin+window.location.pathname,String(S.id));
-  const invText = () => `🎙️ Fuvy Voice Chat-এ আমার সাথে যোগ দিন! সাইন-আপের সময় আমার ইনভাইট কোড দিন: SM${S.id}\n${inviteLink()}`;
+  const invText = () => `Fuvy Voice Chat-এ আমার সাথে যোগ দিন! সাইন-আপের সময় আমার ইনভাইট কোড দিন: SM${S.id}\n${inviteLink()}`;
 
   const roomActionBusy=useRef(false);
   async function leaveActiveRoom(){const roomId=activeRoom?.id,uid=fbUser?.uid;if(!roomId||!uid||roomActionBusy.current)return;roomActionBusy.current=true;toast('রুম ছাড়ার অনুরোধ চলছে…');try{await runTransaction(db,async tx=>{const ref=doc(db,'users',uid),snap=await tx.get(ref);if(snap.data()?.currentRoomId===roomId)tx.update(ref,{currentRoomId:null,roomSeat:null,activeRoom:null,lastSeen:serverTimestamp()})});setActiveRoom(null);setIsRoomMinimized(false);toast('রুম ত্যাগ করেছেন')}catch{toast('রুম ছাড়ার তথ্য সেভ হয়নি। আবার চেষ্টা করুন।')}finally{roomActionBusy.current=false}}
@@ -648,8 +706,8 @@ export default function App() {
       {activePage==='support_chat'&&<SupportChat user={fbUser} onClose={()=>setActivePage(null)}/>}
       {activePage==='notices'&&<Notices onClose={()=>setActivePage(null)}/>}
       {activeRoom&&(customEntry?<EntryMedia key={activeRoom.id+customEntry.id} image={customEntry.image} name={S.name}/>:<RoomWelcome key={activeRoom.id} name={S.name} avatar={S.img||S.av} roomName={activeRoom.name}/>)}
-      {showUserDirectory && <UserDirectory initialRecipient={giftRecipient} onGiftSent={event=>{setShowUserDirectory(false);toast(`✅ ID ${event.receiverPublicId}-তে ${event.quantity}টি ${event.giftName} পাঠানো হয়েছে। বাকি ${event.balance} কয়েন।`)}} roomId={activeRoom&&!isRoomMinimized?activeRoom.id:undefined} onClose={()=>{setShowUserDirectory(false);setGiftRecipient(undefined)}} onJoin={room=>{void enterRoom(room);setShowUserDirectory(false)}} />}
-      {incomingGift && (!activeRoom||isRoomMinimized||incomingGift.roomId!==activeRoom.id) && <div role="status" className="fixed top-20 left-1/2 -translate-x-1/2 z-[95] gl p-5 text-center"><div className="text-5xl relative h-24 flex justify-center items-center"><span>{S.av}</span><span className="gift-arrival absolute">{incomingGift.giftImage?<img src={incomingGift.giftImage} alt={incomingGift.giftName} className="w-24 h-24 object-contain"/>:incomingGift.emoji}</span></div><b>{incomingGift.senderName} থেকে {incomingGift.quantity}টি {incomingGift.giftName} পেয়েছেন 🎁</b><p>ID {S.id} · 💎 {incomingGift.cost} ডায়মন্ড যোগ হয়েছে</p></div>}
+      {showUserDirectory && <UserDirectory initialRecipient={giftRecipient} onGiftSent={event=>{setShowUserDirectory(false);toast(`ID ${event.receiverPublicId}-তে ${event.quantity}টি ${event.giftName} পাঠানো হয়েছে। বাকি ${event.balance} কয়েন।`)}} roomId={activeRoom&&!isRoomMinimized?activeRoom.id:undefined} onClose={()=>{setShowUserDirectory(false);setGiftRecipient(undefined)}} onJoin={room=>{void enterRoom(room);setShowUserDirectory(false)}} />}
+      {incomingGift && (!activeRoom||isRoomMinimized||incomingGift.roomId!==activeRoom.id) && <div role="status" className="fixed top-20 left-1/2 -translate-x-1/2 z-[95] gl p-5 text-center"><div className="text-5xl relative h-24 flex justify-center items-center"><span>{S.av}</span><span className="gift-arrival absolute">{incomingGift.giftImage?<img src={incomingGift.giftImage} alt={incomingGift.giftName} className="w-24 h-24 object-contain"/>:incomingGift.emoji}</span></div><b>{incomingGift.senderName} থেকে {incomingGift.quantity}টি {incomingGift.giftName} পেয়েছেন <Gift size={14} style={{verticalAlign:'-2px'}} /></b><p>ID {S.id} · <Gem size={13} style={{verticalAlign:'-2px'}} /> {incomingGift.cost} ডায়মন্ড যোগ হয়েছে</p></div>}
 
       {isAuthenticated&&!activePage&&(!activeRoom||isRoomMinimized)&&(!activeGame||isGameMinimized)&&!showCreateRoomModal&&!splashVisible&&<ReferenceLobby state={S} screen={lobbyScreen} roomLibrary={roomLibrary} myRoom={S.rooms.find((r:any)=>r.hostId===fbUser?.uid)} media={mediaAssets} admin={isSuperAdmin} staff={Boolean(delegatedAccess?.active)} seller={Boolean(delegatedAccess?.active&&delegatedAccess.permissions?.seller)} onScreen={screen=>{const next=screen==='wallet'?'wallet':screen==='messages'?'msg':screen==='games'?'explore':screen==='moments'?'moments':'home';if(tab!==next)lobbyNavigation.current=true;setTab(next);setLobbyScreen(screen)}} onAction={(action,value)=>{
         if(action==='users'){setGiftRecipient(value||undefined);setShowUserDirectory(true)}
@@ -693,7 +751,7 @@ export default function App() {
             <div className="sp">
               <div className="sm">স্বাগতম</div>
               <b id="gn">
-                {S.name} {S.svip ? '👑' : ''}
+                {S.name} {S.svip ? <Crown size={14} style={{verticalAlign:'-2px',color:'#ffd23f'}} /> : ''}
               </b>
             </div>
 
@@ -720,13 +778,13 @@ export default function App() {
                 }}
                 title="সুপার অ্যাডমিন প্যানেল"
               >
-                👑 <span>অ্যাডমিন</span>
+                <Crown size={13} style={{verticalAlign:'-2px'}} /> <span>অ্যাডমিন</span>
               </button>
             )}
 
             {/* Coin Balance Badge */}
             <div className="coin" onClick={() => setTab('wallet')}>
-              🪙 {S.coins.toLocaleString()}
+              <Coins size={15} style={{verticalAlign:'-2px'}} /> {S.coins.toLocaleString()}
             </div>
 
             {/* Quick Logout Button */}
@@ -749,7 +807,7 @@ export default function App() {
               onClick={handleLogout}
               title="অ্যাপ থেকে লগআউট"
             >
-              🚪
+              <LogOut size={15} />
             </button>
           </div>
 
@@ -765,33 +823,33 @@ export default function App() {
                 style={{ background: 'linear-gradient(135deg,#ff5c9d,#8a5cff)' }}
                 onClick={() => setTab('wallet')}
               >
-                💰 Recharge Benefit
+                <Coins size={15} style={{verticalAlign:'-2px'}} /> Recharge Benefit
               </div>
               <div
                 className="bn"
                 style={{ background: 'linear-gradient(135deg,#ffb02a,#e0402a)' }}
                 onClick={() => setActiveGame('greedy_lion')}
               >
-                🦁 Happy Food Wheel
+                <PawPrint size={15} style={{verticalAlign:'-2px'}} /> Happy Food Wheel
               </div>
               <div
                 className="bn"
                 style={{ background: 'linear-gradient(135deg,#19e6c1,#3a7cff)' }}
                 onClick={() => setTab('explore')}
               >
-                🎉 Room Festival
+                <PartyPopper size={15} style={{verticalAlign:'-2px'}} /> Room Festival
               </div>
               <div
                 className="bn"
                 style={{ background: 'linear-gradient(135deg,#ffc94d,#ff5c5c)' }}
                 onClick={() => setActivePage('invite')}
               >
-                🎁 Invite & Earn {S.invPct}%
+                <Gift size={15} style={{verticalAlign:'-2px'}} /> Invite & Earn {S.invPct}%
               </div>
             </div>
 
             <div className="sm" style={{ margin: '-2px 0 8px' }}>
-              📢 {S.bn.t}
+              <Megaphone size={14} style={{verticalAlign:'-2px'}} /> {S.bn.t}
             </div>
 
             {/* Quick Game Tiles */}
@@ -801,21 +859,21 @@ export default function App() {
                 style={{ background: 'linear-gradient(#ffb3d9,#ff5c9d)' }}
                 onClick={() => setActiveGame('jackpot_fruit')}
               >
-                <b>🍒</b>জ্যাকপট ফ্রুট
+                <b><Cherry size={18} style={{verticalAlign:'-3px'}} /></b>জ্যাকপট ফ্রুট
               </div>
               <div
                 className="tl"
                 style={{ background: 'linear-gradient(#ffd08a,#ff8a2a)' }}
                 onClick={() => setActiveGame('slots')}
               >
-                <b>🎰</b>স্লটস
+                <b><Dices size={18} style={{verticalAlign:'-3px'}} /></b>স্লটস
               </div>
               <div
                 className="tl"
                 style={{ background: 'linear-gradient(#9ad0ff,#4a7aff)' }}
                 onClick={() => setActiveGame('greedy_lion')}
               >
-                <b>🦁</b>ফুড হুইল
+                <b><PawPrint size={18} style={{verticalAlign:'-3px'}} /></b>ফুড হুইল
               </div>
             </div>
 
@@ -866,7 +924,7 @@ export default function App() {
                     boxShadow: '0 4px 12px rgba(25, 230, 193, 0.35)'
                   }}
                 >
-                  🎙️
+                  <Mic size={22} />
                 </div>
                 <div>
                   <b style={{ fontSize: '15px', color: '#fff', display: 'block' }}>নিজের ভয়েস রুম তৈরি করুন</b>
@@ -895,8 +953,8 @@ export default function App() {
 
             {/* Top Rooms Header */}
             <div className="tp" onClick={() => setActivePage('rankings')}>
-              🏆 Top Rooms <span className="sp"></span>
-              <span style={{ fontSize: '18px' }}>🥇🥈🥉</span> ›
+              <Trophy size={17} style={{verticalAlign:'-2px'}} /> Top Rooms <span className="sp"></span>
+              <span style={{ fontSize: '18px' }}><Medal size={16} style={{color:'#ffd23f',verticalAlign:'-2px'}} /><Medal size={16} style={{color:'#d7dee8',verticalAlign:'-2px'}} /><Medal size={16} style={{color:'#e09a5a',verticalAlign:'-2px'}} /></span> ›
             </div>
 
             {/* Rooms List */}
@@ -946,13 +1004,13 @@ export default function App() {
               </button>
             </div>
 
-            <h3>🏅 Wall of Honor</h3>
+            <h3><Medal size={18} style={{verticalAlign:'-3px',color:'#ffd23f'}} /> Wall of Honor</h3>
             <div
               className="gl row"
               style={{ padding: '14px', background: 'linear-gradient(135deg,#ff5c9d88,#8a5cff88)', cursor: 'pointer' }}
               onClick={() => setActivePage('rankings')}
             >
-              <span style={{ fontSize: '34px' }}>👑</span>
+              <span style={{ fontSize: '34px' }}><Crown size={34} style={{verticalAlign:'-6px',color:'#ffd23f'}} /></span>
               <div className="sp">
                 <b>মাসের সেরা র‍্যাঙ্কার</b>
                 <div className="sm">র‍্যাঙ্কিং দেখতে চাপুন</div>
@@ -960,7 +1018,7 @@ export default function App() {
               ›
             </div>
 
-            <h3>🌍 Countries</h3>
+            <h3><Globe size={18} style={{verticalAlign:'-3px'}} /> Countries</h3>
             <div className="chips">
               {FL.map(f => (
                 <span
@@ -973,11 +1031,11 @@ export default function App() {
               ))}
             </div>
 
-            <h3>🎉 Events & Games</h3>
+            <h3><PartyPopper size={18} style={{verticalAlign:'-3px'}} /> Events & Games</h3>
             <div className="rg">
               <div className="rc" style={{ background: GR[0] }} onClick={() => setActiveGame('lion_wheel')}>
                 <span className="ls">Game</span>
-                <div className="cvv">🦁</div>
+                <div className="cvv"><PawPrint size={30} /></div>
                 <b>সিংহ ফুড হুইল</b>
                 <div className="sm2">আসল ফিজিক্স সিংহ ফুড হুইল</div>
               </div>
@@ -989,13 +1047,13 @@ export default function App() {
               </div>
               <div className="rc" style={{ background: GR[2] }} onClick={() => setActiveGame('night_wheel')}>
                 <span className="ls">Game</span>
-                <div className="cvv">🌙</div>
+                <div className="cvv"><Moon size={30} /></div>
                 <b>নাইট হুইল</b>
                 <div className="sm2">রাতের চাকা</div>
               </div>
               <div className="rc" style={{ background: GR[3] }} onClick={() => setActiveGame('slots')}>
                 <span className="ls">Game</span>
-                <div className="cvv">🎰</div>
+                <div className="cvv"><Dices size={30} /></div>
                 <b>স্লটস</b>
                 <div className="sm2">ক্লাসিক স্লট</div>
               </div>
@@ -1012,7 +1070,7 @@ export default function App() {
               <b style={{ fontSize: '23px' }}>Wallet</b>
               <span className="sp"></span>
               <button className="b" onClick={() => setActivePage('hist')}>
-                🧾 ইতিহাস
+                <Receipt size={14} style={{verticalAlign:'-2px'}} /> ইতিহাস
               </button>
             </div>
 
@@ -1026,10 +1084,10 @@ export default function App() {
             >
               <div className="sm">আপনার ব্যালেন্স</div>
               <div style={{ fontSize: '38px', fontWeight: 900, color: 'var(--g)' }}>
-                🪙 {S.coins.toLocaleString()}
+                <Coins size={32} style={{verticalAlign:'-4px'}} /> {S.coins.toLocaleString()}
               </div>
               <div className="sm" style={{ marginTop: '4px' }}>
-                আইডি: <b style={{ color: 'var(--t)' }}>SM{S.id}</b>
+                আইডি: <b style={{ color: '#ffe9a8' }}>SM{S.id}</b>
               </div>
             </div>
 
@@ -1047,11 +1105,11 @@ export default function App() {
                 if (S.pk && S.pk.length > 0) {
                   setSelectedRechargePackage(S.pk[0]);
                 } else {
-                  toast('🔒 সরাসরি কয়েন যোগ বন্ধ আছে। অ্যাডমিনের সাথে যোগাযোগ করুন।');
+                  toast('সরাসরি কয়েন যোগ বন্ধ আছে। অ্যাডমিনের সাথে যোগাযোগ করুন।');
                 }
               }}
             >
-              <span style={{ fontSize: '32px' }}>🎁</span>
+              <span style={{ fontSize: '32px' }}><Gift size={32} style={{verticalAlign:'-4px',color:'#ffd23f'}} /></span>
               <div className="sp">
                 <b>First Recharge Bonus</b>
                 <div style={{ fontSize: '12px' }}>প্রথম রিচার্জে বিশেষ উপহার ও +১০% কয়েন (অ্যাডমিন অনুমোদিত)</div>
@@ -1060,7 +1118,7 @@ export default function App() {
             </div>
 
             {/* Send Coins Form */}
-            <h3>📤 কয়েন পাঠান (Transfer Coins)</h3>
+            <h3><Send size={17} style={{verticalAlign:'-3px'}} /> কয়েন পাঠান (Transfer Coins)</h3>
             <form onSubmit={handleSendCoins} className="gl" style={{ padding: '14px' }}>
               <input
                 className="in"
@@ -1092,14 +1150,14 @@ export default function App() {
             </form>
 
             {/* Receive Coins */}
-            <h3>📥 কয়েন গ্রহণ (Receive Coins)</h3>
+            <h3><Inbox size={17} style={{verticalAlign:'-3px'}} /> কয়েন গ্রহণ (Receive Coins)</h3>
             <div className="gl" style={{ padding: '14px', textAlign: 'center' }}>
               <div className="sm">আপনার Shakil M রিসিভ কোড:</div>
               <div style={{ fontSize: '26px', fontWeight: 900, color: 'var(--g)', margin: '8px 0' }}>
                 SM{S.id}
               </div>
-              <button className="b t" onClick={() => handleCopy(`SM${S.id}`)}>
-                📋 আইডি কপি করুন
+              <button className="b g" onClick={() => handleCopy(`SM${S.id}`)}>
+                <ClipboardList size={13} style={{verticalAlign:'-2px'}} /> আইডি কপি করুন
               </button>
             </div>
 
@@ -1116,7 +1174,7 @@ export default function App() {
                 border: '1px solid rgba(239, 68, 68, 0.3)',
                 fontWeight: 700
               }}>
-                🔒 নিজে কয়েন নেওয়া বন্ধ
+                <Lock size={11} style={{verticalAlign:'-1px'}} /> নিজে কয়েন নেওয়া বন্ধ
               </span>
             </div>
 
@@ -1134,7 +1192,7 @@ export default function App() {
                 gap: '12px',
               }}
             >
-              <span style={{ fontSize: '26px' }}>🛡️</span>
+              <span style={{ fontSize: '26px' }}><Shield size={26} style={{verticalAlign:'-4px'}} /></span>
               <div style={{ flex: 1, fontSize: '12px', lineHeight: '1.45', color: '#fca5a5' }}>
                 <b style={{ color: '#fff', fontSize: '13px' }}>নিরাপত্তা নির্দেশিকা (Permission Off):</b>
                 <div>সাধারণ ইউজারদের নিজে থেকে কয়েন যোগ করার অনুমতি বন্ধ রয়েছে। প্যাকেজ সিলেক্ট করে অ্যাডমিনকে রিচার্জ রিকোয়েস্ট পাঠান। অ্যাডমিন অনুমোদন করলে কয়েন যোগ হবে।</div>
@@ -1159,9 +1217,9 @@ export default function App() {
                   }}
                 >
                   <div style={{ position: 'absolute', top: '8px', right: '8px', fontSize: '12px' }} title="অনুমোদন আবশ্যক">
-                    🔒
+                    <Lock size={12} />
                   </div>
-                  <div style={{ fontSize: '28px' }}>🪙</div>
+                  <div style={{ fontSize: '28px' }}><Coins size={28} style={{verticalAlign:'-4px'}} /></div>
                   <b style={{ fontSize: '18px', color: 'var(--g)' }}>{p.c.toLocaleString()}</b>
                   <div 
                     className="b g" 
@@ -1203,7 +1261,7 @@ export default function App() {
               <div className="row" style={{ marginTop: '8px' }}>
                 <span className="sp"></span>
                 <button
-                  className="b t"
+                  className="b g"
                   onClick={() => {
                     if (!postText.trim()) return toast('কিছু লিখুন');
                     setS((prev: any) => ({
@@ -1227,14 +1285,14 @@ export default function App() {
                   </div>
                   <div className="sp">
                     <b>{p.u}</b>
-                    {p.demo ? <span className="tg">ডেমো</span> : ''}
+                    {p.demo ? <span className="tg" style={{background:'linear-gradient(135deg,#ffd23f,#b8860b)',color:'#3a2a00'}}>ডেমো</span> : ''}
                     <div className="sm">{p.d}</div>
                   </div>
                 </div>
                 <p style={{ margin: '10px 0' }}>{p.t}</p>
                 <div className="row sm">
-                  <span>❤️ {p.l}</span>
-                  <span>💬 {p.c}</span>
+                  <span><Heart size={13} style={{verticalAlign:'-2px',color:'#ff5c7a'}} /> {p.l}</span>
+                  <span><MessageCircle size={13} style={{verticalAlign:'-2px'}} /> {p.c}</span>
                 </div>
               </div>
             ))}
@@ -1249,7 +1307,7 @@ export default function App() {
             </div>
             <div className="gl rr" onClick={() => setActivePage('support_chat')}>
               <div className="c" style={{ background: GR[1] }}>
-                🎧
+                <Headphones size={22} />
               </div>
               <div className="sp">
                 <b>কাস্টমার সার্ভিস</b>
@@ -1258,17 +1316,17 @@ export default function App() {
             </div>
             <div className="gl rr">
               <div className="c" style={{ background: GR[2] }}>
-                📢
+                <Megaphone size={22} />
               </div>
               <div className="sp">
                 <b onClick={()=>setActivePage('notices')} style={{cursor:'pointer'}}>অফিশিয়াল নোটিশ — খুলুন ›</b>
                 <div className="sm">{S.bn.t}</div>
               </div>
             </div>
-            <h3>➕ ফলোইং</h3>
+            <h3><Plus size={17} style={{verticalAlign:'-3px'}} /> ফলোইং</h3>
             {S.follow.map((f: string, i: number) => (
               <div key={i} className="gl rr" style={{ margin: '6px 0' }}>
-                <div className="c" style={{ background: GR[0] }}>🙂</div>
+                <div className="c" style={{ background: GR[0] }}><User size={20} /></div>
                 <div className="sp">
                   <b>{f}</b>
                   <div className="sm">বন্ধু</div>
@@ -1281,13 +1339,13 @@ export default function App() {
 
       {/* 4. Bottom Nav Bar */}
       <div id="nav">
-        {[
-          ['home', '🏠', 'রুম'],
-          ['explore', '🧭', 'এক্সপ্লোর'],
-          ['wallet', '👛', 'ওয়ালেট'],
-          ['moments', '📸', 'মোমেন্টস'],
-          ['msg', '✉️', 'মেসেজ'],
-        ].map(([t, e, n]) => (
+        {([
+          ['home', <House size={20} />, 'রুম'],
+          ['explore', <Compass size={20} />, 'এক্সপ্লোর'],
+          ['wallet', <Wallet size={20} />, 'ওয়ালেট'],
+          ['moments', <Camera size={20} />, 'মোমেন্টস'],
+          ['msg', <Mail size={20} />, 'মেসেজ'],
+        ] as [string, React.ReactNode, string][]).map(([t, e, n]) => (
           <button
             key={t}
             className={tab === t ? 'on' : ''}
@@ -1311,29 +1369,29 @@ export default function App() {
               ‹
             </button>
             <b className="sp">
-              {activePage === 'profile_hub' && '👤 আমার প্রোফাইল'}
-              {activePage === 'edit_profile' && '✏️ এডিট প্রোফাইল'}
-              {activePage === 'frames' && '🖼️ ফ্রেম'}
-              {activePage === 'entries' && '🚪 এন্ট্রি'}
-              {activePage === 'svip' && '👑 SVIP'}
-              {activePage === 'tasks' && '✅ Tasks'}
-              {activePage === 'badges' && '🏅 Badge'}
-              {activePage === 'invite' && '🎁 Invite & Earn'}
-              {activePage === 'store' && '🏪 Store'}
-              {activePage === 'items' && '👕 My Items'}
-              {activePage === 'level' && t('⭐ Levels','⭐ লেভেল')}
-              {activePage === 'hist' && '🧾 লেনদেন'}
-              {activePage === 'admin' && '⚙️ অ্যাডমিন প্যানেল'}
-              {activePage === 'rankings' && '🏆 Rankings'}
-              {activePage === 'policy_privacy' && '📜 গোপনীয়তা নীতি (Privacy Policy)'}
-              {activePage === 'policy_terms' && '📋 ব্যবহারের শর্তাবলী (Terms of Service)'}
-              {activePage === 'policy_community' && '🛡️ কমিউনিটি গাইডলাইন (Community Rules)'}
-              {activePage === 'policy_user_agreement' && '🤝 ব্যবহারকারী চুক্তি (User Agreement)'}
-              {activePage === 'policy_coins_refund' && '🪙 রিচার্জ ও রিফান্ড নীতি (Refund Policy)'}
-              {activePage === 'policy_fairplay' && '⚖️ ফেয়ার প্লে ও নিরাপত্তা (Fair Play Policy)'}
-              {activePage === 'policy_support' && '📞 কাস্টমার সাপোর্ট ও হেল্প (Customer Support)'}
-              {activePage === 'policy_faq' && '❓ সাধারণ জিজ্ঞাসা ও গাইড (FAQ & Guide)'}
-              {activePage === 'policy_about' && 'ℹ️ আমাদের সম্পর্কে (About Us)'}
+              {activePage === 'profile_hub' && <><User size={16} style={{verticalAlign:'-3px'}} /> আমার প্রোফাইল</>}
+              {activePage === 'edit_profile' && <><Pencil size={16} style={{verticalAlign:'-3px'}} /> এডিট প্রোফাইল</>}
+              {activePage === 'frames' && <><Image size={16} style={{verticalAlign:'-3px'}} /> ফ্রেম</>}
+              {activePage === 'entries' && <><DoorOpen size={16} style={{verticalAlign:'-3px'}} /> এন্ট্রি</>}
+              {activePage === 'svip' && <><Crown size={16} style={{verticalAlign:'-3px'}} /> SVIP</>}
+              {activePage === 'tasks' && <><CircleCheck size={16} style={{verticalAlign:'-3px'}} /> Tasks</>}
+              {activePage === 'badges' && <><Medal size={16} style={{verticalAlign:'-3px'}} /> Badge</>}
+              {activePage === 'invite' && <><Gift size={16} style={{verticalAlign:'-3px'}} /> Invite & Earn</>}
+              {activePage === 'store' && <><Store size={16} style={{verticalAlign:'-3px'}} /> Store</>}
+              {activePage === 'items' && <><Shirt size={16} style={{verticalAlign:'-3px'}} /> My Items</>}
+              {activePage === 'level' && <><Star size={16} style={{verticalAlign:'-3px'}} /> {t('Levels','লেভেল')}</>}
+              {activePage === 'hist' && <><Receipt size={16} style={{verticalAlign:'-3px'}} /> লেনদেন</>}
+              {activePage === 'admin' && <><Settings size={16} style={{verticalAlign:'-3px'}} /> অ্যাডমিন প্যানেল</>}
+              {activePage === 'rankings' && <><Trophy size={16} style={{verticalAlign:'-3px'}} /> Rankings</>}
+              {activePage === 'policy_privacy' && <><ScrollText size={16} style={{verticalAlign:'-3px'}} /> গোপনীয়তা নীতি (Privacy Policy)</>}
+              {activePage === 'policy_terms' && <><ClipboardList size={16} style={{verticalAlign:'-3px'}} /> ব্যবহারের শর্তাবলী (Terms of Service)</>}
+              {activePage === 'policy_community' && <><Shield size={16} style={{verticalAlign:'-3px'}} /> কমিউনিটি গাইডলাইন (Community Rules)</>}
+              {activePage === 'policy_user_agreement' && <><Handshake size={16} style={{verticalAlign:'-3px'}} /> ব্যবহারকারী চুক্তি (User Agreement)</>}
+              {activePage === 'policy_coins_refund' && <><Coins size={16} style={{verticalAlign:'-3px'}} /> রিচার্জ ও রিফান্ড নীতি (Refund Policy)</>}
+              {activePage === 'policy_fairplay' && <><Scale size={16} style={{verticalAlign:'-3px'}} /> ফেয়ার প্লে ও নিরাপত্তা (Fair Play Policy)</>}
+              {activePage === 'policy_support' && <><PhoneCall size={16} style={{verticalAlign:'-3px'}} /> কাস্টমার সাপোর্ট ও হেল্প (Customer Support)</>}
+              {activePage === 'policy_faq' && <><HelpCircle size={16} style={{verticalAlign:'-3px'}} /> সাধারণ জিজ্ঞাসা ও গাইড (FAQ & Guide)</>}
+              {activePage === 'policy_about' && <><Info size={16} style={{verticalAlign:'-3px'}} /> আমাদের সম্পর্কে (About Us)</>}
             </b>
             <LanguagePicker/>
           </div>
@@ -1354,7 +1412,7 @@ export default function App() {
                       setActivePage('edit_profile');
                     }}
                   >
-                    ✏️ Edit
+                    <Pencil size={13} style={{verticalAlign:'-2px'}} /> Edit
                   </button>
                 </div>
 
@@ -1370,11 +1428,11 @@ export default function App() {
                     <b style={{ fontSize: '20px' }} data-no-translate="true">{S.name}</b>
                     {S.svip ? <span className="bd" style={{ background: SV[S.svip - 1]?.[2] }}>{SV[S.svip - 1]?.[0]}</span> : ''}
                     <div className="sm" onClick={() => handleCopy(S.id)} style={{ cursor: 'pointer' }}>
-                      ID {S.id} 📋
+                      ID {S.id} <ClipboardList size={13} style={{verticalAlign:'-2px'}} />
                     </div>
                     <div style={{ marginTop: '6px' }}>
                       <ProfileLevels user={S}/>{' '}
-                      <span className="tg" style={{ background: '#19a' }}>{S.country || '🌍'}</span>
+                      <span className="tg" style={{ background: 'linear-gradient(135deg,#ffd23f,#b8860b)', color: '#3a2a00' }}>{S.country || '🌍'}</span>
                     </div>
                   </div>
                 </div>
@@ -1390,7 +1448,7 @@ export default function App() {
                       লগআউট
                     </button>
                   ) : (
-                    <button className="b t" style={{ padding: '6px 12px', fontSize: '12px' }} onClick={()=>void signInWithPopup(auth,googleProvider).catch(()=>toast('Sign-in failed.'))}>
+                    <button className="b g" style={{ padding: '6px 12px', fontSize: '12px' }} onClick={()=>void signInWithPopup(auth,googleProvider).catch(()=>toast('Sign-in failed.'))}>
                       Google লগইন
                     </button>
                   )}
@@ -1405,7 +1463,7 @@ export default function App() {
                 <div className="row">
                   <div
                     className="sp mb"
-                    style={{ background: 'linear-gradient(135deg,#ff9a4a,#ff5c3a)', textAlign: 'left', padding: '14px' }}
+                    style={{ background: 'linear-gradient(135deg,#ffd23f,#b8860b)', textAlign: 'left', padding: '14px' }}
                     onClick={() => setActivePage('level')}
                   >
                     <b style={{ fontSize: '16px', margin: 0 }}>Wealth Level</b>
@@ -1413,43 +1471,43 @@ export default function App() {
                   </div>
                   <div
                     className="sp mb"
-                    style={{ background: 'linear-gradient(135deg,#ff5c9d,#ffb02a)', textAlign: 'left', padding: '14px' }}
+                    style={{ background: 'linear-gradient(135deg,#ffd23f,#ffb02a)', textAlign: 'left', padding: '14px' }}
                     onClick={() => setActivePage('svip')}
                   >
-                    <b style={{ fontSize: '16px', margin: 0 }}>VIP Club 👑</b>
+                    <b style={{ fontSize: '16px', margin: 0 }}>VIP Club <Crown size={15} style={{verticalAlign:'-2px'}} /></b>
                     <small>{S.svip ? SV[S.svip - 1]?.[0] : 'Unlock now'} ›</small>
                   </div>
                 </div>
 
                 <div className="gl cir" style={{ marginTop: '12px' }}>
-                  <div onClick={() => setActivePage('tasks')} style={{ cursor: 'pointer' }}><i style={{ background: '#19c68a' }}>✅</i>Tasks</div>
-                  <div onClick={() => setActivePage('store')} style={{ cursor: 'pointer' }}><i style={{ background: '#ff5c9d' }}>🏪</i>Store</div>
-                  <div onClick={() => setActivePage('items')} style={{ cursor: 'pointer' }}><i style={{ background: '#4a7aff' }}>👕</i>My Items</div>
-                  <div onClick={() => setActivePage('level')} style={{ cursor: 'pointer' }}><i style={{ background: '#ff8a4a' }}>⭐</i>Level</div>
+                  <div onClick={() => setActivePage('tasks')} style={{ cursor: 'pointer' }}><i style={{ background: '#d4a017' }}><CircleCheck size={16} style={{verticalAlign:'-3px'}} /></i>Tasks</div>
+                  <div onClick={() => setActivePage('store')} style={{ cursor: 'pointer' }}><i style={{ background: '#b8860b' }}><Store size={16} style={{verticalAlign:'-3px'}} /></i>Store</div>
+                  <div onClick={() => setActivePage('items')} style={{ cursor: 'pointer' }}><i style={{ background: '#e0a92e' }}><Shirt size={16} style={{verticalAlign:'-3px'}} /></i>My Items</div>
+                  <div onClick={() => setActivePage('level')} style={{ cursor: 'pointer' }}><i style={{ background: '#a67c00' }}><Star size={16} style={{verticalAlign:'-3px'}} /></i>Level</div>
                 </div>
 
                 <div
                   className="gl lr"
-                  style={{ marginTop: '12px', background: 'linear-gradient(90deg,#ff5c9d88,#ffb02a88)', borderRadius: '18px' }}
+                  style={{ marginTop: '12px', background: 'linear-gradient(90deg,#ffd23f88,#8a5cff88)', borderRadius: '18px' }}
                   onClick={() => setActivePage('svip')}
                 >
-                  <span style={{ fontSize: '28px' }}>💎</span>
+                  <span style={{ fontSize: '28px' }}><Gem size={28} style={{verticalAlign:'-4px',color:'#ffd23f'}} /></span>
                   <b className="sp">VIP</b>
                   <span className="b g" style={{ padding: '6px 14px' }}>Details</span>
                 </div>
 
                 {/* Menu List: Personalization & Badges */}
-                <h3 style={{ marginTop: '14px', marginBottom: '6px' }}>👑 ভিআইপি ও পার্সোনালাইজেশন</h3>
+                <h3 style={{ marginTop: '14px', marginBottom: '6px' }}><Crown size={17} style={{verticalAlign:'-3px',color:'#ffd23f'}} /> ভিআইপি ও পার্সোনালাইজেশন</h3>
                 <div className="gl" style={{ padding: '0 4px' }}>
-                  {[
-                    ['👑', 'Premium (SVIP Club)', 'svip'],
-                    ['🏅', 'Badge (মেডেল ও ব্যাজ)', 'badges'],
-                    ['🎁', `Invite & Earn — রিচার্জে ${S.invPct}% রিওয়ার্ড`, 'invite'],
-                    ['🖼️', 'ফ্রেম (Avatar Frames)', 'frames'],
-                    ['🚪', 'এন্ট্রি অ্যানিমেশন (Room Entry)', 'entries'],
-                    ['🧾', 'লেনদেন খতিয়ান (Transactions)', 'hist'],
-                    ...(delegatedAccess?.active&&delegatedAccess.permissions?.seller?[['🪙','সেলার কয়েন ট্রান্সফার','seller']]:[]),
-                  ].map(r => (
+                  {([
+                    [<Crown size={22} style={{verticalAlign:'-3px',color:'#ffd23f'}} />, 'Premium (SVIP Club)', 'svip'],
+                    [<Medal size={22} style={{verticalAlign:'-3px',color:'#ffd23f'}} />, 'Badge (মেডেল ও ব্যাজ)', 'badges'],
+                    [<Gift size={22} style={{verticalAlign:'-3px',color:'#ffd23f'}} />, `Invite & Earn — রিচার্জে ${S.invPct}% রিওয়ার্ড`, 'invite'],
+                    [<Image size={22} style={{verticalAlign:'-3px',color:'#ffd23f'}} />, 'ফ্রেম (Avatar Frames)', 'frames'],
+                    [<DoorOpen size={22} style={{verticalAlign:'-3px',color:'#ffd23f'}} />, 'এন্ট্রি অ্যানিমেশন (Room Entry)', 'entries'],
+                    [<Receipt size={22} style={{verticalAlign:'-3px',color:'#ffd23f'}} />, 'লেনদেন খতিয়ান (Transactions)', 'hist'],
+                    ...(delegatedAccess?.active&&delegatedAccess.permissions?.seller?[[<Coins size={22} style={{verticalAlign:'-3px',color:'#ffd23f'}} />,'সেলার কয়েন ট্রান্সফার','seller'] as [React.ReactNode, string, string]]:[]),
+                  ] as unknown as [React.ReactNode, string, string][]).map(r => (
                     <div key={r[2]} className="lr" onClick={() => setActivePage(r[2])}>
                       <span style={{ fontSize: '22px' }}>{r[0]}</span>
                       <span className="sp">{r[1]}</span>
@@ -1459,16 +1517,16 @@ export default function App() {
                 </div>
 
                 {/* Policies & Official Terms */}
-                <h3 style={{ marginTop: '16px', marginBottom: '6px' }}>📜 নীতিমালা ও নিয়মাবলী (Policies & Legal)</h3>
+                <h3 style={{ marginTop: '16px', marginBottom: '6px' }}><ScrollText size={17} style={{verticalAlign:'-3px',color:'#ffd23f'}} /> নীতিমালা ও নিয়মাবলী (Policies & Legal)</h3>
                 <div className="gl" style={{ padding: '0 4px' }}>
-                  {[
-                    ['📜', 'গোপনীয়তা নীতি (Privacy Policy)', 'policy_privacy'],
-                    ['📋', 'ব্যবহারের শর্তাবলী (Terms of Service)', 'policy_terms'],
-                    ['🛡️', 'কমিউনিটি গাইডলাইন (Community Rules)', 'policy_community'],
-                    ['🤝', 'ব্যবহারকারী চুক্তি (User Agreement)', 'policy_user_agreement'],
-                    ['🪙', 'রিচার্জ ও রিফান্ড নীতি (Coin & Refund Policy)', 'policy_coins_refund'],
-                    ['⚖️', 'ফেয়ার প্লে ও অ্যান্টি-চিটিং নীতি (Fair Play)', 'policy_fairplay'],
-                  ].map(r => (
+                  {([
+                    [<ScrollText size={20} style={{verticalAlign:'-3px',color:'#ffd23f'}} />, 'গোপনীয়তা নীতি (Privacy Policy)', 'policy_privacy'],
+                    [<ClipboardList size={20} style={{verticalAlign:'-3px',color:'#ffd23f'}} />, 'ব্যবহারের শর্তাবলী (Terms of Service)', 'policy_terms'],
+                    [<Shield size={20} style={{verticalAlign:'-3px',color:'#ffd23f'}} />, 'কমিউনিটি গাইডলাইন (Community Rules)', 'policy_community'],
+                    [<Handshake size={20} style={{verticalAlign:'-3px',color:'#ffd23f'}} />, 'ব্যবহারকারী চুক্তি (User Agreement)', 'policy_user_agreement'],
+                    [<Coins size={20} style={{verticalAlign:'-3px',color:'#ffd23f'}} />, 'রিচার্জ ও রিফান্ড নীতি (Coin & Refund Policy)', 'policy_coins_refund'],
+                    [<Scale size={20} style={{verticalAlign:'-3px',color:'#ffd23f'}} />, 'ফেয়ার প্লে ও অ্যান্টি-চিটিং নীতি (Fair Play)', 'policy_fairplay'],
+                  ] as [React.ReactNode, string, string][]).map(r => (
                     <div key={r[2]} className="lr" onClick={() => setActivePage(r[2])}>
                       <span style={{ fontSize: '20px' }}>{r[0]}</span>
                       <span className="sp" style={{ fontSize: '13px' }}>{r[1]}</span>
@@ -1478,15 +1536,15 @@ export default function App() {
                 </div>
 
                 {/* Support & System */}
-                <h3 style={{ marginTop: '16px', marginBottom: '6px' }}>📞 সহায়তা ও প্ল্যাটফর্ম (Support & About)</h3>
+                <h3 style={{ marginTop: '16px', marginBottom: '6px' }}><PhoneCall size={17} style={{verticalAlign:'-3px',color:'#ffd23f'}} /> সহায়তা ও প্ল্যাটফর্ম (Support & About)</h3>
                 <div className="gl" style={{ padding: '0 4px', marginBottom: '16px' }}>
-                  {[
-                    ['📞', 'কাস্টমার সাপোর্ট ও হেল্পলাইন (Support)', 'policy_support'],
-                    ['❓', 'সাধারণ জিজ্ঞাসা ও গাইড (FAQ)', 'policy_faq'],
-                    ['ℹ️', 'আমাদের সম্পর্কে ও লাইসেন্স (About Us)', 'policy_about'],
-                    ['⚙️', 'অ্যাডমিন প্যানেল (Shakil Admin)', 'admin'],
-                    ['🚪', 'অ্যাপ থেকে লগআউট (Logout)', 'logout'],
-                  ].filter(r => r[2] !== 'admin' || isSuperAdmin).map(r => (
+                  {([
+                    [<PhoneCall size={20} style={{verticalAlign:'-3px',color:'#ffd23f'}} />, 'কাস্টমার সাপোর্ট ও হেল্পলাইন (Support)', 'policy_support'],
+                    [<HelpCircle size={20} style={{verticalAlign:'-3px',color:'#ffd23f'}} />, 'সাধারণ জিজ্ঞাসা ও গাইড (FAQ)', 'policy_faq'],
+                    [<Info size={20} style={{verticalAlign:'-3px',color:'#ffd23f'}} />, 'আমাদের সম্পর্কে ও লাইসেন্স (About Us)', 'policy_about'],
+                    [<Settings size={20} style={{verticalAlign:'-3px',color:'#ffd23f'}} />, 'অ্যাডমিন প্যানেল (Shakil Admin)', 'admin'],
+                    [<LogOut size={20} style={{verticalAlign:'-3px',color:'#ffd23f'}} />, 'অ্যাপ থেকে লগআউট (Logout)', 'logout'],
+                  ] as [React.ReactNode, string, string][]).filter(r => r[2] !== 'admin' || isSuperAdmin).map(r => (
                     <div
                       key={r[2]}
                       className="lr"
@@ -1563,7 +1621,7 @@ export default function App() {
                   style={{ width: '100%' }}
                 />
 
-                <button className="b t" style={{ width: '100%', marginTop: '16px' }} onClick={handleEditProfileSave}>
+                <button className="b g" style={{ width: '100%', marginTop: '16px' }} onClick={handleEditProfileSave}>
                   সেভ করুন
                 </button>
               </section>
@@ -1591,7 +1649,7 @@ export default function App() {
                         </div>
                         {f[0]}
                         <button
-                          className={`b ${owned ? (equipped ? 't' : '') : f[1] < 0 ? '' : 'g'}`}
+                          className={`b ${owned ? (equipped ? 'g' : '') : f[1] < 0 ? '' : 'g'}`}
                           onClick={() => {
                             if (!owned) {
                               if (f[1] < 0) return toast('এটি অ্যাডমিন থেকে পাওয়া যায়');
@@ -1604,7 +1662,7 @@ export default function App() {
                             toast(`${f[0]} ফ্রেম পরা হয়েছে`);
                           }}
                         >
-                          {equipped ? 'পরা আছে' : owned ? 'পরুন' : f[1] < 0 ? '🔒 অ্যাডমিন' : `🪙 ${f[1].toLocaleString()}`}
+                          {equipped ? 'পরা আছে' : owned ? 'পরুন' : f[1] < 0 ? <><Lock size={13} style={{verticalAlign:'-2px'}} /> অ্যাডমিন</> : <><Coins size={13} style={{verticalAlign:'-2px'}} /> {f[1].toLocaleString()}</>}
                         </button>
                       </div>
                     );
@@ -1629,7 +1687,7 @@ export default function App() {
                         <div style={{ fontSize: '42px' }}>{e[0]}</div>
                         {e[1]}
                         <button
-                          className={`b ${owned ? (equipped ? 't' : '') : e[2] < 0 ? '' : 'g'}`}
+                          className={`b ${owned ? (equipped ? 'g' : '') : e[2] < 0 ? '' : 'g'}`}
                           onClick={() => {
                             if (!owned) {
                               if (e[2] < 0) return toast('এটি অ্যাডমিন থেকে পাওয়া যায়');
@@ -1642,7 +1700,7 @@ export default function App() {
                             toast(`${e[1]} এন্ট্রি চালু হয়েছে`);
                           }}
                         >
-                          {equipped ? 'চালু আছে' : owned ? 'চালু করুন' : e[2] < 0 ? '🔒 অ্যাডমিন' : `🪙 ${e[2].toLocaleString()}`}
+                          {equipped ? 'চালু আছে' : owned ? 'চালু করুন' : e[2] < 0 ? <><Lock size={13} style={{verticalAlign:'-2px'}} /> অ্যাডমিন</> : <><Coins size={13} style={{verticalAlign:'-2px'}} /> {e[2].toLocaleString()}</>}
                         </button>
                         <button
                           className="b"
@@ -1683,22 +1741,22 @@ export default function App() {
                 {SV.map((v, i) => (
                   <div key={i} className="gl" style={{ padding: '14px', margin: '12px 0', borderColor: `${v[2]}88` }}>
                     <div className="row">
-                      <b style={{ fontSize: '18px', color: v[2] }}>👑 {v[0]}</b>
+                      <b style={{ fontSize: '18px', color: v[2] }}><Crown size={17} style={{verticalAlign:'-2px'}} /> {v[0]}</b>
                       <span className="sp"></span>
-                      <b>🪙 {v[1].toLocaleString()}</b>
+                      <b><Coins size={15} style={{verticalAlign:'-2px'}} /> {v[1].toLocaleString()}</b>
                     </div>
                     <div className="sm" style={{ margin: '8px 0', lineHeight: 1.6 }}>
                       • {PERK[i]}<br />• নামের পাশে {v[0]} ব্যাজ
                     </div>
                     <button
-                      className={`b ${S.svip > i ? 't' : 'g'}`}
+                      className="b g"
                       style={{ width: '100%' }}
                       onClick={() => {
                         if (S.svip > i) return toast('অলরেডি আনলক আছে');
                         if (S.coins < v[1]) return toast('কয়েন যথেষ্ট নয়');
                         updateCoins(-v[1], `${v[0]} ক্রয়`);
                         setS((prev: any) => ({ ...prev, svip: i + 1 }));
-                        toast(`🎉 ${v[0]} চালু হয়েছে!`);
+                        toast(`${v[0]} চালু হয়েছে!`);
                       }}
                     >
                       {S.svip > i ? 'আছে ✓' : 'কিনুন'}
@@ -1712,43 +1770,43 @@ export default function App() {
             {activePage === 'tasks' && (
               <>
                 <div className="chk">
-                  <span style={{ fontSize: '28px' }}>📅</span>
+                  <span style={{ fontSize: '28px' }}><CalendarDays size={28} style={{verticalAlign:'-4px'}} /></span>
                   <div className="sp">
                     <b>দৈনিক চেক-ইন (স্ট্রিক {S.streak}/7)</b>
-                    <div className="sm">আজকের পুরস্কার 🪙 {S.rew[Math.min(6, S.streak - 1)]}</div>
+                    <div className="sm">আজকের পুরস্কার <Coins size={13} style={{verticalAlign:'-2px'}} /> {S.rew[Math.min(6, S.streak - 1)]}</div>
                   </div>
                   <button className="b g" onClick={handleCheckin}>
                     চেক-ইন
                   </button>
                 </div>
                 <div className="chk">
-                  <span style={{ fontSize: '28px' }}>💬</span>
+                  <span style={{ fontSize: '28px' }}><MessageCircle size={28} style={{verticalAlign:'-4px'}} /></span>
                   <div className="sp">
                     <b>৫টি মেসেজ পাঠান</b>
                     <div className="pb"><i style={{ width: `${Math.min(100, (S.cnt?.msg || 0) / 5 * 100)}%` }}></i></div>
-                    <div className="sm">{Math.min(S.cnt?.msg || 0, 5)}/5 · 🪙 100</div>
+                    <div className="sm">{Math.min(S.cnt?.msg || 0, 5)}/5 · <Coins size={12} style={{verticalAlign:'-2px'}} /> 100</div>
                   </div>
                   <button className="b g" onClick={() => { updateCoins(100, 'টাস্ক বোনাস'); toast('+100 কয়েন'); }}>
                     নিন
                   </button>
                 </div>
                 <div className="chk">
-                  <span style={{ fontSize: '28px' }}>🎁</span>
+                  <span style={{ fontSize: '28px' }}><Gift size={28} style={{verticalAlign:'-4px'}} /></span>
                   <div className="sp">
                     <b>১টি গিফট পাঠান</b>
                     <div className="pb"><i style={{ width: `${Math.min(100, (S.cnt?.gift || 0) / 1 * 100)}%` }}></i></div>
-                    <div className="sm">{Math.min(S.cnt?.gift || 0, 1)}/1 · 🪙 200</div>
+                    <div className="sm">{Math.min(S.cnt?.gift || 0, 1)}/1 · <Coins size={12} style={{verticalAlign:'-2px'}} /> 200</div>
                   </div>
                   <button className="b g" onClick={() => { updateCoins(200, 'টাস্ক বোনাস'); toast('+200 কয়েন'); }}>
                     নিন
                   </button>
                 </div>
                 <div className="chk">
-                  <span style={{ fontSize: '28px' }}>🎮</span>
+                  <span style={{ fontSize: '28px' }}><Gamepad2 size={28} style={{verticalAlign:'-4px'}} /></span>
                   <div className="sp">
                     <b>১টি গেম খেলুন</b>
                     <div className="pb"><i style={{ width: `${Math.min(100, (S.cnt?.game || 0) / 1 * 100)}%` }}></i></div>
-                    <div className="sm">{Math.min(S.cnt?.game || 0, 1)}/1 · 🪙 100</div>
+                    <div className="sm">{Math.min(S.cnt?.game || 0, 1)}/1 · <Coins size={12} style={{verticalAlign:'-2px'}} /> 100</div>
                   </div>
                   <button className="b g" onClick={() => { updateCoins(100, 'টাস্ক বোনাস'); toast('+100 কয়েন'); }}>
                     নিন
@@ -1760,18 +1818,18 @@ export default function App() {
             {/* SUBPAGE: BADGES */}
             {activePage === 'badges' && (
               <div className="rg" style={{ marginTop: '8px' }}>
-                {[
-                  ['🎁', 'প্রথম গিফট', (S.cnt?.gift || 0) > 0],
-                  ['💬', 'চ্যাটার (১০ মেসেজ)', (S.cnt?.msg || 0) >= 10],
-                  ['🎮', 'গেমার', (S.cnt?.game || 0) > 0],
-                  ['💰', 'ধনী (১০K খরচ)', (S.spent || 0) >= 10000],
-                  ['👑', 'SVIP সদস্য', (S.svip || 0) > 0],
-                  ['🖼️', 'ফ্রেম কালেক্টর', (S.ownF?.length || 0) >= 3],
-                ].map((b, i) => (
+                {([
+                  [<Gift size={42} style={{color:'#ffd23f'}} />, 'প্রথম গিফট', (S.cnt?.gift || 0) > 0],
+                  [<MessageCircle size={42} style={{color:'#ffd23f'}} />, 'চ্যাটার (১০ মেসেজ)', (S.cnt?.msg || 0) >= 10],
+                  [<Gamepad2 size={42} style={{color:'#ffd23f'}} />, 'গেমার', (S.cnt?.game || 0) > 0],
+                  [<Coins size={42} style={{color:'#ffd23f'}} />, 'ধনী (১০K খরচ)', (S.spent || 0) >= 10000],
+                  [<Crown size={42} style={{color:'#ffd23f'}} />, 'SVIP সদস্য', (S.svip || 0) > 0],
+                  [<Image size={42} style={{color:'#ffd23f'}} />, 'ফ্রেম কালেক্টর', (S.ownF?.length || 0) >= 3],
+                ] as [React.ReactNode, string, boolean][]).map((b, i) => (
                   <div key={i} className="gl" style={{ padding: '16px', textAlign: 'center', opacity: b[2] ? 1 : 0.4 }}>
                     <div style={{ fontSize: '42px' }}>{b[0]}</div>
                     <b style={{ fontSize: '13px' }}>{b[1]}</b>
-                    <div className="sm">{b[2] ? 'পেয়েছেন ✓' : '🔒 লকড'}</div>
+                    <div className="sm">{b[2] ? 'পেয়েছেন ✓' : <><Lock size={11} style={{verticalAlign:'-1px'}} /> লকড</>}</div>
                   </div>
                 ))}
               </div>
@@ -1786,10 +1844,10 @@ export default function App() {
                     padding: '20px',
                     marginTop: '8px',
                     textAlign: 'center',
-                    background: 'linear-gradient(135deg,#ffb02a66,#ff5c9d66)',
+                    background: 'linear-gradient(135deg,#ffd23f66,#8a5cff66)',
                   }}
                 >
-                  <div style={{ fontSize: '46px' }}>🎁</div>
+                  <div style={{ fontSize: '46px' }}><Gift size={46} style={{color:'#ffd23f'}} /></div>
                   <div className="bigp">{S.invPct}%</div>
                   <b style={{ fontSize: '17px' }}>বন্ধুকে ইনভাইট করুন, তার রিচার্জের {S.invPct}% রিওয়ার্ড আপনার!</b>
                   <div className="sm" style={{ marginTop: '6px' }}>
@@ -1797,30 +1855,30 @@ export default function App() {
                   </div>
                 </div>
 
-                <h3>🔑 আপনার ইনভাইট কোড</h3>
+                <h3><KeyRound size={17} style={{verticalAlign:'-3px'}} /> আপনার ইনভাইট কোড</h3>
                 <div className="gl" style={{ padding: '16px', textAlign: 'center' }}>
                   <div style={{ fontSize: '30px', fontWeight: 900, letterSpacing: '3px', color: 'var(--g)' }}>
                     SM{S.id}
                   </div>
                   <div className="row" style={{ marginTop: '12px' }}>
-                    <button className="b t sp" onClick={() => handleCopy(`SM${S.id}`)}>
-                      📋 কোড কপি
+                    <button className="b g sp" onClick={() => handleCopy(`SM${S.id}`)}>
+                      <ClipboardList size={13} style={{verticalAlign:'-2px'}} /> কোড কপি
                     </button>
                     <button className="b sp" onClick={() => handleCopy(inviteLink())}>
-                      🔗 লিংক কপি
+                      <Link2 size={13} style={{verticalAlign:'-2px'}} /> লিংক কপি
                     </button>
                   </div>
                 </div>
 
-                <h3>📤 শেয়ার করুন</h3>
+                <h3><Share2 size={17} style={{verticalAlign:'-3px'}} /> শেয়ার করুন</h3>
                 <div className="gl" style={{ padding: '14px' }}>
                   <div className="shg">
-                    {[
-                      ['WhatsApp', '💬', '#25d366', `https://wa.me/?text=${encodeURIComponent(invText())}`],
-                      ['Facebook', '📘', '#1877f2', `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(inviteLink())}`],
-                      ['Telegram', '✈️', '#2aa3e0', `https://t.me/share/url?url=${encodeURIComponent(inviteLink())}&text=${encodeURIComponent(invText())}`],
-                      ['SMS', '📩', '#19b88a', `sms:?&body=${encodeURIComponent(invText())}`],
-                    ].map(s => (
+                    {([
+                      ['WhatsApp', <MessageCircle size={18} />, '#25d366', `https://wa.me/?text=${encodeURIComponent(invText())}`],
+                      ['Facebook', <Facebook size={18} />, '#1877f2', `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(inviteLink())}`],
+                      ['Telegram', <Send size={18} />, '#2aa3e0', `https://t.me/share/url?url=${encodeURIComponent(inviteLink())}&text=${encodeURIComponent(invText())}`],
+                      ['SMS', <Mail size={18} />, '#19b88a', `sms:?&body=${encodeURIComponent(invText())}`],
+                    ] as [string, React.ReactNode, string, string][]).map(s => (
                       <a key={s[0]} href={s[3]} target="_blank" rel="noopener noreferrer">
                         <i style={{ background: s[2] }}>{s[1]}</i>
                         {s[0]}
@@ -1829,7 +1887,7 @@ export default function App() {
                   </div>
                 </div>
 
-                <h3>📖 কীভাবে কাজ করে</h3>
+                <h3><BookOpen size={17} style={{verticalAlign:'-3px'}} /> কীভাবে কাজ করে</h3>
                 <div className="gl" style={{ padding: '14px', lineHeight: 1.9, fontSize: '13px' }}>
                   <b>১.</b> আপনার কোড বা লিংক ফেসবুক, হোয়াটসঅ্যাপ বা যেকোনো জায়গায় শেয়ার করুন।<br />
                   <b>২.</b> বন্ধু লিংক থেকে লগইন করলে কোড সেভ হবে; কোড নিজেও দিতে পারবে।<br />
@@ -1837,26 +1895,26 @@ export default function App() {
                   <b>৪.</b> রিওয়ার্ড আপনার ওয়ালেটে জমা হবে। বন্ধুর কয়েন কমবে না।
                 </div>
 
-                <h3>📊 আপনার ইনভাইট খতিয়ান</h3>
+                <h3><ChartColumn size={17} style={{verticalAlign:'-3px'}} /> আপনার ইনভাইট খতিয়ান</h3>
                 <div className="gl row" style={{ padding: '14px', textAlign: 'center' }}>
                   <div className="sp">
                     <b style={{ fontSize: '22px' }}>{S.inv.n}</b>
                     <div className="sm">ইনভাইট করা বন্ধু</div>
                   </div>
                   <div className="sp">
-                    <b style={{ fontSize: '22px', color: 'var(--g)' }}>🪙 {S.inv.earn.toLocaleString()}</b>
+                    <b style={{ fontSize: '22px', color: 'var(--g)' }}><Coins size={20} style={{verticalAlign:'-3px'}} /> {S.inv.earn.toLocaleString()}</b>
                     <div className="sm">মোট রিওয়ার্ড</div>
                   </div>
                 </div>
 
                 {S.inv.list?.map((x: any, idx: number) => (
                   <div key={idx} className="gl row" style={{ padding: '8px 12px', margin: '6px 0', fontSize: '13px' }}>
-                    <span className="sp">{x.n} · 🪙 {x.c.toLocaleString()} রিচার্জ</span>
+                    <span className="sp">{x.n} · <Coins size={12} style={{verticalAlign:'-2px'}} /> {x.c.toLocaleString()} রিচার্জ</span>
                     <b style={{ color: 'var(--g)' }}>+{x.r.toLocaleString()}</b>
                   </div>
                 ))}
 
-                <h3>🙋 কারো কোড আছে?</h3>
+                <h3><UserPlus size={17} style={{verticalAlign:'-3px'}} /> কারো কোড আছে?</h3>
                 <div className="gl" style={{ padding: '14px' }}>
                   {S.ref ? (
                     <div>আপনাকে ইনভাইট করেছেন: <b style={{ color: 'var(--g)' }}>{S.ref}</b></div>
@@ -1870,7 +1928,7 @@ export default function App() {
                         style={{ textTransform: 'uppercase' }}
                       />
                       <button
-                        className="b t"
+                        className="b g"
                         disabled={refBusy}
                         onClick={() => void claimReferral(refInput)}
                       >
@@ -1881,8 +1939,8 @@ export default function App() {
                 </div>
 
                 {/* Policies & Rules */}
-                <h3>📜 নিয়ম ও নীতিমালা (Rules & Policies)</h3>
-                <div className="gl" style={{ padding: '14px', lineHeight: 1.8, fontSize: '12px', color: '#cbd5e1' }}>
+                <h3><ScrollText size={17} style={{verticalAlign:'-3px'}} /> নিয়ম ও নীতিমালা (Rules & Policies)</h3>
+                <div className="gl" style={{ padding: '14px', lineHeight: 1.8, fontSize: '12px', color: '#cdbfa8' }}>
                   • শুধু আসল রিচার্জের কয়েনের ওপর রিওয়ার্ড দেওয়া হয়।<br />
                   • নিজের কোড নিজে ব্যবহার করা যাবে না।<br />
                   • ভুয়া অ্যাকাউন্ট বা কোনো প্রকার প্রতারণা ধরা পড়লে রিওয়ার্ড বাতিল ও অ্যাকাউন্ট স্থায়ীভাবে বন্ধ হতে পারে।<br />
@@ -1894,14 +1952,14 @@ export default function App() {
             {/* SUBPAGE: STORE & ITEMS */}
             {activePage === 'store' && (
               <div className="rg" style={{ marginTop: '8px' }}>
-                <div className="mb" style={{ background: GR[0] }} onClick={() => setActivePage('frames')}>
-                  <b>🖼️</b>ফ্রেম
+                <div className="mb" style={{ background: 'linear-gradient(135deg,#ffd23f,#b8860b)' }} onClick={() => setActivePage('frames')}>
+                  <b><Image size={18} style={{verticalAlign:'-3px'}} /></b>ফ্রেম
                 </div>
-                <div className="mb" style={{ background: GR[2] }} onClick={() => setActivePage('entries')}>
-                  <b>🚪</b>এন্ট্রি
+                <div className="mb" style={{ background: 'linear-gradient(135deg,#ffb02a,#8a5a00)' }} onClick={() => setActivePage('entries')}>
+                  <b><DoorOpen size={18} style={{verticalAlign:'-3px'}} /></b>এন্ট্রি
                 </div>
-                <div className="mb" style={{ background: GR[1] }} onClick={() => setActivePage('svip')}>
-                  <b>👑</b>SVIP
+                <div className="mb" style={{ background: 'linear-gradient(135deg,#ffe9a8,#d4a017)' }} onClick={() => setActivePage('svip')}>
+                  <b><Crown size={18} style={{verticalAlign:'-3px'}} /></b>SVIP
                 </div>
               </div>
             )}
@@ -1917,7 +1975,7 @@ export default function App() {
                       </div>
                       {FRM[i]?.[0]}
                       <button
-                        className={`b ${S.fr === i ? 't' : ''}`}
+                        className={`b ${S.fr === i ? 'g' : ''}`}
                         onClick={() => {
                           setS((prev: any) => ({ ...prev, fr: i }));
                           toast('ফ্রেম পরা হয়েছে');
@@ -1936,7 +1994,7 @@ export default function App() {
               <section className="gl p-5 space-y-4">
                 <h2>{t('Sending & receiving levels','পাঠানো ও পাওয়ার লেভেল')}</h2><ProfileLevels user={S}/>
                 <p>{t('Start at level 1. Reach level 2 with 1,000 gift points. Each following step needs 50% more points.','লেভেল ১ থেকে শুরু। ১,০০০ গিফট পয়েন্টে লেভেল ২। পরের প্রতিটি ধাপে ৫০% বেশি পয়েন্ট প্রয়োজন।')}</p>
-                {[['sending',S.giftSentCoins],['receiving',S.giftReceivedCoins]].map(([kind,coins])=>{const progress=giftLevel(coins),label=kind==='sending'?t('Sending','পাঠানো'):t('Receiving','পাওয়া');return <div key={String(kind)} className="profile-level-progress"><b>{label} {t('Lv.','লেভেল ')}{progress.level.toLocaleString(language==='bn'?'bn-BD':'en-US')}</b><div className="pb" role="progressbar" aria-label={label} aria-valuenow={progress.progress} aria-valuemin={0} aria-valuemax={progress.required}><i style={{width:`${progress.percent}%`}}/></div><small>{t(`${progress.remaining.toLocaleString('en-US')} more points to the next level.`,`পরের লেভেলের জন্য আরও ${progress.remaining.toLocaleString('bn-BD')} পয়েন্ট প্রয়োজন।`)}</small></div>;})}
+                {[['sending',S.giftSentCoins],['receiving',S.giftReceivedCoins]].map(([kind,coins])=>{const progress=giftLevel(coins),label=kind==='sending'?t('Sending','পাঠানো'):t('Receiving','পাওয়া');return <div key={String(kind)} className="profile-level-progress"><b>{label} {t('Lv.','লেভেল ')}{progress.level.toLocaleString(language==='bn'?'bn-BD':'en-US')}</b><div className="pb" role="progressbar" aria-label={label} aria-valuenow={progress.progress} aria-valuemin={0} aria-valuemax={progress.required} style={{background:'rgba(255,210,63,0.18)'}}><i style={{width:`${progress.percent}%`,background:'linear-gradient(90deg,#ffd23f,#b8860b)'}}/></div><small>{t(`${progress.remaining.toLocaleString('en-US')} more points to the next level.`,`পরের লেভেলের জন্য আরও ${progress.remaining.toLocaleString('bn-BD')} পয়েন্ট প্রয়োজন।`)}</small></div>;})}
                 <p className="sm">{t('Sending grows when you send gifts. Receiving grows when you receive gifts. Failed or repeated requests do not add extra points.','গিফট পাঠালে পাঠানোর লেভেল, পেলে পাওয়ার লেভেল বাড়ে। ব্যর্থ বা একই অনুরোধ পুনরায় পাঠালে বাড়তি পয়েন্ট যোগ হয় না।')}</p>
               </section>
             )}
@@ -1978,29 +2036,29 @@ export default function App() {
                 <div className="rwx">
                   <b className="n">১</b>
                   <b className="sp">রাফি</b>
-                  <b style={{ color: 'var(--g)' }}>175,800 🪙</b>
+                  <b style={{ color: 'var(--g)' }}>175,800 <Coins size={13} style={{verticalAlign:'-2px'}} /></b>
                 </div>
                 <div className="rwx">
                   <b className="n">২</b>
                   <b className="sp">নুসরাত</b>
-                  <b style={{ color: 'var(--g)' }}>152,000 🪙</b>
+                  <b style={{ color: 'var(--g)' }}>152,000 <Coins size={13} style={{verticalAlign:'-2px'}} /></b>
                 </div>
                 <div className="rwx">
                   <b className="n">৩</b>
                   <b className="sp">সাব্বির</b>
-                  <b style={{ color: 'var(--g)' }}>125,900 🪙</b>
+                  <b style={{ color: 'var(--g)' }}>125,900 <Coins size={13} style={{verticalAlign:'-2px'}} /></b>
                 </div>
               </div>
             )}
 
             {/* SUBPAGE: PRIVACY POLICY */}
             {activePage === 'policy_privacy' && (
-              <div className="space-y-3 text-xs leading-relaxed text-gray-200" style={{ paddingBottom: '30px' }}>
-                <div className="gl" style={{ padding: '16px', background: 'linear-gradient(135deg,#19e6c122,#8a5cff22)' }}>
-                  <b style={{ fontSize: '16px', color: 'var(--t)', display: 'block', marginBottom: '4px' }}>
-                    📜 গোপনীয়তা নীতি (Privacy Policy)
+              <div className="space-y-3 text-xs leading-relaxed" style={{ paddingBottom: '30px', color: '#cdbfa8' }}>
+                <div className="gl" style={{ padding: '16px', background: 'linear-gradient(135deg,#ffd23f22,#b8860b22)' }}>
+                  <b style={{ fontSize: '16px', color: '#ffe9a8', display: 'block', marginBottom: '4px' }}>
+                    <ScrollText size={16} style={{verticalAlign:'-3px'}} /> গোপনীয়তা নীতি (Privacy Policy)
                   </b>
-                  <p className="sm" style={{ color: '#94a3b8' }}>সর্বশেষ সংস্করণ: অক্টোবর ২০২৬ · Fuvy Voice Chat</p>
+                  <p className="sm" style={{ color: '#cdbfa8' }}>সর্বশেষ সংস্করণ: অক্টোবর ২০২৬ · Fuvy Voice Chat</p>
                   <p style={{ marginTop: '8px' }}>
                     Fuvy Voice Chat আপনার ব্যক্তিগত তথ্যের সুরক্ষা ও গোপনীয়তা বজায় রাখতে দৃঢ়প্রতিজ্ঞ। আপনি যখন আমাদের সেবা ব্যবহার করেন, তখন আপনার তথ্য কীভাবে সংগ্রহ, প্রক্রিয়া এবং সুরক্ষিত করা হয় তা নিচে বিস্তারিত বর্ণিত হলো।
                   </p>
@@ -2039,12 +2097,12 @@ export default function App() {
 
             {/* SUBPAGE: TERMS OF SERVICE */}
             {activePage === 'policy_terms' && (
-              <div className="space-y-3 text-xs leading-relaxed text-gray-200" style={{ paddingBottom: '30px' }}>
-                <div className="gl" style={{ padding: '16px', background: 'linear-gradient(135deg,#ff5c9d22,#ffb02a22)' }}>
+              <div className="space-y-3 text-xs leading-relaxed" style={{ paddingBottom: '30px', color: '#cdbfa8' }}>
+                <div className="gl" style={{ padding: '16px', background: 'linear-gradient(135deg,#ffd23f22,#ffb02a22)' }}>
                   <b style={{ fontSize: '16px', color: '#ffb02a', display: 'block', marginBottom: '4px' }}>
-                    📋 ব্যবহারের সাধারণ শর্তাবলী (Terms of Service)
+                    <ClipboardList size={16} style={{verticalAlign:'-3px'}} /> ব্যবহারের সাধারণ শর্তাবলী (Terms of Service)
                   </b>
-                  <p className="sm" style={{ color: '#94a3b8' }}>আইনি ব্যবহার নির্দেশিকা ও শর্তাবলী</p>
+                  <p className="sm" style={{ color: '#cdbfa8' }}>আইনি ব্যবহার নির্দেশিকা ও শর্তাবলী</p>
                   <p style={{ marginTop: '8px' }}>
                     Fuvy Voice Chat প্ল্যাটফর্মে অ্যাকাউন্ট খোলার মাধ্যমে বা কোনো রুমে যোগদানের মাধ্যমে আপনি এই শর্তাবলী সম্পূর্ণরূপে মেনে নিতে বাধ্য।
                   </p>
@@ -2078,12 +2136,12 @@ export default function App() {
 
             {/* SUBPAGE: COMMUNITY GUIDELINES */}
             {activePage === 'policy_community' && (
-              <div className="space-y-3 text-xs leading-relaxed text-gray-200" style={{ paddingBottom: '30px' }}>
-                <div className="gl" style={{ padding: '16px', background: 'linear-gradient(135deg,#8a5cff22,#19e6c122)' }}>
-                  <b style={{ fontSize: '16px', color: 'var(--t)', display: 'block', marginBottom: '4px' }}>
-                    🛡️ কমিউনিটি গাইডলাইন ও নিরাপত্তা (Community Rules)
+              <div className="space-y-3 text-xs leading-relaxed" style={{ paddingBottom: '30px', color: '#cdbfa8' }}>
+                <div className="gl" style={{ padding: '16px', background: 'linear-gradient(135deg,#ffd23f22,#8a5cff22)' }}>
+                  <b style={{ fontSize: '16px', color: '#ffe9a8', display: 'block', marginBottom: '4px' }}>
+                    <Shield size={16} style={{verticalAlign:'-3px'}} /> কমিউনিটি গাইডলাইন ও নিরাপত্তা (Community Rules)
                   </b>
-                  <p className="sm" style={{ color: '#94a3b8' }}>একটি আনন্দময়, শ্রদ্ধাশীল ও নিরাপদ পরিবেশ বিনির্মাণে</p>
+                  <p className="sm" style={{ color: '#cdbfa8' }}>একটি আনন্দময়, শ্রদ্ধাশীল ও নিরাপদ পরিবেশ বিনির্মাণে</p>
                 </div>
 
                 <div className="gl" style={{ padding: '14px' }}>
@@ -2105,10 +2163,10 @@ export default function App() {
 
             {/* SUBPAGE: USER AGREEMENT */}
             {activePage === 'policy_user_agreement' && (
-              <div className="space-y-3 text-xs leading-relaxed text-gray-200" style={{ paddingBottom: '30px' }}>
+              <div className="space-y-3 text-xs leading-relaxed" style={{ paddingBottom: '30px', color: '#cdbfa8' }}>
                 <div className="gl" style={{ padding: '16px' }}>
-                  <b style={{ fontSize: '16px', color: 'var(--t)', display: 'block', marginBottom: '4px' }}>
-                    🤝 ব্যবহারকারী চুক্তি (User Agreement)
+                  <b style={{ fontSize: '16px', color: '#ffe9a8', display: 'block', marginBottom: '4px' }}>
+                    <Handshake size={16} style={{verticalAlign:'-3px'}} /> ব্যবহারকারী চুক্তি (User Agreement)
                   </b>
                   <p style={{ marginTop: '8px' }}>
                     এই চুক্তি Shakil M Voice Rooms প্ল্যাটফর্মের সেবাসমূহ উপভোগের ক্ষেত্রে ব্যবহারকারী ও কর্তৃপক্ষের পারস্পরিক অধিকার ও বাধ্যবাধকতা নির্ধারণ করে।
@@ -2129,12 +2187,12 @@ export default function App() {
 
             {/* SUBPAGE: COINS & REFUND POLICY */}
             {activePage === 'policy_coins_refund' && (
-              <div className="space-y-3 text-xs leading-relaxed text-gray-200" style={{ paddingBottom: '30px' }}>
-                <div className="gl" style={{ padding: '16px', background: 'linear-gradient(135deg,#ffb02a22,#ff5c5c22)' }}>
+              <div className="space-y-3 text-xs leading-relaxed" style={{ paddingBottom: '30px', color: '#cdbfa8' }}>
+                <div className="gl" style={{ padding: '16px', background: 'linear-gradient(135deg,#ffd23f22,#b8860b22)' }}>
                   <b style={{ fontSize: '16px', color: 'var(--g)', display: 'block', marginBottom: '4px' }}>
-                    🪙 কয়েন রিচার্জ, ওয়ালেট ও রিফান্ড নীতি (Coin & Refund Policy)
+                    <Coins size={16} style={{verticalAlign:'-3px'}} /> কয়েন রিচার্জ, ওয়ালেট ও রিফান্ড নীতি (Coin & Refund Policy)
                   </b>
-                  <p className="sm" style={{ color: '#94a3b8' }}>স্বচ্ছ লেনদেন ও ব্যালেন্স সুরক্ষা নীতি</p>
+                  <p className="sm" style={{ color: '#cdbfa8' }}>স্বচ্ছ লেনদেন ও ব্যালেন্স সুরক্ষা নীতি</p>
                 </div>
 
                 <div className="gl" style={{ padding: '14px' }}>
@@ -2158,10 +2216,10 @@ export default function App() {
 
             {/* SUBPAGE: FAIR PLAY */}
             {activePage === 'policy_fairplay' && (
-              <div className="space-y-3 text-xs leading-relaxed text-gray-200" style={{ paddingBottom: '30px' }}>
+              <div className="space-y-3 text-xs leading-relaxed" style={{ paddingBottom: '30px', color: '#cdbfa8' }}>
                 <div className="gl" style={{ padding: '16px' }}>
-                  <b style={{ fontSize: '16px', color: '#38bdf8', display: 'block', marginBottom: '4px' }}>
-                    ⚖️ ফেয়ার প্লে ও অ্যান্টি-চিটিং নীতি (Fair Play & Security)
+                  <b style={{ fontSize: '16px', color: '#ffe9a8', display: 'block', marginBottom: '4px' }}>
+                    <Scale size={16} style={{verticalAlign:'-3px'}} /> ফেয়ার প্লে ও অ্যান্টি-চিটিং নীতি (Fair Play & Security)
                   </b>
                   <p style={{ marginTop: '8px' }}>
                     আমাদের সকল গেমে সৎ ও নিরপেক্ষ প্রতিযোগিতা বজায় রাখতে কঠোর নিরাপত্তামূলক ব্যবস্থা কার্যকর রয়েছে।
@@ -2182,27 +2240,27 @@ export default function App() {
 
             {/* SUBPAGE: CUSTOMER SUPPORT */}
             {activePage === 'policy_support' && (
-              <div className="space-y-3 text-xs leading-relaxed text-gray-200" style={{ paddingBottom: '30px' }}>
-                <div className="gl" style={{ padding: '16px', background: 'linear-gradient(135deg,#19e6c122,#3a7cff22)' }}>
-                  <b style={{ fontSize: '16px', color: 'var(--t)', display: 'block', marginBottom: '4px' }}>
-                    📞 কাস্টমার সাপোর্ট ও হেল্পলাইন (Customer Support)
+              <div className="space-y-3 text-xs leading-relaxed" style={{ paddingBottom: '30px', color: '#cdbfa8' }}>
+                <div className="gl" style={{ padding: '16px', background: 'linear-gradient(135deg,#ffd23f22,#b8860b22)' }}>
+                  <b style={{ fontSize: '16px', color: '#ffe9a8', display: 'block', marginBottom: '4px' }}>
+                    <PhoneCall size={16} style={{verticalAlign:'-3px'}} /> কাস্টমার সাপোর্ট ও হেল্পলাইন (Customer Support)
                   </b>
-                  <p className="sm" style={{ color: '#94a3b8' }}>যেকোনো সমস্যায় আমরা আছি আপনার পাশে</p>
+                  <p className="sm" style={{ color: '#cdbfa8' }}>যেকোনো সমস্যায় আমরা আছি আপনার পাশে</p>
                 </div>
 
                 <div className="gl" style={{ padding: '14px' }}>
-                  <b style={{ color: 'var(--g)', display: 'block', marginBottom: '6px' }}>💬 সরাসরি ইন-অ্যাপ চ্যাট</b>
+                  <b style={{ color: 'var(--g)', display: 'block', marginBottom: '6px' }}><MessageCircle size={15} style={{verticalAlign:'-2px'}} /> সরাসরি ইন-অ্যাপ চ্যাট</b>
                   <p>নিচের <b>Message</b> ট্যাবে গিয়ে "কাস্টমার সার্ভিস" বাটনে চাপ দিয়ে ২৪/৭ সাপোর্ট এজেন্টের সাথে কথা বলতে পারবেন।</p>
                 </div>
 
                 <div className="gl" style={{ padding: '14px' }}>
-                  <b style={{ color: 'var(--g)', display: 'block', marginBottom: '6px' }}>📧 ইমেইল যোগাযোগ</b>
-                  <p style={{ fontSize: '14px', fontWeight: 'bold', color: 'var(--t)' }}>support@shakilm.app</p>
-                  <p className="sm" style={{ color: '#94a3b8', marginTop: '4px' }}>রিচার্জের স্ক্রিনশট ও আইডি উল্লেখ করে ইমেইল করুন।</p>
+                  <b style={{ color: 'var(--g)', display: 'block', marginBottom: '6px' }}><Mail size={15} style={{verticalAlign:'-2px'}} /> ইমেইল যোগাযোগ</b>
+                  <p style={{ fontSize: '14px', fontWeight: 'bold', color: '#ffe9a8' }}>support@shakilm.app</p>
+                  <p className="sm" style={{ color: '#cdbfa8', marginTop: '4px' }}>রিচার্জের স্ক্রিনশট ও আইডি উল্লেখ করে ইমেইল করুন।</p>
                 </div>
 
                 <div className="gl" style={{ padding: '14px' }}>
-                  <b style={{ color: 'var(--g)', display: 'block', marginBottom: '6px' }}>⏰ অনলাইন সার্ভিস সময়</b>
+                  <b style={{ color: 'var(--g)', display: 'block', marginBottom: '6px' }}><Clock size={15} style={{verticalAlign:'-2px'}} /> অনলাইন সার্ভিস সময়</b>
                   <p>প্রতিদিন সকাল ৯:০০টা থেকে রাত ১২:০০টা পর্যন্ত নিরবচ্ছিন্ন লাইভ সহায়তা প্রদান করা হয়।</p>
                 </div>
               </div>
@@ -2210,22 +2268,22 @@ export default function App() {
 
             {/* SUBPAGE: FAQ */}
             {activePage === 'policy_faq' && (
-              <div className="space-y-3 text-xs leading-relaxed text-gray-200" style={{ paddingBottom: '30px' }}>
-                <div className="gl" style={{ padding: '14px', background: 'linear-gradient(135deg,#8a5cff22,#ff5c9d22)' }}>
-                  <b style={{ fontSize: '16px', color: '#ffb02a', display: 'block' }}>❓ সাধারণ জিজ্ঞাসা ও নির্দেশিকা</b>
+              <div className="space-y-3 text-xs leading-relaxed" style={{ paddingBottom: '30px', color: '#cdbfa8' }}>
+                <div className="gl" style={{ padding: '14px', background: 'linear-gradient(135deg,#8a5cff22,#ffd23f22)' }}>
+                  <b style={{ fontSize: '16px', color: '#ffb02a', display: 'block' }}><HelpCircle size={16} style={{verticalAlign:'-3px'}} /> সাধারণ জিজ্ঞাসা ও নির্দেশিকা</b>
                 </div>
 
                 {[
                   ['ভয়েস রুমে কথা বলব কীভাবে?', 'যেকোনো রুমে ঢুকুন। নিচের ৮ বা ১২টি সিটের ফাঁকা একটিতে চাপ দিন। এরপর নিচের মাইক্রোফোন আইকনে চাপ দিলে মাইক চালু হবে।'],
                   ['রুমের ভিতর গেম খেললে কি রুম থেকে বের হয়ে যাব?', 'না! রুমের Game আইকনে চাপ দিলে গেম চালু হবে এবং আপনি রুমের ভেতরেই থাকবেন। গেমের ওপরে "মিনিমাইজ" চাপলে গেম ছোট হয়ে থাকবে এবং আপনি রুম দেখতে পারবেন।'],
-                  ['রুম মিনিমাইজ কীভাবে করব?', 'রুমের ওপরে থাকা ‹ বাটন বা 🔽 বাটনে চাপ দিন। "মিনিমাইজ করুন" নির্বাচন করলে রুম ব্যাকগ্রাউন্ডে চলতে থাকবে এবং নিচে মিনি প্লেয়ার বার থাকবে।'],
+                  ['রুম মিনিমাইজ কীভাবে করব?', 'রুমের ওপরে থাকা ‹ বাটন বা ▼ বাটনে চাপ দিন। "মিনিমাইজ করুন" নির্বাচন করলে রুম ব্যাকগ্রাউন্ডে চলতে থাকবে এবং নিচে মিনি প্লেয়ার বার থাকবে।'],
                   ['অন্যজনকে কয়েন পাঠাব কীভাবে?', 'Wallet ট্যাবে যান। প্রাপকের আইডি (যেমন 108392) ও কয়েন সংখ্যা দিয়ে "কয়েন পাঠান" চাপুন।'],
                   ['রেফারেল ইনভাইট থেকে কয়েন কীভাবে পাব?', 'Profile > Invite & Earn-এ যান। আপনার কোড শেয়ার করুন। বন্ধু যতবার কয়েন রিচার্জ করবে, প্রতিবার তার ৫% কয়েন আপনার ব্যালেন্সে যোগ হবে।'],
                   ['গুগল লগইন কীভাবে ব্যাকআপ রাখব?', 'Profile-এ গিয়ে "Google লগইন" বাটনে চাপ দিন। আপনার জিমেইল অ্যাকাউন্ট দিয়ে সাইন ইন করলে কয়েন ও ডেটা ফায়ারবেস ক্লাউডে সুরক্ষিত থাকবে।'],
                 ].map(([q, a], idx) => (
                   <div key={idx} className="gl" style={{ padding: '12px' }}>
-                    <b style={{ color: 'var(--t)', display: 'block', marginBottom: '4px' }}>Q: {q}</b>
-                    <p style={{ color: '#e2e8f0' }}>A: {a}</p>
+                    <b style={{ color: '#ffe9a8', display: 'block', marginBottom: '4px' }}>Q: {q}</b>
+                    <p style={{ color: '#cdbfa8' }}>A: {a}</p>
                   </div>
                 ))}
               </div>
@@ -2233,17 +2291,17 @@ export default function App() {
 
             {/* SUBPAGE: ABOUT US */}
             {activePage === 'policy_about' && (
-              <div className="space-y-4 text-xs leading-relaxed text-gray-200 text-center" style={{ paddingBottom: '30px' }}>
+              <div className="space-y-4 text-xs leading-relaxed text-center" style={{ paddingBottom: '30px', color: '#cdbfa8' }}>
                 <div className="gl" style={{ padding: '24px' }}>
-                  <div style={{ fontSize: '48px', marginBottom: '8px' }}>🎙️</div>
-                  <b style={{ fontSize: '20px', color: 'var(--t)', display: 'block' }}>
+                  <div style={{ fontSize: '48px', marginBottom: '8px' }}><Mic size={48} style={{color:'#ffd23f'}} /></div>
+                  <b style={{ fontSize: '20px', color: '#ffe9a8', display: 'block' }}>
                     Shakil M Voice Rooms
                   </b>
                   <p style={{ color: 'var(--g)', fontWeight: 'bold', marginTop: '4px' }}>ভার্সন ৩.৫ (Version 3.5.0)</p>
-                  <p style={{ marginTop: '14px', lineHeight: 1.8, color: '#cbd5e1' }}>
+                  <p style={{ marginTop: '14px', lineHeight: 1.8, color: '#cdbfa8' }}>
                     Shakil M Voice Rooms হলো একটি আধুনিক সোশ্যাল ভয়েস রুম ও রিয়েল-টাইম পার্টি প্ল্যাটফর্ম। এখানে ব্যবহারকারীরা ভয়েস রুমে আড্ডা দিতে পারেন, বন্ধুদের গিফট পাঠাতে পারেন এবং ৬টি জনপ্রিয় গেমস খেলে কয়েন উপার্জন করতে পারেন।
                   </p>
-                  <div style={{ marginTop: '20px', paddingTop: '14px', borderTop: '1px solid rgba(255,255,255,0.1)', color: '#94a3b8', fontSize: '11px' }}>
+                  <div style={{ marginTop: '20px', paddingTop: '14px', borderTop: '1px solid rgba(255,255,255,0.1)', color: '#cdbfa8', fontSize: '11px' }}>
                     © ২০২৬ Shakil M Inc. সর্বস্বত্ব সংরক্ষিত।<br />
                     Powered by Firebase & WebRTC Audio.
                   </div>
@@ -2301,25 +2359,25 @@ export default function App() {
             setIsGameMinimized(false);
             toast('গেম বড় করা হয়েছে');
           }}
-          className="fixed top-20 right-3 z-50 bg-gradient-to-tr from-amber-500 via-pink-600 to-purple-600 border-2 border-yellow-300 text-white rounded-2xl p-2.5 shadow-[0_8px_25px_rgba(0,0,0,0.85)] flex items-center gap-2 cursor-pointer active:scale-95 animate-pulse"
+          className="fixed top-20 right-3 z-50 bg-gradient-to-tr from-[#ffe9a8] via-[#d4a017] to-[#8a5a12] border-2 border-[#ffe9a8] text-[#2a1500] rounded-2xl p-2.5 shadow-[0_8px_25px_rgba(0,0,0,0.85)] flex items-center gap-2 cursor-pointer active:scale-95 animate-pulse"
           title="মিনিমাইজড গেম বড় করুন"
         >
-          <span className="text-2xl drop-shadow">
-            {activeGame === 'food_wheel' ? '🍽️' : activeGame === 'greedy_lion' ? '🦁' : activeGame === 'jackpot_fruit' ? '🍒' :
-             activeGame === 'lion_wheel' ? '🦁' :
-             activeGame === 'night_wheel' ? '🌙' :
-             activeGame === 'slots' ? '🎰' :
-             activeGame === 'carrom' ? '🔴' : '♟️'}
+          <span className="text-2xl drop-shadow flex items-center">
+            {activeGame === 'food_wheel' ? <UtensilsCrossed size={24} /> : activeGame === 'greedy_lion' ? <PawPrint size={24} /> : activeGame === 'jackpot_fruit' ? <Cherry size={24} /> :
+             activeGame === 'lion_wheel' ? <PawPrint size={24} /> :
+             activeGame === 'night_wheel' ? <Moon size={24} /> :
+             activeGame === 'slots' ? <Dices size={24} /> :
+             activeGame === 'carrom' ? <CircleDot size={24} /> : <Gamepad2 size={24} />}
           </span>
           <div className="text-left pr-1">
-            <b className="text-[11px] block font-black leading-tight text-white drop-shadow">
+            <b className="text-[11px] block font-black leading-tight text-[#2a1500] drop-shadow">
               {activeGame === 'food_wheel' ? 'ফুড হুইল' : activeGame === 'greedy_lion' ? 'Greedy Lion' : activeGame === 'jackpot_fruit' ? 'জ্যাকপট ফ্রুট' :
                activeGame === 'lion_wheel' ? 'ফুড হুইল' :
                activeGame === 'night_wheel' ? 'নাইট হুইল' :
                activeGame === 'slots' ? 'স্লটস' :
                activeGame === 'carrom' ? 'ক্যারাম বোর্ড' : 'দাবা ৩ডি'}
             </b>
-            <span className="text-[9px] text-yellow-200 block font-bold">▶ খেলুন (ট্যাপ করুন)</span>
+            <span className="text-[9px] text-[#5c3d00] block font-bold">▶ খেলুন (ট্যাপ করুন)</span>
           </div>
           <button
             onClick={(e) => {
@@ -2339,18 +2397,18 @@ export default function App() {
 
       {/* 7. Native Embedded Games (User Requested Games) with In-Room Header */}
       {activeGame && (
-        <div className={"fixed z-50 flex flex-col bg-[#0c0824] "+(activeRoom&&!isRoomMinimized?(activeGame==='food_wheel'?"room-game-sheet food-room-game":"room-game-sheet"):"inset-0")} style={{display:isGameMinimized?'none':undefined}}>
+        <div className={"fixed z-50 flex flex-col bg-[#14041f] "+(activeRoom&&!isRoomMinimized?(activeGame==='food_wheel'?"room-game-sheet food-room-game":"room-game-sheet"):"inset-0")} style={{display:isGameMinimized?'none':undefined}}>
           {/* In-Room Status Bar: Keeps user in voice room while playing! */}
           {activeRoom && (
-            <div className="bg-[#0c0824]/95 border-b-2 border-cyan-400 px-3 py-2 flex items-center justify-between text-white backdrop-blur-md shadow-2xl z-[60] shrink-0">
+            <div className="bg-[#14041f]/95 border-b-2 border-[#d4a017] px-3 py-2 flex items-center justify-between text-white backdrop-blur-md shadow-2xl z-[60] shrink-0">
               <div className="flex items-center gap-2 min-w-0">
-                <div className="w-8 h-8 rounded-lg bg-indigo-900 border border-cyan-400 flex items-center justify-center text-sm relative shrink-0">
+                <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-[#ffe9a8] via-[#d4a017] to-[#8a5a12] border border-[#ffe9a8] flex items-center justify-center text-sm relative shrink-0 text-[#2a1500]">
                   <span>{activeRoom.cv}</span>
                   <span className="absolute -top-1 -right-1 w-2.5 h-2.5 bg-emerald-400 rounded-full animate-ping"></span>
                 </div>
                 <div className="min-w-0">
-                  <b className="text-xs text-white truncate block">🎙️ {activeRoom.name}</b>
-                  <span className="text-[10px] text-cyan-300 font-bold block truncate">
+                  <b className="text-xs text-white truncate block"><Mic size={12} style={{verticalAlign:'-1px'}} /> {activeRoom.name}</b>
+                  <span className="text-[10px] text-[#ffe9a8] font-bold block truncate">
                     হোস্ট: {activeRoom.host} · রুমে আছেন
                   </span>
                 </div>
@@ -2361,7 +2419,7 @@ export default function App() {
                     setIsGameMinimized(true);
                     toast('গেম মিনিমাইজ করা হয়েছে (রুম দেখুন)');
                   }}
-                  className="px-2.5 py-1.5 bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-300 border border-cyan-400/50 rounded-xl text-xs font-black flex items-center gap-1 active:scale-95 shadow"
+                  className="px-2.5 py-1.5 bg-[#d4a017]/20 hover:bg-[#d4a017]/30 text-[#ffe9a8] border border-[#d4a017]/50 rounded-xl text-xs font-black flex items-center gap-1 active:scale-95 shadow"
                   title="গেম মিনিমাইজ করুন ও রুম দেখুন"
                 >
                   <ChevronDown size={14} />
@@ -2374,7 +2432,7 @@ export default function App() {
                     setIsGameMinimized(false);
                     toast('রুমে ফিরে এসেছেন');
                   }}
-                  className="px-2.5 py-1.5 bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 border border-rose-400/40 rounded-xl text-xs font-bold active:scale-95"
+                  className="px-2.5 py-1.5 bg-white/10 hover:bg-white/15 text-[#ffe9a8] border border-[#d4a017]/40 rounded-xl text-xs font-bold active:scale-95"
                   title="গেম বন্ধ করে রুমে থাকুন"
                 >
                   <span>✕ বন্ধ</span>
@@ -2387,7 +2445,7 @@ export default function App() {
             {['food_wheel','greedy_lion','lion_wheel','night_wheel','jackpot_fruit'].includes(activeGame) && <UploadedSharedGame key={activeGame} game={activeGame} userName={S.name} publicId={String(S.id||'')} avatar={S.img||S.av} inRoom={Boolean(activeRoom&&!isRoomMinimized)} onClose={()=>setActiveGame(null)} onWallet={()=>{setActiveGame(null);setTab('wallet');setIsRoomMinimized(Boolean(activeRoom))}}/>}
             {activeGame==='slots'&&<SharedRoundGame game="slots" onClose={()=>setActiveGame(null)}/>}
             {activeGame==='chess_3d'&&<div className="w-full h-full flex flex-col bg-[#15191a]"><div className="p-2.5 bg-black/60 border-b border-amber-500/30 flex justify-between items-center text-white px-4 shrink-0"><b>♟️ দাবা ৩ডি (3D Chess)</b><button onClick={()=>setActiveGame(null)} className="px-3 py-1 bg-red-600/80 hover:bg-red-600 rounded-xl text-xs font-bold active:scale-95">✕ গেম বন্ধ</button></div><iframe title="দাবা ৩ডি" src="./games/chess.html" className="w-full flex-1 border-0" /></div>}
-            {activeGame==='carrom'&&<div className="w-full h-full flex flex-col bg-[#1b1464]"><div className="p-2.5 bg-black/60 border-b border-emerald-500/30 flex justify-between items-center text-white px-4 shrink-0"><b>🔴 ক্যারাম বোর্ড (Carrom Board)</b><button onClick={()=>setActiveGame(null)} className="px-3 py-1 bg-red-600/80 hover:bg-red-600 rounded-xl text-xs font-bold active:scale-95">✕ গেম বন্ধ</button></div><iframe title="ক্যারাম" src="./games/carrom.html" className="w-full flex-1 border-0" /></div>}
+            {activeGame==='carrom'&&<div className="w-full h-full flex flex-col bg-[#1b1464]"><div className="p-2.5 bg-black/60 border-b border-emerald-500/30 flex justify-between items-center text-white px-4 shrink-0"><b><CircleDot size={14} style={{verticalAlign:'-2px',color:'#ff5c5c'}} /> ক্যারাম বোর্ড (Carrom Board)</b><button onClick={()=>setActiveGame(null)} className="px-3 py-1 bg-red-600/80 hover:bg-red-600 rounded-xl text-xs font-bold active:scale-95">✕ গেম বন্ধ</button></div><iframe title="ক্যারাম" src="./games/carrom.html" className="w-full flex-1 border-0" /></div>}
           </div>
         </div>
       )}
@@ -2399,13 +2457,13 @@ export default function App() {
           onClick={() => !roomCreating&&setShowCreateRoomModal(false)}
         >
           <div 
-            className="ref-create-card w-full max-w-sm max-h-[90dvh] overflow-y-auto bg-[#12092b] border border-cyan-400/40 rounded-3xl p-5 shadow-[0_10px_40px_rgba(0,0,0,0.8)] relative text-white"
+            className="ref-create-card w-full max-w-sm max-h-[90dvh] overflow-y-auto bg-[#14041f] border border-[#d4a017]/40 rounded-3xl p-5 shadow-[0_10px_40px_rgba(0,0,0,0.8)] relative text-white"
             onClick={e => e.stopPropagation()}
           >
             <div className="flex items-center justify-between pb-3 border-b border-white/10 mb-4">
               <div className="flex items-center gap-2.5">
-                <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-cyan-400 to-indigo-600 flex items-center justify-center text-lg shadow">
-                  🎙️
+                <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-[#ffe9a8] via-[#d4a017] to-[#8a5a12] text-[#2a1500] flex items-center justify-center text-lg shadow">
+                  <Mic size={18} />
                 </div>
                 <div>
                   <b className="text-base block font-bold text-white">নতুন ভয়েস রুম তৈরি</b>
@@ -2421,7 +2479,7 @@ export default function App() {
             </div>
 
             <div className="space-y-3.5 text-xs">
-              <label className="block rounded-2xl border border-cyan-400/30 bg-indigo-500/10 p-4 text-center cursor-pointer">{newRoomPhoto?<img src={newRoomPhoto} alt="রুমের ছবি" className="w-20 h-20 rounded-2xl object-cover mx-auto mb-2"/>:<span className="block text-4xl mb-2">📷</span>}গ্যালারি থেকে রুমের ছবি দিন<input className="hidden" type="file" accept="image/jpeg,image/png,image/webp" onChange={async e=>{const file=e.target.files?.[0];if(file)try{setNewRoomPhoto(await galleryPhoto(file))}catch(err){toast(err instanceof Error?err.message:'ছবি যোগ হয়নি')}}}/></label>
+              <label className="block rounded-2xl border border-[#d4a017]/30 bg-[#d4a017]/10 p-4 text-center cursor-pointer">{newRoomPhoto?<img src={newRoomPhoto} alt="রুমের ছবি" className="w-20 h-20 rounded-2xl object-cover mx-auto mb-2"/>:<span className="block mb-2"><Camera size={36} style={{display:'block',margin:'0 auto'}} /></span>}গ্যালারি থেকে রুমের ছবি দিন<input className="hidden" type="file" accept="image/jpeg,image/png,image/webp" onChange={async e=>{const file=e.target.files?.[0];if(file)try{setNewRoomPhoto(await galleryPhoto(file))}catch(err){toast(err instanceof Error?err.message:'ছবি যোগ হয়নি')}}}/></label>
               <div>
                 <label className="block text-gray-300 font-semibold mb-1">রুমের নাম *</label>
                 <input 
@@ -2430,7 +2488,7 @@ export default function App() {
                   value={newRoomName}
                   onChange={e => setNewRoomName(e.target.value)}
                   placeholder="যেমন: বাংলা গান ও আড্ডা"
-                  className="w-full bg-white/5 border border-white/15 rounded-xl px-3 py-2 text-white placeholder-gray-500 focus:outline-none focus:border-cyan-400"
+                  className="w-full bg-white/5 border border-white/15 rounded-xl px-3 py-2 text-white placeholder-gray-500 focus:outline-none focus:border-[#d4a017]"
                 />
               </div>
 
@@ -2440,7 +2498,7 @@ export default function App() {
                   <select 
                     value={newRoomCategory}
                     onChange={e => setNewRoomCategory(e.target.value)}
-                    className="w-full bg-[#1e133e] border border-white/15 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-cyan-400"
+                    className="w-full bg-[#14041f] border border-white/15 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-[#d4a017]"
                   >
                     {['চ্যাট', 'পার্টি', 'গেম', 'নতুন', 'ইভেন্ট'].map(c => (
                       <option key={c} value={c}>{c}</option>
@@ -2452,7 +2510,7 @@ export default function App() {
                   <select 
                     value={newRoomSeatCount}
                     onChange={e => setNewRoomSeatCount(Number(e.target.value))}
-                    className="w-full bg-[#1e133e] border border-white/15 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-cyan-400"
+                    className="w-full bg-[#14041f] border border-white/15 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-[#d4a017]"
                   >
                     <option value={5}>৫ সিট (5 Seats)</option>
                     <option value={8}>৮ সিট (8 Seats)</option>
@@ -2474,7 +2532,7 @@ export default function App() {
                       onClick={() => setNewRoomIcon(icon)}
                       className={`w-9 h-9 rounded-xl flex items-center justify-center text-lg shrink-0 transition-all ${
                         newRoomIcon === icon 
-                          ? 'bg-cyan-400/30 border-2 border-cyan-400 scale-105' 
+                          ? 'bg-[#d4a017]/30 border-2 border-[#d4a017] scale-105' 
                           : 'bg-white/5 border border-white/10 hover:bg-white/10'
                       }`}
                     >
@@ -2491,7 +2549,7 @@ export default function App() {
                   value={newRoomTag}
                   onChange={e => setNewRoomTag(e.target.value)}
                   placeholder="যেমন: আড্ডা, গান, ফ্রেন্ডস"
-                  className="w-full bg-white/5 border border-white/15 rounded-xl px-3 py-2 text-white placeholder-gray-500 focus:outline-none focus:border-cyan-400"
+                  className="w-full bg-white/5 border border-white/15 rounded-xl px-3 py-2 text-white placeholder-gray-500 focus:outline-none focus:border-[#d4a017]"
                 />
               </div>
 
@@ -2502,7 +2560,7 @@ export default function App() {
                   value={newRoomAnn}
                   onChange={e => setNewRoomAnn(e.target.value)}
                   placeholder="রুমে আসা মেম্বারদের জন্য বার্তা..."
-                  className="w-full bg-white/5 border border-white/15 rounded-xl px-3 py-2 text-white placeholder-gray-500 focus:outline-none focus:border-cyan-400 resize-none"
+                  className="w-full bg-white/5 border border-white/15 rounded-xl px-3 py-2 text-white placeholder-gray-500 focus:outline-none focus:border-[#d4a017] resize-none"
                 />
               </div>
             </div>
@@ -2559,16 +2617,16 @@ export default function App() {
                   }));
 
                   setShowCreateRoomModal(false);
-                  toast(`🎉 "${createdRoom.name}" রুম সফলভাবে তৈরি হয়েছে!`);
+                  toast(`"${createdRoom.name}" রুম সফলভাবে তৈরি হয়েছে!`);
 
                   // Automatically open the user's new room as host!
                   setActiveRoom(createdRoom);
                   setIsRoomMinimized(false);
                   playEntryAnimation(S.en, S.name);
                 }}
-                className="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-cyan-400 to-indigo-500 text-slate-950 font-bold hover:brightness-110 active:scale-95 shadow-lg shadow-cyan-500/25"
+                className="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-[#ffe9a8] via-[#d4a017] to-[#8a5a12] text-slate-950 font-bold hover:brightness-110 active:scale-95 shadow-lg shadow-[#d4a017]/25"
               >
-                {roomCreating?'সেভ হচ্ছে…':'🚀 লাইভ রুম চালু করুন'}
+                {roomCreating?'সেভ হচ্ছে…':<><Rocket size={15} style={{verticalAlign:'-2px'}} /> লাইভ রুম চালু করুন</>}
               </button>
             </div>
           </div>
@@ -2582,17 +2640,17 @@ export default function App() {
           onClick={() => setSelectedRechargePackage(null)}
         >
           <div 
-            className="w-full max-w-sm bg-[#12092b] border border-amber-400/40 rounded-3xl p-5 shadow-[0_10px_40px_rgba(0,0,0,0.8)] relative text-white"
+            className="w-full max-w-sm bg-[#14041f] border border-[#d4a017]/40 rounded-3xl p-5 shadow-[0_10px_40px_rgba(0,0,0,0.8)] relative text-white"
             onClick={e => e.stopPropagation()}
           >
             <div className="flex items-center justify-between pb-3 border-b border-white/10 mb-4">
               <div className="flex items-center gap-2.5">
-                <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-amber-400 to-rose-600 flex items-center justify-center text-xl shadow">
-                  🔒
+                <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-[#ffe9a8] via-[#d4a017] to-[#8a5a12] text-[#2a1500] flex items-center justify-center text-xl shadow">
+                  <Lock size={20} />
                 </div>
                 <div>
                   <b className="text-sm block font-bold text-white">
-                    {isSuperAdmin ? '👑 সুপার অ্যাডমিন রিচার্জ' : '🔒 কয়েন রিচার্জ অনুমতি সংরক্ষিত'}
+                    {isSuperAdmin ? <><Crown size={14} style={{verticalAlign:'-2px'}} /> সুপার অ্যাডমিন রিচার্জ</> : <><Lock size={14} style={{verticalAlign:'-2px'}} /> কয়েন রিচার্জ অনুমতি সংরক্ষিত</>}
                   </b>
                   <span className="text-[11px] text-gray-300">
                     {isSuperAdmin ? 'অ্যাডমিন অ্যাকাউন্ট প্রিভিলেজ' : 'নিজে থেকে কয়েন নেওয়ার পারমিশন বন্ধ আছে'}
@@ -2608,10 +2666,10 @@ export default function App() {
             </div>
 
             {/* Package Summary Box */}
-            <div className="p-3.5 rounded-2xl bg-gradient-to-br from-amber-500/15 via-black/40 to-purple-900/30 border border-amber-400/30 text-center mb-4">
+            <div className="p-3.5 rounded-2xl bg-gradient-to-br from-[#d4a017]/15 via-black/40 to-[#8a5a12]/25 border border-[#d4a017]/30 text-center mb-4">
               <div className="text-[11px] text-gray-300 mb-1">নির্বাচিত প্যাকেজ:</div>
               <div className="text-2xl font-black text-amber-300 flex items-center justify-center gap-1.5">
-                <span>🪙</span>
+                <span><Coins size={18} style={{verticalAlign:'-3px'}} /></span>
                 <span>{selectedRechargePackage.c.toLocaleString()} কয়েন</span>
               </div>
               <div className="text-xs text-emerald-400 font-bold mt-1">
@@ -2627,11 +2685,11 @@ export default function App() {
             <div className="p-3 rounded-xl bg-red-950/40 border border-red-500/30 text-[11px] text-red-200 leading-relaxed mb-4">
               {isSuperAdmin ? (
                 <div className="text-emerald-300">
-                  👑 আপনি সিস্টেমের সুপার অ্যাডমিন হিসেবে লগইন আছেন। আপনি চাইলে সরাসরি নিজের অ্যাকাউন্টে কয়েন যুক্ত করতে পারেন অথবা অ্যাডমিন প্যানেলে পরিচালনা করতে পারেন।
+                  <Crown size={12} style={{verticalAlign:'-1px'}} /> আপনি সিস্টেমের সুপার অ্যাডমিন হিসেবে লগইন আছেন। আপনি চাইলে সরাসরি নিজের অ্যাকাউন্টে কয়েন যুক্ত করতে পারেন অথবা অ্যাডমিন প্যানেলে পরিচালনা করতে পারেন।
                 </div>
               ) : (
                 <div>
-                  🛡️ <b>নিরাপত্তা নিয়ম:</b> সিস্টেমের সুরক্ষার স্বার্থে কোনো সাধারণ ইউজার সরাসরি ওয়ালেটে কয়েন যোগ করতে পারবেন না। অ্যাডমিন অনুমোদন ছাড়া কয়েন ব্যালেন্সে যোগ হবে না।
+                  <Shield size={12} style={{verticalAlign:'-1px'}} /> <b>নিরাপত্তা নিয়ম:</b> সিস্টেমের সুরক্ষার স্বার্থে কোনো সাধারণ ইউজার সরাসরি ওয়ালেটে কয়েন যোগ করতে পারবেন না। অ্যাডমিন অনুমোদন ছাড়া কয়েন ব্যালেন্সে যোগ হবে না।
                 </div>
               )}
             </div>
@@ -2643,21 +2701,21 @@ export default function App() {
                   <button
                     onClick={() => {
                       updateCoins(selectedRechargePackage.c, `অ্যাডমিন সেলফ রিচার্জ (${selectedRechargePackage.u}$)`);
-                      toast(`🎉 +${selectedRechargePackage.c.toLocaleString()} কয়েন ব্যালেন্সে যোগ করা হয়েছে!`);
+                      toast(`+${selectedRechargePackage.c.toLocaleString()} কয়েন ব্যালেন্সে যোগ করা হয়েছে!`);
                       setSelectedRechargePackage(null);
                     }}
-                    className="w-full py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 font-black text-xs hover:brightness-110 active:scale-95 shadow-md flex items-center justify-center gap-2"
+                    className="w-full py-2.5 rounded-xl bg-gradient-to-r from-[#ffe9a8] via-[#d4a017] to-[#8a5a12] text-slate-950 font-black text-xs hover:brightness-110 active:scale-95 shadow-md flex items-center justify-center gap-2"
                   >
-                    <span>🪙 অ্যাডমিন রিচার্জ সম্পন্ন করুন (+{selectedRechargePackage.c.toLocaleString()})</span>
+                    <span><Coins size={13} style={{verticalAlign:'-2px'}} /> অ্যাডমিন রিচার্জ সম্পন্ন করুন (+{selectedRechargePackage.c.toLocaleString()})</span>
                   </button>
                   <button
                     onClick={() => {
                       setSelectedRechargePackage(null);
                       setActivePage('admin');
                     }}
-                    className="w-full py-2.5 rounded-xl bg-purple-600/50 hover:bg-purple-600 text-white font-bold text-xs active:scale-95 border border-purple-400/30 flex items-center justify-center gap-1.5"
+                    className="w-full py-2.5 rounded-xl bg-[#d4a017]/15 hover:bg-[#d4a017]/25 text-[#ffe9a8] font-bold text-xs active:scale-95 border border-[#d4a017]/40 flex items-center justify-center gap-1.5"
                   >
-                    <span>⚙️ অ্যাডমিন প্যানেলে যান</span>
+                    <span><Settings size={13} style={{verticalAlign:'-2px'}} /> অ্যাডমিন প্যানেলে যান</span>
                   </button>
                 </>
               ) : (
@@ -2680,11 +2738,11 @@ export default function App() {
                         rechargeRequests: [newReq, ...(prev.rechargeRequests || [])]
                       }));
                       setSelectedRechargePackage(null);
-                      toast('📩 রিচার্জের অনুরোধ অ্যাডমিন প্যানেলে সফলভাবে পাঠানো হয়েছে! অ্যাডমিন যাচাই করে অনুমোদন করবেন।');
+                      toast('রিচার্জের অনুরোধ অ্যাডমিন প্যানেলে সফলভাবে পাঠানো হয়েছে! অ্যাডমিন যাচাই করে অনুমোদন করবেন।');
                     }}
-                    className="w-full py-2.5 rounded-xl bg-gradient-to-r from-cyan-400 to-indigo-500 text-slate-950 font-black text-xs hover:brightness-110 active:scale-95 shadow-lg shadow-cyan-500/20 flex items-center justify-center gap-2"
+                    className="w-full py-2.5 rounded-xl bg-gradient-to-r from-[#ffe9a8] via-[#d4a017] to-[#8a5a12] text-slate-950 font-black text-xs hover:brightness-110 active:scale-95 shadow-lg shadow-[#d4a017]/20 flex items-center justify-center gap-2"
                   >
-                    <span>📩 অ্যাডমিনকে রিচার্জ অনুরোধ পাঠান</span>
+                    <span><Send size={13} style={{verticalAlign:'-2px'}} /> অ্যাডমিনকে রিচার্জ অনুরোধ পাঠান</span>
                   </button>
                   <div className="text-center pt-1">
                     <span className="text-[10px] text-gray-400 block">
