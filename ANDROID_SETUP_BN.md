@@ -1,15 +1,15 @@
 # EarnBD Android ও সার্ভার গাইড
 
-বর্তমান preview সংস্করণ 1.9.0। অ্যাপটি নিজস্ব Android WebView-তে চলে এবং native Google account picker ব্যবহার করে। মাইক্রোফোন ও media playback foreground service আছে। দুই ফোনে একই রুমে কথা শোনা এবং গেমের ফলাফল যাচাই না হওয়া পর্যন্ত production-ready ধরে নেওয়া যাবে না।
+বর্তমান preview সংস্করণ 2.0.0। অ্যাপটি নিজস্ব Android WebView-তে চলে এবং native Google account picker ব্যবহার করে। মাইক্রোফোন ও media playback foreground service আছে। দুই ফোনে একই রুমে কথা শোনা এবং গেমের ফলাফল যাচাই না হওয়া পর্যন্ত production-ready ধরে নেওয়া যাবে না।
 
 ## APK ও Firebase Google লগইন
-GitHub Releases-এর `android-1.9-preview` থেকে APK নিন। পুরোনো 1.8 preview সর্বশেষ সংস্করণ নয়।
+GitHub Releases-এর `fuvy-2.0.0-preview` থেকে APK নিন। পুরোনো 1.9 preview সর্বশেষ সংস্করণ নয়।
 
 একই Firebase project-এ Authentication → Sign-in method → Google চালু করুন। Project settings → Your apps-এ Android package `work.earnbd.app` না থাকলে যোগ করুন।
 
-1.9 preview release-এর `Android-Signing-Fingerprints.txt` অনুযায়ী:
-- SHA-1: `C2:2A:EF:6B:C4:02:20:2A:EA:4B:9B:D5:5E:F3:13:33:5D:E9:B8:5C`
-- SHA-256: `4E:67:B3:F5:D9:A8:28:DA:FD:BB:64:8A:13:02:D8:6F:38:9F:22:AC:A0:BE:A3:6C:30:EB:4C:96:05:9E:5F:29`
+2.0.0 preview release-এর `Android-Signing-Fingerprints.txt` অনুযায়ী (debug keystore — নতুন বিল্ডে বদলাতে পারে, তাই APK বদলালে আবার মিলিয়ে নিন):
+- SHA-1: `77:75:28:58:6A:AF:36:1E:FB:C7:E9:EB:9E:4E:7D:1B:77:29:F9:6E`
+- SHA-256: `19:28:38:A3:6C:EE:BB:F8:70:53:9E:B2:F5:C6:1D:0A:FA:97:C5:5E:1C:A1:E5:CF:56:F1:08:9F:F1:21:EC:DA`
 
 Firebase Android app-এ fingerprint যোগ করুন। নতুন signing key-তে বিল্ড হলে সেই APK-এর fingerprint পুনরায় মিলিয়ে যোগ করতে হবে। Native Google bridge-এ Web OAuth client ID ব্যবহার হয়; সেটি একই Firebase project-এর হতে হবে। Google Cloud-এ Android OAuth client-এর package/SHA-1 মিলতে হবে। Firebase config বদলাবেন না। বর্তমান native bridge Firebase Android SDK ব্যবহার করে না, তাই শুধু `google-services.json` ডাউনলোড করলেই এই bridge-এর client ID বদলায় না।
 
